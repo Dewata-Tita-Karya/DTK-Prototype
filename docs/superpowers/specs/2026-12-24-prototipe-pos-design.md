@@ -94,7 +94,7 @@ Pembagian modul (usulan; builder boleh menggeser selama aturan hitungan tetap mu
 - Stok tidak boleh negatif; mutasi yang membuatnya negatif ditolak (R-040).
 - Total jumlah semua surat jalan per baris ≤ jumlah transaksi dikurangi retur (R-079).
 - Retur per baris ≤ terkirim dikurangi retur sebelumnya (barang yang belum keluar tidak bisa diretur, supaya tidak ada stok hantu); barang layak jual menambah stok, rusak tidak (R-078).
-- Nilai retur = jumlah retur × harga baris setelah diskon baris, ditambah PPN dengan tarif dokumen; diskon dokumen dan biaya tambahan tidak ikut. Bila sisa tagihan jadi di bawah 0, kelebihannya dicatat sebagai pengembalian uang dan sisa tagihan menjadi 0 (R-028; Usulan — Q-09).
+- Nilai retur = jumlah retur × harga baris setelah diskon baris, dikalikan faktor diskon dokumen (DPP ÷ subtotal), ditambah PPN dengan tarif dokumen; biaya tambahan tidak ikut. Faktor ini mencegah pengembalian palsu saat dokumen berdiskon belum dibayar. Bila sisa tagihan jadi di bawah 0, kelebihannya dicatat sebagai pengembalian uang dan sisa tagihan menjadi 0 (R-028; Usulan — Q-09).
 - Transaksi yang punya retur tidak bisa dibatalkan (R-027); batal wajib alasan (R-025).
 - Nomor dokumen `KODE-TAHUNBULAN-URUTAN`, mis. `INV-202701-0001`, urut per bulan per kode (R-050; Q-08). Kode: `PNW` penawaran, `TRX` transaksi, `INV` invoice, `SJ` surat jalan, `PMB` pembayaran (kode selain INV adalah usulan).
 - Harga final disalin ke dokumen; ubah harga master tidak mengubah dokumen lama (R-020).
