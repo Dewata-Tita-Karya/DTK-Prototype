@@ -2,7 +2,7 @@
 
 **Usulan** (`decisions/0001-pvsad-ringkas.md`); persetujuan Nabila: Q-24. Sumber: riset 24 Des. Label: [T] Terukur, [D] Dokumen resmi, [O] Opini/inferensi. Q-xx = keputusan terbuka (`open-questions.md`).
 
-GitHub Free tidak menegakkan branch protection, rulesets, CODEOWNERS, atau required reviewers di repo privat [D]. Tanpa GitHub Team (Q-25; harga belum diverifikasi), penjaganya disiplin, hook `pre-push`, deny rule Claude Code (sintaks belum diverifikasi), dan job CI yang akan dipasang; job gagal bila `tests/acceptance/` diubah, tanpa bisa mencegah merge [O].
+GitHub Free tidak menegakkan branch protection, rulesets, CODEOWNERS, atau required reviewers di repo privat [D]. Tanpa GitHub Team (Q-25; harga belum diverifikasi), penjaganya disiplin, hook `pre-push`, deny rule (diverifikasi di dokumentasi Claude Code 24 Des 2026), dan job CI; job gagal bila `tests/acceptance/` diubah, tanpa bisa mencegah merge [O].
 
 ## Tahap dan gerbang
 

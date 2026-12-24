@@ -23,7 +23,7 @@ TABLES = {
 AC_FILE = "acceptance-criteria.md"
 AC_HEADING = re.compile(r"### (AC-\d+) — (R-\d+): \S.*")
 BRANCH = re.compile(r"^(feat|fix|hotfix|release|chore)/[a-z0-9]+([.-][a-z0-9]+)*$")
-REFS = re.compile(r"^Refs:\s*(R-\d{3}(\s*,\s*R-\d{3})*)\s*$")
+REFS = re.compile(r"^(?i:refs):\s*(R-\d{3}(\s*,\s*R-\d{3})*)\s*$")
 NEEDS_REFS = re.compile(r"^(feat|fix)(\([^)]*\))?!?:")
 SECRET = re.compile(r"(?i)(password|kata sandi|sandi)\s*[:=]")
 
@@ -163,7 +163,7 @@ def check_pr(title: str, body: str, branch: str, prd_text: str) -> list[str]:
     refs = []
     for line in body.replace("\r\n", "\n").split("\n"):
         line = line.strip()
-        if not line.startswith("Refs:"):
+        if not line.lower().startswith("refs:"):
             continue
         match = REFS.fullmatch(line)
         if match:

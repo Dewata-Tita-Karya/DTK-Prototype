@@ -242,6 +242,10 @@ def test_multiple_refs_and_crlf():
     assert check_pr(T, "isi\r\nRefs: R-003, R-012\r\n", BR, PRD) == []
 
 
+def test_lowercase_refs_is_checked():
+    assert "Refs merujuk R-999 yang tidak ada" in check_pr(T, "refs: R-999", BR, PRD)
+
+
 def test_malformed_refs_fails():
     assert "trailer Refs tidak sah: Refs: R-12" in check_pr("docs: x", "Refs: R-12", "chore/x", PRD)
 
