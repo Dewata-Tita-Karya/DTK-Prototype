@@ -2,7 +2,7 @@ DTK.screens.push({
   id: 'backlog',
   bagian: 'Backlog',
   judul: 'Backlog',
-  refs: { R: ['R-043', 'R-081'], Q: ['Q-05', 'Q-07', 'Q-08', 'Q-09', 'Q-13', 'Q-33', 'Q-38'] },
+  refs: { R: ['R-043', 'R-081'], Q: ['Q-05', 'Q-06', 'Q-07', 'Q-08', 'Q-09', 'Q-13', 'Q-33', 'Q-38'] },
   hiddenFor: [],
   render() {
     const { esc, table, usulan, modeTim } = DTK.ui;

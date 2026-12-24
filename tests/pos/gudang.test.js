@@ -40,7 +40,7 @@ test('surat jalan melebihi stok tidak mengubah state', () => {
 
 test('koreksi gudang menunggu; pemilik langsung berlaku', () => {
   const s = DTK.seed();
-  const data = { jenis: 'koreksi', sku: 'TF-AW-100', lokasi: 'Gudang', qty: -2 };
+  const data = { jenis: 'koreksi', sku: 'TF-AW-100', lokasi: 'Gudang', qty: -2, alasan: 'hitung' };
   const stok = s.stock['Gudang|TF-AW-100'];
   DTK.ops.catatMutasi(s, data, 'gudang', now);
   assert.equal(s.mutasi.at(-1).status, 'menunggu');

@@ -128,6 +128,7 @@ var DTK = window.DTK = window.DTK || {};
   }
 
   function cekBatal(state, t) {
+    if (t.status === 'batal') throw new Error('Transaksi sudah batal');
     if (!R.canCancel(t)) throw new Error('Transaksi dengan retur tidak bisa dibatalkan');
     if (returMenunggu(state, t.nomor).length) throw new Error('Ada retur yang menunggu persetujuan');
   }
@@ -236,6 +237,7 @@ var DTK = window.DTK = window.DTK || {};
     if (jenis === 'pindah' && !state.lokasi.includes(tujuan)) throw new Error('Lokasi tujuan wajib');
     if (!R.isValidQty(jenis === 'koreksi' ? Math.abs(qty) : qty, p.satuan)) throw new Error('Jumlah tidak sah');
     const m = { jenis, sku, lokasi, tujuan: jenis === 'pindah' ? tujuan : null, qty, alasan: String(alasan || '').trim(), oleh: role };
+    if (['rusak_hilang', 'koreksi'].includes(jenis) && !m.alasan) throw new Error('Alasan wajib diisi');
     if (!R.needsApproval(role, jenis)) return mutasi(state, m, now);
     R.applyMutation(state.stock, m); // tolak sejak diajukan bila stok tidak cukup
     state.mutasi.push({ id: `MT-${state.mutasi.length + 1}`, ...m, waktu: now.toISOString(), status: 'menunggu' });
@@ -253,7 +255,39 @@ var DTK = window.DTK = window.DTK || {};
     p[field] = baru;
   }
 
+  // Antrean persetujuan. jenis: 'batal' (id = nomor transaksi), 'retur', atau 'mutasi'.
+  function antrean(state, jenis, id, role) {
+    const x = jenis === 'batal' ? cari(state.transaksi, 'nomor', id) : cari(state[jenis], 'id', id);
+    if (!R.canApprove(role, jenis === 'mutasi' ? x.jenis : jenis)) throw new Error('Peran ini tidak boleh menyetujui');
+    if ((jenis === 'batal' ? x.batalStatus : x.status) !== 'menunggu') throw new Error('Pengajuan sudah diproses');
+    return x;
+  }
+
+  function setujui(state, jenis, id, role, now) {
+    const x = antrean(state, jenis, id, role);
+    if (jenis === 'batal') return applyBatal(state, id, role, now);
+    if (jenis === 'retur') return applyRetur(state, id, role, now);
+    state.stock = R.applyMutation(state.stock, x);
+    x.status = 'berlaku';
+  }
+
+  function tolak(state, jenis, id, role) {
+    const x = antrean(state, jenis, id, role);
+    x[jenis === 'batal' ? 'batalStatus' : 'status'] = 'ditolak';
+  }
+
+  // R-056: hanya pemilik yang mengatur akses.
+  function ubahPeran(state, id, peran, role) {
+    if (role !== 'pemilik') throw new Error('Hanya pemilik yang boleh mengubah peran');
+    if (!peran.length || !peran.every((p) => ['pemilik', 'admin', 'gudang'].includes(p))) throw new Error('Pilih minimal satu peran');
+    cari(state.akun, 'id', id).peran = peran;
+    if (!state.akun.some((a) => a.peran.includes('pemilik'))) throw new Error('Harus ada minimal satu akun Pemilik');
+  }
+
   DTK.ops = {
+    setujui: atomik((s, jenis, id, role, now = new Date()) => setujui(s, jenis, id, role, now)),
+    tolak: atomik(tolak),
+    ubahPeran: atomik(ubahPeran),
     buatSuratJalan: atomik((s, no, qtys, lokasi, kirim, oleh, now = new Date()) => buatSuratJalan(s, no, qtys, lokasi, kirim, oleh, now)),
     catatMutasi: atomik((s, data, role, now = new Date()) => catatMutasi(s, data, role, now)),
     ubahHarga: atomik((s, sku, field, baru, alasan, role, now = new Date()) => ubahHarga(s, sku, field, baru, alasan, role, now)),

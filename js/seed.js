@@ -70,6 +70,12 @@ DTK.seed = function seed() {
     stock,
     mutasi: keluar,
     pelanggan,
+    akun: [
+      { id: 'AKN-1', nama: 'Pemilik Contoh', peran: ['pemilik'] },
+      { id: 'AKN-2', nama: 'Admin Contoh', peran: ['admin'] },
+      { id: 'AKN-3', nama: 'Gudang Contoh', peran: ['gudang'] },
+      { id: 'AKN-4', nama: 'Serbabisa Contoh', peran: ['admin', 'gudang'] },
+    ],
     permintaan: [
       { ref: 'WEB-001', pelanggan: { nama: 'Putu Andaian', perusahaan: 'UD Sumber Khayal', telepon: '0800-0000-0004', alamat: 'Jalan Karangan 4, Tabanan' }, lines: [{ sku: 'TF-AW-200', qty: 25 }, { sku: 'TF-TE-200', qty: 10 }], waktu: '2026-12-23T01:00:00.000Z', status: 'baru' },
       { ref: 'WEB-002', pelanggan: { nama: 'Nyoman Perumpamaan', perusahaan: '', telepon: '0800-0000-0005', alamat: 'Jalan Karangan 5, Denpasar' }, lines: [{ sku: 'BP-HR-025', qty: 4 }], waktu: '2026-12-23T06:00:00.000Z', status: 'baru' },

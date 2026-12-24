@@ -7,6 +7,8 @@ DTK.namaProduk = (p) => [p.induk, p.merek, p.diameter, p.panjang].filter((x) => 
 DTK.ui = {
   modeTim: false, // diisi app.js dari state sebelum render
 
+  jenisMutasi: { datang: 'Barang datang', jual: 'Keluar (penjualan)', pindah: 'Pindah lokasi', rusak_hilang: 'Rusak / hilang', koreksi: 'Koreksi hitung fisik', retur: 'Retur' },
+
   money: (n) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(n),
 
   esc: (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])),
