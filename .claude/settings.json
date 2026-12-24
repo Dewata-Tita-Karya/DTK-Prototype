@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(/tests/acceptance/**)",
+      "Edit(/docs/01-requirements/**)",
+      "Edit(/.github/workflows/**)",
+      "Bash(git push *)"
+    ]
+  }
+}

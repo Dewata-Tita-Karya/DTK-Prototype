@@ -1,4 +1,8 @@
-"""Periksa keterlacakan dan kredensial di docs/. Pakai: python tools/check_trace.py docs"""
+"""Periksa keterlacakan dan kredensial di docs/. Pakai: python tools/check_trace.py docs
+
+Di CI: python tools/check_trace.py --pr (membaca PR_TITLE, PR_BODY, PR_BRANCH).
+"""
+import os
 import re
 import sys
 from pathlib import Path
@@ -18,6 +22,9 @@ TABLES = {
 }
 AC_FILE = "acceptance-criteria.md"
 AC_HEADING = re.compile(r"### (AC-\d+) — (R-\d+): \S.*")
+BRANCH = re.compile(r"^(feat|fix|hotfix|release|chore)/[a-z0-9]+([.-][a-z0-9]+)*$")
+REFS = re.compile(r"^Refs:\s*(R-\d{3}(\s*,\s*R-\d{3})*)\s*$")
+NEEDS_REFS = re.compile(r"^(feat|fix)(\([^)]*\))?!?:")
 SECRET = re.compile(r"(?i)(password|kata sandi|sandi)\s*[:=]")
 
 
@@ -149,9 +156,35 @@ def check(docs: Path) -> list[str]:
     return errors
 
 
+def check_pr(title: str, body: str, branch: str, prd_text: str) -> list[str]:
+    """Judul PR diperiksa action-semantic-pull-request; di sini branch dan trailer Refs."""
+    errors = [] if BRANCH.fullmatch(branch) else [f"nama branch tidak sah: {branch}"]
+    known = {row[0] for row in parse_rows(prd_text, "R")}
+    refs = []
+    for line in body.replace("\r\n", "\n").split("\n"):
+        line = line.strip()
+        if not line.startswith("Refs:"):
+            continue
+        match = REFS.fullmatch(line)
+        if match:
+            refs += re.findall(r"R-\d{3}", match[1])
+        else:
+            errors.append(f"trailer Refs tidak sah: {line}")
+    if NEEDS_REFS.match(title) and not refs:
+        errors.append("feat/fix wajib Refs: R-NNN")
+    errors.extend(f"Refs merujuk {r} yang tidak ada" for r in refs if r not in known)
+    return errors
+
+
 def main(argv: list[str]) -> int:
+    if argv == ["--pr"]:
+        prd = read(Path(__file__).resolve().parents[1] / "docs" / "prd.md")
+        env = lambda name: os.environ.get(name, "")
+        errors = check_pr(env("PR_TITLE"), env("PR_BODY"), env("PR_BRANCH"), prd)
+        print("\n".join(errors) or "OK: PR sesuai konvensi")
+        return 1 if errors else 0
     if len(argv) != 1 or not Path(argv[0]).is_dir():
-        print("pakai: python tools/check_trace.py <folder docs>")
+        print("pakai: python tools/check_trace.py <folder docs> | --pr")
         return 2
     docs = Path(argv[0])
     errors = check(docs)

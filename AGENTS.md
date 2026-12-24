@@ -1,0 +1,51 @@
+# AGENTS.md
+
+Repo dokumen prototipe website dan POS DTK. Metodologi: `docs/metodologi.md` (PVSAD Ringkas, status Usulan). Belum ada kode aplikasi.
+
+## Tahap
+
+PVSAD `01 PRD` (Shaping), menuju gerbang G1 "Scope terkunci". G1 dan G2 ditandatangani manusia, bukan agen.
+
+## Perintah
+
+```bash
+uv run --no-project --with pytest --with openpyxl pytest tests -q
+uv run --no-project python tools/check_trace.py docs
+```
+
+Keduanya wajib lolos sebelum commit.
+
+## Konvensi
+
+- Branch: `<type>/r-NNN-<slug>` (`r-NNN` bila terkait kebutuhan), dokumen pakai `chore/`. Regex:
+  `^(feat|fix|hotfix|release|chore)/[a-z0-9]+([.-][a-z0-9]+)*$`
+- Commit dan judul PR: Conventional Commits `type(scope): deskripsi huruf kecil`, ≤100 karakter, 11 tipe config-conventional. Scope: `core`, `pos`, `web`, `db`, `prd`, `adr`, `docs`, `tools`, `ci`.
+- Body PR: trailer `Refs: R-012` wajib untuk `feat`/`fix`; R harus ada di `docs/prd.md`. Breaking: `!` atau `BREAKING CHANGE:`.
+- Merge: squash saja, branch dihapus. Satu tugas = satu worktree = satu PR.
+- Ukuran PR: soft 200, hard 400 baris non-generated.
+- Ship/Show/Ask: Ship ditiadakan. Ask untuk auth, uang, stok, struk, migrasi data, `tests/acceptance/`, `.github/workflows/`, `AGENTS.md`, dependensi baru.
+
+## Kepemilikan modul
+
+| Modul | Pemilik | Menulis tes penerimaan |
+|---|---|---|
+| Core: skema, auth, role, ledger stok; ADR | Nabiel | Aditya |
+| POS | Aditya | Nabila (disetujui Nabiel) |
+| Website, katalog | Nabila | Nabiel |
+
+Jangan ubah modul orang lain tanpa diminta pemiliknya.
+
+## Dilarang untuk agen
+
+- Mengubah `tests/acceptance/**`, `docs/01-requirements/**`, `.github/workflows/**`.
+- Push ke `main`. Jangan push sama sekali tanpa izin manusia.
+- Memasukkan `.xlsx`, `lampiran/`, isi chat, angka upah, nilai penawaran vendor, alamat demo POS, atau kredensial. Rujuk lewat ID sumber.
+
+Penjaga: deny rule di `.claude/settings.json` (Claude Code), hook `.githooks/pre-push`, dan job CI `.github/workflows/pr.yml`. Deny rule Bash bisa dilewati, misalnya `git -C . push` atau `sh -c "git push"`, jadi hook pre-push adalah penjaga yang sebenarnya. Di GitHub Free repo privat, CI hanya melapor dan tidak bisa memblokir merge.
+
+## Aturan bukti
+
+- Kebutuhan baru di `docs/prd.md` wajib merujuk fakta `E-xxx` di `docs/evidence/facts.md`, dan pertanyaan `Q-xx` bila dasarnya `Simpulan` atau `Usulan`.
+- Tingkat bukti yang sah: `Langsung` > `Keterangan` > `Sekunder` > `Simpulan` > `Usulan`. Fakta dari sumber `Acuan` paling tinggi `Usulan`.
+- Rujukan ditulis sebagai daftar ID dipisah koma, tanpa rentang. Registri R append-only.
+- Markdown berbahasa Indonesia, UTF-8 tanpa BOM.

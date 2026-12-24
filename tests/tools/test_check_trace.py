@@ -1,5 +1,5 @@
 import pytest
-from check_trace import check, main
+from check_trace import check, check_pr, main
 
 FILES = {
     "evidence/sources.md": """# Sumber
@@ -216,3 +216,41 @@ def test_duplicate_ac_fails(docs_dir):
 
 def test_usage_exit_code():
     assert main([]) == 2
+
+
+PRD = """| ID | Kebutuhan | Bukti | Dasar | Rilis | Pertanyaan |
+|---|---|---|---|---|---|
+| R-003 | Struk | E-001 | Langsung | Rilis 1 |  |
+| R-012 | Keranjang ke WhatsApp | E-001 | Langsung | Rilis 1 |  |
+"""
+T, B, BR = "feat(web): keranjang ke whatsapp", "Refs: R-012", "feat/r-012-keranjang-wa"
+
+
+def test_pr_ok(): assert check_pr("feat(web): keranjang ke whatsapp", "...\n\nRefs: R-012", "feat/r-012-keranjang-wa", PRD) == []
+def test_branch_pattern(): assert "nama branch tidak sah: Feat/R-012" in check_pr(T, B, "Feat/R-012", PRD)
+def test_feat_needs_refs(): assert "feat/fix wajib Refs: R-NNN" in check_pr("fix(pos): struk", "tanpa trailer", "fix/r-003-struk", PRD)
+def test_refs_must_exist(): assert "Refs merujuk R-999 yang tidak ada" in check_pr(T, "Refs: R-999", BR, PRD)
+def test_docs_needs_no_refs(): assert check_pr("docs(prd): rapikan", "", "chore/rapikan-prd", PRD) == []
+
+
+@pytest.mark.parametrize("title", ["feat!: hapus kolom", "fix(pos)!: struk", "feat: x"])
+def test_breaking_feat_needs_refs(title):
+    assert "feat/fix wajib Refs: R-NNN" in check_pr(title, "", BR, PRD)
+
+
+def test_multiple_refs_and_crlf():
+    assert check_pr(T, "isi\r\nRefs: R-003, R-012\r\n", BR, PRD) == []
+
+
+def test_malformed_refs_fails():
+    assert "trailer Refs tidak sah: Refs: R-12" in check_pr("docs: x", "Refs: R-12", "chore/x", PRD)
+
+
+def test_main_pr_reads_env(monkeypatch, capsys):
+    monkeypatch.setenv("PR_TITLE", "fix(pos): struk")
+    monkeypatch.setenv("PR_BODY", "")
+    monkeypatch.setenv("PR_BRANCH", "fix/struk")
+    assert main(["--pr"]) == 1
+    assert "feat/fix wajib Refs: R-NNN" in capsys.readouterr().out
+    monkeypatch.setenv("PR_BODY", "Refs: R-003")
+    assert main(["--pr"]) == 0
