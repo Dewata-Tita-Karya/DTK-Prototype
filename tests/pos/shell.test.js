@@ -9,7 +9,7 @@ const fake = () => ({ classList: { add() {}, remove() {}, toggle() {} }, addEven
 const memory = { dtk_pos_v1: '{rusak' };
 globalThis.window = globalThis;
 globalThis.addEventListener = () => {};
-globalThis.location = { hash: '' };
+globalThis.location = { hash: '#backlog' };
 globalThis.localStorage = { getItem: (k) => memory[k] ?? null, setItem: (k, v) => { memory[k] = v; } };
 globalThis.document = { getElementById: (id) => (els[id] ||= fake()), createElement: fake };
 

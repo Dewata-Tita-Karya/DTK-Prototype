@@ -9,3 +9,5 @@ a{color:inherit;text-decoration:none}button,input,select{font:inherit}.app-shell
 .nav-label{margin-top:12px}.chip{display:inline-block;margin:0 5px 5px 0;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:750;background:#eef2ff;color:#3730a3}.chip.usulan{background:#fff4dd;color:#98620d}
 .card+.card{margin-top:16px}.wrap td{white-space:normal;vertical-align:top}
 dialog{border:1px solid var(--line);border-radius:10px;padding:22px;width:min(520px,94vw)}dialog::backdrop{background:#17255466}dialog label{display:block;margin-bottom:10px}dialog .field{display:block;width:100%;margin-top:4px}.form-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:14px}.form-error{color:var(--red);margin:8px 0 0}
+dialog fieldset{border:1px solid var(--line);border-radius:8px;margin:0 0 10px}
+@media print{.sidebar,.topbar,.footer,.toast,.chip,.no-print{display:none!important}body{background:#fff}.content{padding:0}.card{border:0;box-shadow:none}table{white-space:normal}}

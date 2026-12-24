@@ -1,0 +1,225 @@
+var DTK = window.DTK = window.DTK || {};
+
+// Operasi atas State, tanpa DOM. Semua bersifat atomik: bila melempar Error, state tidak berubah.
+(() => {
+  const R = DTK.rules;
+  const HARI = 86400000;
+
+  const atomik = (fn) => (state, ...args) => {
+    const draf = structuredClone(state);
+    const hasil = fn(draf, ...args);
+    Object.assign(state, draf);
+    return hasil;
+  };
+  const cari = (list, kunci, nilai) => {
+    const x = list.find((d) => d[kunci] === nilai);
+    if (!x) throw new Error(`${nilai} tidak ditemukan`);
+    return x;
+  };
+  const nomor = (kode, list, now) => R.nextNumber(kode, now, list.map((d) => d.nomor));
+  const tambahHari = (now, hari) => {
+    if (!Number.isInteger(hari) || hari < 0 || hari > 3650) throw new Error('Jumlah hari tidak sah');
+    return new Date(now.getTime() + hari * HARI).toISOString();
+  };
+  const rupiahSah = (n) => Number.isInteger(n) && n >= 0;
+
+  // input: { sku, qty, harga?, diskonBaris?, nama?, satuan? }; sku kosong = baris bebas.
+  function baris(state, input) {
+    const p = input.sku ? cari(state.products, 'sku', input.sku) : null;
+    const nama = p ? DTK.namaProduk(p) : String(input.nama || '').trim();
+    const satuan = p ? p.satuan : input.satuan || 'pcs';
+    const harga = input.harga ?? p?.hargaJual;
+    const diskonBaris = input.diskonBaris || 0;
+    if (!nama) throw new Error('Nama baris bebas wajib');
+    if (!R.isValidQty(input.qty, satuan)) throw new Error(`Jumlah tidak sah: ${nama}`);
+    if (!rupiahSah(harga)) throw new Error(`Harga tidak sah: ${nama}`);
+    const line = { sku: p ? p.sku : null, nama, satuan, qty: input.qty, harga, diskonBaris: 0, terkirim: 0, diretur: 0 };
+    if (!rupiahSah(diskonBaris) || diskonBaris > R.lineNet(line)) throw new Error(`Diskon baris tidak sah: ${nama}`);
+    return { ...line, diskonBaris };
+  }
+
+  // data: { pelangganId, lines (sudah jadi), diskon, ppnRate, biaya }
+  function isiDokumen(state, data) {
+    cari(state.pelanggan, 'id', data.pelangganId);
+    if (!data.lines.length) throw new Error('Minimal satu baris');
+    const d = {
+      pelangganId: data.pelangganId,
+      lines: data.lines.map((l) => ({ ...l, terkirim: 0, diretur: 0 })),
+      diskon: data.diskon || 0,
+      ppnRate: data.ppnRate || 0,
+      biaya: data.biaya || 0,
+    };
+    const { subtotal } = R.docTotal(d);
+    if (!rupiahSah(d.diskon) || d.diskon > subtotal) throw new Error('Diskon dokumen tidak sah');
+    if (!rupiahSah(d.biaya)) throw new Error('Biaya tambahan tidak sah');
+    return d;
+  }
+
+  function buatPenawaran(state, data, now) {
+    const p = {
+      nomor: nomor('PNW', state.penawaran, now), ...isiDokumen(state, data), lokasiKirim: data.lokasiKirim || '',
+      status: 'Draf', dibuat: now.toISOString(), berlakuSampai: tambahHari(now, data.hari ?? 7),
+    };
+    state.penawaran.push(p);
+    return p;
+  }
+
+  function buatTransaksi(state, data, now) {
+    if (!['penawaran', 'toko', 'telepon', 'sales', 'proyek'].includes(data.sumber)) throw new Error('Sumber tidak sah');
+    const t = {
+      nomor: nomor('TRX', state.transaksi, now), sumber: data.sumber, penawaran: data.penawaran || null,
+      ...isiDokumen(state, data), dibuat: now.toISOString(), jatuhTempo: tambahHari(now, data.hari ?? 30),
+      status: 'aktif', alasanBatal: null, batalStatus: null,
+    };
+    state.transaksi.push(t);
+    return t;
+  }
+
+  function ambilPermintaan(state, ref) {
+    const m = cari(state.permintaan, 'ref', ref);
+    if (m.status !== 'baru') throw new Error('Permintaan sudah diproses');
+    let p = state.pelanggan.find((x) => x.telepon === m.pelanggan.telepon && x.nama === m.pelanggan.nama);
+    if (!p) {
+      const max = Math.max(0, ...state.pelanggan.map((x) => Number(x.id.split('-')[1]) || 0));
+      p = { id: `PLG-${max + 1}`, ...m.pelanggan };
+      state.pelanggan.push(p);
+    }
+    m.status = 'diproses';
+    return { pelangganId: p.id, lines: m.lines.map((l) => baris(state, { sku: l.sku, qty: l.qty })) };
+  }
+
+  function mutasi(state, m, now) {
+    state.stock = R.applyMutation(state.stock, m);
+    state.mutasi.push({ id: `MT-${state.mutasi.length + 1}`, tujuan: null, ...m, waktu: now.toISOString(), status: 'berlaku' });
+  }
+  // Baris bebas dan jasa tidak punya stok.
+  const berStok = (state, sku) => !!state.products.find((p) => p.sku === sku)?.berStok;
+
+  function trxAktif(state, no) {
+    const t = cari(state.transaksi, 'nomor', no);
+    if (t.status === 'batal') throw new Error('Transaksi sudah batal');
+    if (t.batalStatus === 'menunggu') throw new Error('Pembatalan sedang menunggu persetujuan');
+    return t;
+  }
+
+  // qtys sejajar dengan t.lines; 0 berarti baris dilewati. alasan = nomor SJ bila dari surat jalan.
+  function serahTerima(state, no, qtys, lokasi, oleh, now, alasan = `Serah terima ${no}`) {
+    const t = trxAktif(state, no);
+    if (!state.lokasi.includes(lokasi)) throw new Error('Lokasi tidak sah');
+    let ada = false;
+    t.lines.forEach((l, i) => {
+      const qty = qtys[i] || 0;
+      if (qty === 0) return;
+      if (!R.isValidQty(qty, l.satuan)) throw new Error(`Jumlah tidak sah: ${l.nama}`);
+      if (qty > R.remainingToDeliver(l)) throw new Error(`Melebihi sisa kirim: ${l.nama}`);
+      if (berStok(state, l.sku)) mutasi(state, { jenis: 'jual', sku: l.sku, lokasi, qty, alasan, trx: no, oleh }, now);
+      l.terkirim = R.q2(l.terkirim + qty);
+      ada = true;
+    });
+    if (!ada) throw new Error('Isi jumlah yang diserahkan');
+  }
+
+  const returMenunggu = (state, no) => state.retur.filter((r) => r.transaksi === no && r.status === 'menunggu');
+
+  // Jumlah yang masih bisa diajukan retur: terkirim − diretur − yang sedang menunggu.
+  function bisaRetur(state, t, i) {
+    const antre = returMenunggu(state, t.nomor).filter((r) => r.baris === i).reduce((s, r) => s + r.qty, 0);
+    return R.q2(R.maxRetur(t.lines[i]) - antre);
+  }
+
+  function cekBatal(state, t) {
+    if (!R.canCancel(t)) throw new Error('Transaksi dengan retur tidak bisa dibatalkan');
+    if (returMenunggu(state, t.nomor).length) throw new Error('Ada retur yang menunggu persetujuan');
+  }
+
+  // R-025: stok keluar kembali, pembayaran dibalik dengan catatan, tidak dihapus.
+  function applyBatal(state, no, oleh, now) {
+    const t = cari(state.transaksi, 'nomor', no);
+    cekBatal(state, t);
+    const keluar = state.mutasi.filter((m) => m.jenis === 'jual' && m.status === 'berlaku'
+      && (m.trx === no || state.suratJalan.some((s) => s.nomor === m.alasan && s.transaksi === no)));
+    for (const m of keluar) mutasi(state, { jenis: 'retur', sku: m.sku, lokasi: m.lokasi, qty: m.qty, alasan: `Batal ${no}`, trx: no, oleh }, now);
+    for (const p of state.pembayaran.filter((x) => x.transaksi === no && x.jumlah > 0)) {
+      state.pembayaran.push({ nomor: nomor('PMB', state.pembayaran, now), transaksi: no, metode: 'Pembalik', jumlah: -p.jumlah, catatan: `Pembalik ${p.nomor}`, dibuat: now.toISOString() });
+    }
+    t.status = 'batal';
+    t.batalStatus = null;
+  }
+
+  function ajukanBatal(state, no, alasan, role, now) {
+    const t = trxAktif(state, no);
+    if (!String(alasan || '').trim()) throw new Error('Alasan wajib diisi');
+    cekBatal(state, t);
+    t.alasanBatal = alasan.trim();
+    if (R.needsApproval(role, 'batal')) t.batalStatus = 'menunggu';
+    else applyBatal(state, no, role, now);
+  }
+
+  function applyRetur(state, id, oleh, now) {
+    const r = cari(state.retur, 'id', id);
+    if (r.status !== 'menunggu') throw new Error('Retur sudah diproses');
+    const t = cari(state.transaksi, 'nomor', r.transaksi);
+    const l = t.lines[r.baris];
+    if (t.status === 'batal' || r.qty > R.maxRetur(l)) throw new Error('Retur melebihi jumlah terkirim');
+    l.diretur = R.q2(l.diretur + r.qty);
+    if (r.kondisi === 'layak' && berStok(state, r.sku)) mutasi(state, { jenis: 'retur', sku: r.sku, lokasi: r.lokasi, qty: r.qty, alasan: r.id, trx: r.transaksi, oleh }, now);
+    r.status = 'berlaku';
+  }
+
+  function ajukanRetur(state, no, { baris: i, qty, kondisi, lokasi, alasan }, role, now) {
+    const t = trxAktif(state, no);
+    const l = t.lines[i];
+    if (!l) throw new Error('Baris tidak sah');
+    if (!R.isValidQty(qty, l.satuan) || qty > bisaRetur(state, t, i)) throw new Error('Jumlah retur melebihi yang terkirim atau tidak sah');
+    if (!['layak', 'rusak'].includes(kondisi)) throw new Error('Kondisi tidak sah');
+    if (!state.lokasi.includes(lokasi)) throw new Error('Lokasi tidak sah');
+    const { subtotal, dpp } = R.docTotal(t);
+    const r = {
+      id: `RT-${state.retur.length + 1}`, transaksi: no, baris: i, sku: l.sku, nama: l.nama, qty, kondisi, lokasi,
+      nilai: R.returValue(l, qty, t.ppnRate, subtotal ? dpp / subtotal : 1),
+      alasan: String(alasan || '').trim(), oleh: role, waktu: now.toISOString(), status: 'menunggu',
+    };
+    state.retur.push(r);
+    if (!R.needsApproval(role, 'retur')) applyRetur(state, r.id, role, now);
+    return r;
+  }
+
+  DTK.ops = {
+    baris,
+    bisaRetur,
+    buatPenawaran: atomik(buatPenawaran),
+    buatTransaksi: atomik(buatTransaksi),
+    permintaanKePenawaran: atomik((s, ref, now = new Date()) => buatPenawaran(s, ambilPermintaan(s, ref), now)),
+    permintaanKeTransaksi: atomik((s, ref, sumber, now = new Date()) => buatTransaksi(s, { ...ambilPermintaan(s, ref), sumber }, now)),
+    ubahStatusPenawaran: atomik((s, no, status) => {
+      const p = cari(s.penawaran, 'nomor', no);
+      const boleh = { Draf: ['Terkirim'], Terkirim: ['Disetujui', 'Ditolak'] }[p.status] || [];
+      if (!boleh.includes(status)) throw new Error('Perubahan status tidak sah');
+      p.status = status;
+    }),
+    salinPenawaran: atomik((s, no, now = new Date()) => {
+      const p = cari(s.penawaran, 'nomor', no);
+      return buatPenawaran(s, structuredClone({ ...p, hari: 7 }), now);
+    }),
+    penawaranKeTransaksi: atomik((s, no, now = new Date()) => {
+      const p = cari(s.penawaran, 'nomor', no);
+      if (p.status !== 'Disetujui') throw new Error('Penawaran belum disetujui');
+      if (s.transaksi.some((t) => t.penawaran === no && t.status !== 'batal')) throw new Error('Penawaran sudah jadi transaksi');
+      return buatTransaksi(s, structuredClone({ pelangganId: p.pelangganId, lines: p.lines, diskon: p.diskon, ppnRate: p.ppnRate, biaya: p.biaya, sumber: 'penawaran', penawaran: no }), now);
+    }),
+    serahTerima: atomik((s, no, qtys, lokasi, oleh, now = new Date(), alasan) => serahTerima(s, no, qtys, lokasi, oleh, now, alasan)),
+    ajukanBatal: atomik((s, no, alasan, role, now = new Date()) => ajukanBatal(s, no, alasan, role, now)),
+    applyBatal: atomik((s, no, oleh, now = new Date()) => applyBatal(s, no, oleh, now)),
+    ajukanRetur: atomik((s, no, data, role, now = new Date()) => ajukanRetur(s, no, data, role, now)),
+    applyRetur: atomik((s, id, oleh, now = new Date()) => applyRetur(s, id, oleh, now)),
+    // Kasir: transaksi toko + serah terima penuh + bayar penuh dalam satu langkah (R-029).
+    kasir: atomik((s, { pelangganId, lines, metode }, oleh, now = new Date()) => {
+      if (!['Tunai', 'Transfer'].includes(metode)) throw new Error('Metode bayar tidak sah');
+      const t = buatTransaksi(s, { pelangganId, lines, sumber: 'toko' }, now);
+      serahTerima(s, t.nomor, t.lines.map((l) => l.qty), 'Toko', oleh, now);
+      const { total } = R.docTotal(t);
+      if (total > 0) s.pembayaran.push({ nomor: nomor('PMB', s.pembayaran, now), transaksi: t.nomor, metode, jumlah: total, catatan: 'Kasir', dibuat: now.toISOString() });
+      return t.nomor;
+    }),
+  };
+})();

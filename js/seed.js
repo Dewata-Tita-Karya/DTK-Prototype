@@ -49,7 +49,7 @@ DTK.seed = function seed() {
 
   const line = (sku, qty, terkirim = 0) => {
     const p = products.find((x) => x.sku === sku);
-    return { sku, nama: `${p.induk} ${p.merek} ${p.diameter === '-' ? p.panjang : p.diameter}`, satuan: p.satuan, qty, harga: p.hargaJual, diskonBaris: 0, terkirim, diretur: 0 };
+    return { sku, nama: DTK.namaProduk(p), satuan: p.satuan, qty, harga: p.hargaJual, diskonBaris: 0, terkirim, diretur: 0 };
   };
   const dokumen = { diskon: 0, ppnRate: 0, biaya: 0 };
 
