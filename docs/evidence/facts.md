@@ -132,7 +132,7 @@ Fakta di sini adalah pernyataan netral tentang isi sumber, bukan kebutuhan. Blok
 | E-407 | Usaha disebut baru dirintis dan berbasis di Bali; pemilik semula kontraktor. | S-07 baris 19, 24, 25 | Keterangan |
 | E-408 | Situs referensi ESAPIPA disebut milik rekan pemilik. | S-07 baris 20 | Keterangan |
 | E-409 | Nabila meminta sistem acuan tidak dipakai bertransaksi saat diuji; Nabiel menyatakan hanya membaca. | S-07 baris 26, 27 | Keterangan |
-| E-410 | Data login sistem acuan pernah dibagikan di chat pribadi lalu diteruskan ke grup, padahal Nabila sudah meminta agar tidak diteruskan. | S-07 baris 22, 28, 36 | Keterangan |
+| E-410 | Data login sistem acuan pernah dibagikan di chat; nilainya tidak disalin ke repo dan sebaiknya diganti. | S-07 baris 22, 36 | Keterangan |
 | E-411 | Pada 22 Des 04.13, Nabila menyatakan belum memberi tahu pemilik. | S-07 baris 40 | Keterangan |
 | E-412 | Pada 22 Des 13.53, Nabila menyatakan belum ada informasi budget klien. | S-07 baris 53, 54 | Keterangan |
 | E-413 | Aditya bertanya apakah klien sudah menyetujui (22 Des 04.39). | S-07 baris 51 | Keterangan |
@@ -142,7 +142,7 @@ Fakta di sini adalah pernyataan netral tentang isi sumber, bukan kebutuhan. Blok
 | E-417 | Nabiel bersedia ikut asal proyek boleh dicantumkan di portofolio (LinkedIn, CV); Nabila menilai itu tidak masalah. | S-07 baris 78, 79, 80 | Keterangan |
 | E-418 | Nabiel meminta persetujuan Aditya dituntaskan dulu; per 23 Des 13.58 Aditya belum membalas Nabila. | S-07 baris 81, 82, 86 | Keterangan |
 | E-419 | Nabila bertanya apakah PRD v0.9 dikirim ke pemilik; Nabiel meminta ditunda dulu (23 Des). | S-07 baris 83, 85 | Keterangan |
-| E-420 | Di luar chat, Nabiel menerangkan pada 24 Des 10.23 bahwa Aditya setuju ikut; persetujuan itu tidak tertulis di chat. | S-07 kronologi S-06, 24 Des | Keterangan |
+| E-420 | Di luar chat, Nabiel menerangkan pada 24 Des 10.23 bahwa Aditya setuju ikut; persetujuan itu tidak tertulis di chat. | S-06 kronologi 24 Des | Keterangan |
 | E-501 | Usulan K-01: tambah bahasa Inggris untuk website publik; back office tetap bahasa Indonesia sampai dikonfirmasi (PRD NF-08 vs F39). | S-06 K-01 | Usulan |
 | E-502 | Usulan K-02: tambah halaman layanan, portofolio, artikel, dan FAQ, boleh bertahap sesuai kesiapan konten (PRD W-01 vs F29). | S-06 K-02 | Usulan |
 | E-503 | Usulan K-03: simpan pesanan, lalu buka WhatsApp dengan rincian lengkap; naikkan prioritas menjadi Wajib (PRD W-10 vs F14, F42). | S-06 K-03 | Usulan |
