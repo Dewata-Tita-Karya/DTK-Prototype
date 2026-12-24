@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Repo dokumen prototipe website dan POS DTK. Metodologi: `docs/metodologi.md` (PVSAD Ringkas, status Usulan). Belum ada kode aplikasi; `prototype/` berisi kode buangan (THROWAWAY).
+Repo dokumen prototipe website dan POS DTK. Metodologi: `docs/metodologi.md` (PVSAD Ringkas, status Usulan). Belum ada kode produksi; `index.html`, `css/`, `js/` di root adalah prototipe buangan (THROWAWAY).
 
 ## Tahap
 
@@ -11,9 +11,10 @@ PVSAD `01 PRD` (Shaping), menuju gerbang G1 "Scope terkunci". G1 dan G2 ditandat
 ```bash
 uv run --no-project --with pytest --with openpyxl pytest tests -q
 uv run --no-project python tools/check_trace.py docs
+node --test tests/pos
 ```
 
-Keduanya wajib lolos sebelum commit.
+Ketiganya wajib lolos sebelum commit (`tests/pos` setelah ada).
 
 ## Konvensi
 
