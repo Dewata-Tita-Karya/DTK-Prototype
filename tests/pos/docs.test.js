@@ -26,3 +26,8 @@ test('persetujuan dan visibilitas peran', () => {
   assert.equal(canSee('gudang','harga'), false);
   assert.equal(canSee('admin','hargaBeli'), true);
 });
+
+test('nomor lanjut melewati 9999 tanpa mengulang', () => {
+  assert.equal(nextNumber('INV', new Date('2027-01-10T02:00:00Z'), ['INV-202701-9999']), 'INV-202701-10000');
+  assert.equal(nextNumber('INV', new Date('2027-01-10T02:00:00Z'), ['INV-202701-10000']), 'INV-202701-10001');
+});

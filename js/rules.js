@@ -8,8 +8,14 @@ DTK.rules = {
     return Number.isInteger(qty);
   },
 
+  // Dua desimal untuk jumlah stok/qty; menghilangkan drift float (0.3 - 0.1 - 0.2).
+  q2(x) {
+    return Math.round(x * 100) / 100;
+  },
+
   lineNet(line) {
-    return Math.round(line.qty * line.harga - line.diskonBaris);
+    // qty dikali 100 dulu agar harga × qty desimal tidak menghasilkan pecahan float.
+    return Math.round(Math.round(line.qty * 100) * line.harga / 100 - line.diskonBaris);
   },
 
   docTotal({ lines, diskon, ppnRate, biaya }) {
@@ -21,8 +27,9 @@ DTK.rules = {
     return { subtotal, diskon, dpp, ppn, biaya, total };
   },
 
-  returValue(line, qty, ppnRate) {
-    return Math.round((qty * DTK.rules.lineNet(line)) / line.qty * (1 + ppnRate / 100));
+  // faktor = dpp / subtotal dokumen, agar diskon tingkat dokumen ikut terbagi.
+  returValue(line, qty, ppnRate, faktor = 1) {
+    return Math.round((qty * DTK.rules.lineNet(line)) / line.qty * faktor * (1 + ppnRate / 100));
   },
 
   balance({ total, payments, returs }) {
@@ -52,26 +59,27 @@ DTK.rules = {
     const key = R.stockKey(m.lokasi, m.sku);
     const cur = (k) => out[k] || 0;
     if (m.jenis === 'pindah') {
+      if (!m.tujuan) throw new Error('Lokasi tujuan wajib');
       if (m.tujuan === m.lokasi) throw new Error('Lokasi tujuan sama');
       const dari = R.stockKey(m.lokasi, m.sku);
       const ke = R.stockKey(m.tujuan, m.sku);
-      out[dari] = cur(dari) - m.qty;
-      out[ke] = cur(ke) + m.qty;
+      out[dari] = R.q2(cur(dari) - m.qty);
+      out[ke] = R.q2(cur(ke) + m.qty);
       if (out[dari] < 0) throw new Error('Stok tidak cukup');
       return out;
     }
     const delta = { datang: m.qty, retur: m.qty, jual: -m.qty, rusak_hilang: -m.qty, koreksi: m.qty }[m.jenis];
-    out[key] = cur(key) + delta;
+    out[key] = R.q2(cur(key) + delta);
     if (out[key] < 0) throw new Error('Stok tidak cukup');
     return out;
   },
 
   remainingToDeliver(line) {
-    return Math.max(0, line.qty - line.diretur - line.terkirim);
+    return Math.max(0, DTK.rules.q2(line.qty - line.diretur - line.terkirim));
   },
 
   maxRetur(line) {
-    return line.terkirim - line.diretur;
+    return DTK.rules.q2(line.terkirim - line.diretur);
   },
 
   canCancel(trx) {
@@ -97,7 +105,7 @@ DTK.rules = {
     for (const n of existing) {
       if (!n.startsWith(prefix)) continue;
       const suffix = n.slice(prefix.length);
-      if (/^\d{4}$/.test(suffix)) max = Math.max(max, Number(suffix));
+      if (/^\d{4,}$/.test(suffix)) max = Math.max(max, Number(suffix));
     }
     return prefix + String(max + 1).padStart(4, '0');
   },

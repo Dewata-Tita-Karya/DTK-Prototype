@@ -38,3 +38,18 @@ test('sisa kirim dan batas retur', () => {
   assert.equal(maxRetur({terkirim:4, diretur:1}), 3);
   assert.equal(maxRetur({terkirim:0, diretur:0}), 0);
 });
+
+test('desimal tidak menyisakan drift: jual 0.1 lalu 0.2 dari 0.3 jadi 0', () => {
+  let s = applyMutation({'Toko|A':0.3}, {jenis:'jual', sku:'A', lokasi:'Toko', qty:0.1});
+  s = applyMutation(s, {jenis:'jual', sku:'A', lokasi:'Toko', qty:0.2});
+  assert.equal(s['Toko|A'], 0);
+});
+
+test('sisa kirim desimal tanpa drift', () => {
+  assert.equal(remainingToDeliver({qty:0.3, terkirim:0.1, diretur:0}), 0.2);
+  assert.equal(maxRetur({terkirim:0.3, diretur:0.1}), 0.2);
+});
+
+test('pindah tanpa tujuan ditolak', () => {
+  assert.throws(() => applyMutation({'Gudang|A':5}, {jenis:'pindah', sku:'A', lokasi:'Gudang', qty:1}), /Lokasi tujuan wajib/);
+});

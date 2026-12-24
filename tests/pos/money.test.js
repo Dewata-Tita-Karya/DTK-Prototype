@@ -29,3 +29,11 @@ test('sisa tagihan, lunas, kelebihan jadi refund', () => {
   assert.deepEqual(balance({total:100000, payments:[{jumlah:40000}], returs:[]}), {dibayar:40000, sisa:60000, refund:0, status:'Sebagian'});
   assert.deepEqual(balance({total:100000, payments:[{jumlah:100000}], returs:[{nilai:30000}]}), {dibayar:100000, sisa:0, refund:30000, status:'Lunas'});
 });
+
+test('lineNet pembulatan qty desimal', () => {
+  assert.equal(lineNet({qty:1.15, harga:12350, diskonBaris:0}), 14203);
+});
+
+test('retur dikali faktor diskon dokumen', () => {
+  assert.equal(returValue({qty:1, harga:100000, diskonBaris:0}, 1, 0, 0.9), 90000);
+});
