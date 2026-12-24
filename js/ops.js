@@ -213,7 +213,50 @@ var DTK = window.DTK = window.DTK || {};
     return p;
   }
 
+  // R-039/R-079: serah terima bernomor SJ; batasnya dijaga serahTerima.
+  function buatSuratJalan(state, no, qtys, lokasi, { sopir, kendaraan }, oleh, now) {
+    const sj = {
+      nomor: nomor('SJ', state.suratJalan, now), transaksi: no, lokasi, dibuat: now.toISOString(),
+      sopir: String(sopir || '').trim(), kendaraan: String(kendaraan || '').trim(),
+    };
+    serahTerima(state, no, qtys, lokasi, oleh, now, sj.nomor);
+    sj.lines = cari(state.transaksi, 'nomor', no).lines
+      .map((l, i) => ({ sku: l.sku, nama: l.nama, satuan: l.satuan, qty: qtys[i] || 0 }))
+      .filter((l) => l.qty);
+    state.suratJalan.push(sj);
+    return sj;
+  }
+
+  // Mutasi manual; jual dan retur hanya lahir dari transaksi.
+  function catatMutasi(state, { jenis, sku, lokasi, tujuan, qty, alasan }, role, now) {
+    if (!['datang', 'pindah', 'rusak_hilang', 'koreksi'].includes(jenis)) throw new Error('Jenis mutasi tidak sah');
+    const p = cari(state.products, 'sku', sku);
+    if (!p.berStok) throw new Error('Barang ini tidak berstok');
+    if (!state.lokasi.includes(lokasi)) throw new Error('Lokasi tidak sah');
+    if (jenis === 'pindah' && !state.lokasi.includes(tujuan)) throw new Error('Lokasi tujuan wajib');
+    if (!R.isValidQty(jenis === 'koreksi' ? Math.abs(qty) : qty, p.satuan)) throw new Error('Jumlah tidak sah');
+    const m = { jenis, sku, lokasi, tujuan: jenis === 'pindah' ? tujuan : null, qty, alasan: String(alasan || '').trim(), oleh: role };
+    if (!R.needsApproval(role, jenis)) return mutasi(state, m, now);
+    R.applyMutation(state.stock, m); // tolak sejak diajukan bila stok tidak cukup
+    state.mutasi.push({ id: `MT-${state.mutasi.length + 1}`, ...m, waktu: now.toISOString(), status: 'menunggu' });
+  }
+
+  // R-034; dokumen lama memegang salinan harganya sendiri (R-020).
+  function ubahHarga(state, sku, field, baru, alasan, role, now) {
+    if (!['pemilik', 'admin'].includes(role)) throw new Error('Peran ini tidak boleh mengubah harga');
+    if (!['hargaJual', 'hargaBeli'].includes(field)) throw new Error('Jenis harga tidak sah');
+    const p = cari(state.products, 'sku', sku);
+    if (!rupiahSah(baru)) throw new Error('Harga tidak sah');
+    if (baru === p[field]) throw new Error('Harga tidak berubah');
+    if (!String(alasan || '').trim()) throw new Error('Alasan wajib diisi');
+    state.hargaLog.push({ sku, field, lama: p[field], baru, alasan: alasan.trim(), oleh: role, waktu: now.toISOString() });
+    p[field] = baru;
+  }
+
   DTK.ops = {
+    buatSuratJalan: atomik((s, no, qtys, lokasi, kirim, oleh, now = new Date()) => buatSuratJalan(s, no, qtys, lokasi, kirim, oleh, now)),
+    catatMutasi: atomik((s, data, role, now = new Date()) => catatMutasi(s, data, role, now)),
+    ubahHarga: atomik((s, sku, field, baru, alasan, role, now = new Date()) => ubahHarga(s, sku, field, baru, alasan, role, now)),
     tagihan,
     terbitkanInvoice: atomik((s, no, now = new Date()) => terbitkanInvoice(s, no, now)),
     bayar: atomik((s, no, data, now = new Date()) => bayar(s, no, data, now)),
