@@ -4,7 +4,7 @@ var DTK = window.DTK = window.DTK || {};
 DTK.BACKLOG = [
   { q: 'Q-13', bagian: 'Pemilik', ringkas: 'Siapa boleh mengubah harga, stok, transaksi, dan pembayaran, serta melihat biaya dan margin?', bawaan: 'Batal dan retur disetujui Pemilik atau Admin; rusak/hilang dan koreksi stok disetujui Pemilik; Gudang tidak melihat harga dan pelanggan.' },
   { q: 'Q-38', bagian: 'Pemilik', ringkas: 'Apakah setiap aksi internal diperiksa per peran di server?', bawaan: 'Belum ada server; prototipe hanya menyembunyikan menu dan tombol.' },
-  { q: 'Q-13', bagian: 'Pemilik', ringkas: 'Perlukah menonaktifkan akun dan mengatur ulang sandi (R-055)?', bawaan: 'Belum dibuat; prototipe tidak punya login.' },
+  { q: 'R-055', bagian: 'Pemilik', ringkas: 'Perlukah menonaktifkan akun dan mengatur ulang sandi?', bawaan: 'Belum dibuat; prototipe tidak punya login.' },
   { q: 'R-081', bagian: 'Pemilik', ringkas: 'Catatan: pemeriksaan peran di server tidak bisa ditunjukkan prototipe statis.', bawaan: 'Dikerjakan di sistem produksi.' },
   { q: 'Q-08', bagian: 'Operasional', ringkas: 'Format, penomoran, dan waktu terbit penawaran, invoice, nota, dan surat jalan?', bawaan: 'KODE-TAHUNBULAN-URUTAN, urut per bulan per kode: PNW, TRX, INV, SJ, PMB.' },
   { q: 'Q-09', bagian: 'Operasional', ringkas: 'Bolehkah penawaran yang lewat masa berlaku disetujui atau dijadikan transaksi?', bawaan: 'Masih bisa; masa berlaku belum ditegakkan.' },

@@ -176,6 +176,7 @@ var DTK = window.DTK = window.DTK || {};
     if (!['layak', 'rusak'].includes(kondisi)) throw new Error('Kondisi tidak sah');
     if (!state.lokasi.includes(lokasi)) throw new Error('Lokasi tidak sah');
     const { subtotal, dpp } = R.docTotal(t);
+    // shortcut: id dari jumlah retur; pakai nomor maksimum bila retur bisa dihapus
     const r = {
       id: `RT-${state.retur.length + 1}`, transaksi: no, baris: i, sku: l.sku, nama: l.nama, qty, kondisi, lokasi,
       nilai: R.returValue(l, qty, t.ppnRate, subtotal ? dpp / subtotal : 1),
