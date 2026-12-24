@@ -4,6 +4,8 @@ Ada 10 pertanyaan tentang website dan pencatatan toko DTK. Yang paling banyak me
 
 Jawab cukup dengan nomor dan huruf, misalnya "1a, 2b", atau dengan kalimat sendiri. Kalau ada yang belum bisa dijawab, lewati saja: kami memakai jawaban di baris "Kalau tidak dijawab", dan masih bisa diubah.
 
+Huruf hanya menjawab bagian "Pilihan". Bagian lain mohon ditulis dengan kata-kata, dan apa pun yang dikosongkan memakai jawaban di baris "Kalau tidak dijawab".
+
 ## 1. Aturan pembayaran, retur, dan pembatalan [Q-09]
 
 Apa aturan uang muka (DP), cicilan, tempo, retur barang, pengembalian uang, dan pembatalan? Siapa yang menyetujui retur dan pembatalan?
@@ -36,7 +38,7 @@ Kenapa kami tanya: ada harga Rp1, keuntungan semua barang tercatat 0, stok hampi
 
 Pilihan:
 a) boleh dipakai, harga diperiksa dulu oleh Anda atau orang yang Anda tunjuk
-b) jangan dipakai, kami akan mengirim daftar yang benar
+b) jangan dipakai, Anda akan mengirim daftar yang benar
 
 Kalau tidak dijawab: daftar barang dipakai sementara, tetapi semua harga tampil sebagai "Minta penawaran" sampai disahkan. Angka stok di berkas diabaikan. Barang berharga Rp1 dan barang ganda disembunyikan dulu, dan item jasa (misalnya jasa pemasangan) tidak dimasukkan.
 
@@ -84,7 +86,7 @@ Kapan stok dianggap berkurang? Apakah barang boleh dikirim sebagian-sebagian?
 Kenapa kami tanya: ini menentukan angka stok yang tampil setiap hari.
 
 Pilihan:
-a) saat nota dibuat
+a) saat invoice (tagihan) dibuat
 b) saat barang keluar
 c) saat barang keluar, dan barang sudah "dipesankan" sejak penjualan disetujui
 
@@ -115,18 +117,13 @@ b) orang lain (sebutkan)
 
 Kalau tidak dijawab: website kami siapkan dulu tanpa dipasang online. Akun nantinya disarankan atas nama usaha DTK, dan data dicadangkan setiap hari.
 
-## 10. Foto barang [Q-02]
+## 10. Alamat, kontak, dan rekening [Q-12]
 
-Foto barang disimpan di mana, dan siapa yang menyediakan foto yang belum ada?
+Apa alamat usaha, nomor telepon atau kontak lain, dan rekening pembayaran yang dicantumkan di website dan di surat penjualan?
 
-Kenapa kami tanya: berkas daftar barang yang kami pegang belum berisi foto.
+Kenapa kami tanya: data ini tampil ke pelanggan, jadi harus benar dan tidak boleh kami karang.
 
-Pilihan:
-a) sudah ada di komputer atau HP (mohon dikirim)
-b) minta dari pemasok
-c) perlu difoto sendiri
-
-Kalau tidak dijawab: barang tanpa foto memakai gambar umum sesuai jenisnya.
+Kalau tidak dijawab: tidak ada data pengganti. Tempatnya kami kosongkan dulu, dan website serta invoice belum bisa dipakai untuk pelanggan.
 
 ---
 
