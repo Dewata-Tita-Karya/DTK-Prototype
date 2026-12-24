@@ -2,7 +2,7 @@
 
 **Usulan** (`decisions/0001-pvsad-ringkas.md`); persetujuan Nabila: Q-24. Sumber: riset 24 Des. Label: [T] Terukur, [D] Dokumen resmi, [O] Opini/inferensi. Q-xx = keputusan terbuka (`open-questions.md`).
 
-GitHub Free tidak menegakkan branch protection, rulesets, CODEOWNERS, atau required reviewers di repo privat [D]. Tanpa GitHub Team (Q-25; harga belum diverifikasi), penjaganya disiplin, hook `pre-push`, deny rule (diverifikasi di dokumentasi Claude Code 24 Des 2026), dan job CI; job gagal bila `tests/acceptance/` diubah, tanpa bisa mencegah merge [O].
+GitHub Free tidak menegakkan branch protection, rulesets, CODEOWNERS, atau required reviewers di repo privat [D]. Tanpa GitHub Team (Q-25; harga belum diverifikasi), penjaganya disiplin, hook `pre-push`, deny rule (diverifikasi di dokumentasi Claude Code 24 Des 2026), dan job CI; job gagal bila `tests/acceptance/` diubah tanpa label `acceptance`, tanpa bisa mencegah merge [O].
 
 ## Tahap dan gerbang
 
@@ -78,7 +78,7 @@ Regex branch [D]:
 
 ## Selisih dari laporan
 
-Demi empirifikasi mutlak [O]:
+[O]:
 
 1. **Register `docs/evidence/`**: membedakan fakta dari usulan.
 2. **`acceptance-criteria.md` dan `open-questions.md` terpisah** (laporan: inline, `prd.md` ≤3 halaman): agar `tools/check_trace.py` menolak kebutuhan tanpa bukti atau kriteria. Batas 3 halaman tidak dipakai.

@@ -62,3 +62,5 @@ Disalin dari `prd.md`.
 | Simpulan | 0 |
 | Usulan | 18 |
 | Total | 54 |
+
+Dasar = bukti terkuat; klausa mekanisme dalam baris bisa bersandar pada bukti lebih lemah yang ikut dirujuk.

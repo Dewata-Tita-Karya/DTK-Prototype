@@ -40,7 +40,7 @@ Pilihan:
 a) boleh dipakai, harga diperiksa dulu oleh Anda atau orang yang Anda tunjuk
 b) jangan dipakai, Anda akan mengirim daftar yang benar
 
-Kalau tidak dijawab: daftar barang dipakai sementara, tetapi semua harga tampil sebagai "Minta penawaran" sampai disahkan. Angka stok di berkas diabaikan. Barang berharga Rp1 dan barang ganda disembunyikan dulu, dan item jasa (misalnya jasa pemasangan) tidak dimasukkan.
+Kalau tidak dijawab: daftar barang tidak dipakai untuk apa pun yang ditampilkan ke pelanggan sampai Anda menjawab "ya".
 
 ## 4. Data pelanggan [Q-11]
 

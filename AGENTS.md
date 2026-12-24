@@ -38,6 +38,7 @@ Jangan ubah modul orang lain tanpa diminta pemiliknya.
 ## Dilarang untuk agen
 
 - Mengubah `tests/acceptance/**`, `docs/01-requirements/**`, `.github/workflows/**`.
+- Memasang label `acceptance`.
 - Push ke `main`. Jangan push sama sekali tanpa izin manusia.
 - Memasukkan `.xlsx`, `lampiran/`, isi chat, angka upah, nilai penawaran vendor, alamat demo POS, atau kredensial. Rujuk lewat ID sumber.
 
@@ -45,7 +46,7 @@ Penjaga: deny rule di `.claude/settings.json` (Claude Code), hook `.githooks/pre
 
 ## Aturan bukti
 
-- Kebutuhan baru di `docs/prd.md` wajib merujuk fakta `E-xxx` di `docs/evidence/facts.md`, dan pertanyaan `Q-xx` bila dasarnya `Simpulan` atau `Usulan`.
+- Kebutuhan baru di `docs/prd.md` wajib merujuk fakta `E-xxx` di `docs/evidence/facts.md`, dan pertanyaan `Q-xx` bila R itu `Rilis 1` dan dasarnya `Simpulan` atau `Usulan`.
 - Tingkat bukti yang sah: `Langsung` > `Keterangan` > `Sekunder` > `Simpulan` > `Usulan`. Fakta dari sumber `Acuan` paling tinggi `Usulan`.
 - Rujukan ditulis sebagai daftar ID dipisah koma, tanpa rentang. Registri R append-only.
 - Markdown berbahasa Indonesia, UTF-8 tanpa BOM.

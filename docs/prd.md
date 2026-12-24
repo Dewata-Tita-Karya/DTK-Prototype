@@ -184,3 +184,5 @@ Semua AB-01 sampai AB-21 masuk ke R; tidak ada aturan bisnis yang dibuang. Butir
 | Total | 54 |
 
 Dihitung dari kolom `Dasar` dan `Rilis` di tabel di atas. Kedelapan belas R `Usulan` (R-004, R-021, R-023, R-024, R-027, R-040, R-041, R-050, R-067, R-069, R-071, R-072, R-075, R-076, R-078, R-079, R-080, R-081) bersandar pada PRD v0.9, demo POS, atau usulan tim, dan masing-masing menunggu pertanyaan terbuka.
+
+Dasar = bukti terkuat; klausa mekanisme dalam baris bisa bersandar pada bukti lebih lemah yang ikut dirujuk.

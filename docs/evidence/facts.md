@@ -114,7 +114,7 @@ Fakta di sini adalah pernyataan netral tentang isi sumber, bukan kebutuhan. Blok
 | E-309 | Kiriman antar gudang di demo POS: stok tujuan bertambah setelah diterima, selisih tercatat. PRD v0.9 memakainya di alur kiriman antarlokasi. | S-09 bagian 2 | Langsung |
 | E-310 | Pembelian di demo POS: permintaan barang, lalu "Terima barang" menambah stok dan bisa memperbarui harga beli. PRD v0.9 memakainya di P-14. | S-09 bagian 2 | Langsung |
 | E-311 | Kasir demo POS menerima tunai, transfer, atau QRIS, dengan diskon rupiah. PRD v0.9 memakainya di alur penjualan kasir. | S-09 bagian 2 | Langsung |
-| E-312 | Demo POS tidak punya fitur retur; hanya pembatalan faktur. PRD v0.9 merancang retur baru. | S-09 bagian 2 | Langsung |
+| E-312 | Demo POS tidak ditemukan fitur retur; hanya pembatalan faktur. PRD v0.9 merancang retur baru. | S-09 bagian 2 | Langsung |
 | E-313 | Demo POS memakai zona waktu WITA. PRD v0.9 memakainya di AB-21. | S-09 bagian 2 | Langsung |
 | E-314 | Laba rugi demo POS memakai HPP dari harga beli barang saat terjual. | S-09 bagian 2 | Langsung |
 | E-315 | Demo POS juga memuat kas dan bank, belanja operasional, laba rugi, SDM dan absensi, kop perusahaan, riwayat aktivitas, dan pengaturan. | S-09 bagian 2 | Langsung |
@@ -136,7 +136,7 @@ Fakta di sini adalah pernyataan netral tentang isi sumber, bukan kebutuhan. Blok
 | E-411 | Pada 22 Des 04.13, Nabila menyatakan belum memberi tahu pemilik. | S-07 baris 40 | Keterangan |
 | E-412 | Pada 22 Des 13.53, Nabila menyatakan belum ada informasi budget klien. | S-07 baris 53, 54 | Keterangan |
 | E-413 | Aditya bertanya apakah klien sudah menyetujui (22 Des 04.39). | S-07 baris 51 | Keterangan |
-| E-414 | Aditya menyatakan kewalahan dengan banyaknya informasi dan mempertanyakan jadwal pada penawaran vendor; Nabiel menjawab tahap itu masih brainstorming, pengumpulan info, dan estimasi. | S-07 baris 46, 47, 48, 49 | Keterangan |
+| E-414 | Aditya menilai informasinya terlalu banyak dan mempertanyakan jadwal pada penawaran vendor; Nabiel menjawab tahap itu masih brainstorming, pengumpulan info, dan estimasi. | S-07 baris 46, 47, 48, 49 | Keterangan |
 | E-415 | Nabiel mengarahkan ke spec-driven development dan membagikan dua berkas metodologi PVSAD (22 Des 15.19 sampai 15.43). | S-07 baris 62, 65, 66 | Keterangan |
 | E-416 | Aditya menilai metodologi itu efisien dan meminta kualifikasi pengguna website diperjelas (22 Des 22.37). | S-07 baris 69, 70 | Keterangan |
 | E-417 | Nabiel bersedia ikut asal proyek boleh dicantumkan di portofolio (LinkedIn, CV); Nabila menilai itu tidak masalah. | S-07 baris 78, 79, 80 | Keterangan |

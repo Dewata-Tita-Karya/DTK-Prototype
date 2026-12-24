@@ -35,7 +35,7 @@ Satu kriteria atau lebih untuk setiap kebutuhan di `prd.md` yang bukan `Di luar`
 - Maka harga, satuan, dan ketersediaan berganti ke nilai varian kedua, varian tanpa foto menampilkan gambar bawaan kategori, dan tombol tanya harga lewat WhatsApp tetap tampil.
 
 ### AC-006 — R-006: Barang tanpa harga sah menjadi permintaan penawaran (dulu UAT-08)
-- Diketahui keranjang berisi satu SKU berharga sah dan satu SKU berharga Rp1 yang belum disahkan.
+- Diketahui keranjang berisi satu SKU berharga sah dan satu SKU berharga Rp15.000 yang harganya belum disahkan.
 - Ketika pengunjung membuka detail kedua SKU dan mengirim permintaan.
 - Maka SKU pertama menampilkan harganya, SKU kedua menampilkan "Minta penawaran" tanpa angka, permintaan tersimpan sebagai permintaan penawaran, dan harga beli atau margin tidak ada di HTML maupun respons halaman.
 
@@ -175,8 +175,9 @@ Satu kriteria atau lebih untuk setiap kebutuhan di `prd.md` yang bukan `Di luar`
 
 ### AC-030 — R-033: Master barang dengan atribut lengkap
 - Diketahui petugas membuat produk induk dengan dua SKU berbeda diameter.
-- Ketika petugas mengisi merek, kategori, ukuran, kelas, bahan, satuan "batang", kode barang, dan menandai satu SKU tidak tampil di website.
-- Maka kedua SKU tersimpan dengan SKU unik, dan hanya satu yang tampil di katalog; SKU kedua dengan kode yang sama ditolak.
+- Ketika petugas mengisi merek, kategori, ukuran, kelas, bahan, satuan "batang", kode barang, menandai satu SKU tidak tampil di website, lalu menambahkan SKU ketiga dengan kode barang yang sama dengan SKU kedua.
+- Maka dua SKU pertama tersimpan dengan SKU unik, dan hanya satu yang tampil di katalog.
+- Maka SKU ketiga dengan kode yang sama ditolak.
 
 ### AC-031 — R-034: Riwayat harga
 - Diketahui harga jual SKU A Rp25.000.
@@ -379,7 +380,7 @@ Satu kriteria atau lebih untuk setiap kebutuhan di `prd.md` yang bukan `Di luar`
 ### AC-067 — R-072: Uji otomatis dan prosedur
 - Diketahui repo aplikasi.
 - Ketika rangkaian uji dijalankan dan prosedur pemasangan diikuti oleh anggota tim lain.
-- Maka uji AC-020, AC-024, AC-036, AC-038, dan AC-041 lulus otomatis, dan aplikasi terpasang di server kosong hanya dengan langkah tertulis.
+- Maka uji AC-019, AC-020, AC-024, AC-036, AC-038, dan AC-041 lulus otomatis, dan aplikasi terpasang di server kosong hanya dengan langkah tertulis.
 
 ### AC-068 — R-073: Barcode scanner
 - Diketahui pemindai USB yang bekerja seperti keyboard.
