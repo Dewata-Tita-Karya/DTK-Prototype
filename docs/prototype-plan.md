@@ -30,18 +30,21 @@ Paling banyak 2 putaran (PVSAD Ringkas), masing-masing 1–2 hari. Kode hidup di
 
 ### Putaran 01: katalog, keranjang, lalu pesan WhatsApp di HP
 
-Timebox: 1–2 hari. Data: 30 SKU nyata dari products.xlsx (S-05, profilnya di `evidence/data-produk.md`), tanpa harga Rp1 dan tanpa varian kembar.
+Timebox: 1–2 hari. Data: 30 SKU nyata dari products.xlsx (S-05, profilnya di `evidence/data-produk.md`), tanpa harga Rp1 dan tanpa varian kembar. Selama Q-01 belum dijawab "ya", berkas JSON-nya diabaikan git dan tidak pernah di-commit atau di-push; data karangan boleh dipakai sebagai gantinya.
 
-| Butir | Yang diuji | R | Q | Terbukti bila |
-|---|---|---|---|---|
-| F14 | Pesan WhatsApp berisi rincian yang dikirim pelanggan sendiri | R-009 | Q-10, Q-11 | Penjual bisa menyusun penawaran dari pesan saja, tanpa bertanya ulang soal barang dan jumlah |
-| F35 | Dua atau tiga pilihan warna dan suasana | R-065 | Q-16 | Pemilik memilih satu |
-| F40-F42 | Nyaman di HP, foto, tombol WhatsApp | R-005, R-065, R-066 | Q-02 | Lolos AC-060: teks minimal 16 px, kontras minimal 4,5:1, tombol WhatsApp terlihat tanpa menggulir |
-| F43-F44 | Website yang disukai dan tidak disukai (belum diisi pemilik) | R-065 | Q-16 | Pemilik menyebut setidaknya satu contoh atau alasan |
-| F55 | Kebutuhan lain setelah melihat contoh | | | Setiap permintaan baru tercatat di temuan |
-| F11 terhadap K-04 | Harga tampil berdampingan dengan "Minta penawaran" | R-006 | Q-01, Q-07 | Pemilik memilih: semua harga tampil, atau hanya yang sah |
-| Format pesan | Urutan dan panjang pesan, tombol salin rincian | R-009 | Q-10 | Pesan berisi 10 SKU tetap utuh di WhatsApp dan terbaca |
-| Pencarian | "tee 20mm fish" dan nomor SKU | R-003, R-004 | Q-03 | Penonton menemukan 3 barang yang disebutkan tanpa dibantu |
+| Butir | Yang diuji | R | Q | Terbukti bila | Bila tidak terbukti |
+|---|---|---|---|---|---|
+| F14 | Pesan WhatsApp berisi rincian yang dikirim pelanggan sendiri | R-009 | Q-10, Q-11 | Penjual bisa menyusun penawaran dari pesan saja, tanpa bertanya ulang soal barang dan jumlah | Revisi isian pesan di R-009 |
+| F35 | Dua atau tiga pilihan warna dan suasana | R-065 | Q-16 | Pemilik memilih satu | Q-16 tetap terbuka; kumpulkan contoh dari pemilik sebelum desain |
+| F40-F42 | Nyaman di HP, foto, tombol WhatsApp | R-005, R-065, R-066 | Q-02 | Lolos AC-060: teks minimal 16 px, kontras minimal 4,5:1, foto tampil, tombol WhatsApp terlihat tanpa menggulir | Revisi R-005 atau R-065; bila sebabnya gambar bawaan, tanyakan foto (Q-02) |
+| F43-F44 | Website yang disukai dan tidak disukai (belum diisi pemilik) | R-065 | Q-16 | Pemilik menyebut minimal satu website atau tampilan yang disukai dan satu yang tidak, masing-masing dengan alasan | Q-16 tetap terbuka; R-065 tidak diubah |
+| F11 terhadap K-04 | Harga tampil berdampingan dengan "Minta penawaran" | R-006 | Q-01, Q-07 | Pemilik menerima hanya harga sah yang tampil | Pemilik ingin semua harga tampil: revisi R-006 |
+| Format pesan | Urutan dan panjang pesan, tombol salin rincian | R-009 | Q-10 | Pesan berisi 10 SKU tetap utuh di WhatsApp dan terbaca | Revisi R-009: ringkas pesan, salin rincian untuk keranjang panjang |
+| Pencarian | "tee 20mm fish" dan nomor SKU | R-003, R-004 | Q-03 | Penonton menemukan 3 barang yang disebutkan tanpa dibantu | Revisi R-004 (cara cari) atau R-003 (saringan); bila sebabnya kode barang, Q-03 |
+
+Barang yang dicari dalam uji Pencarian, termasuk contoh "tee 20mm fish", harus termasuk dalam 30 SKU. Bila memakai data karangan, buat barang padanannya.
+
+F55 (kebutuhan lain setelah melihat contoh) adalah masukan terbuka, bukan pertanyaan yang diuji. Permintaan baru dicatat di temuan dan masuk `prd.md` sebagai baris kandidat.
 
 R-007, R-008, dan R-041 ikut terlihat di layar yang sama (A-05, A-06).
 
@@ -51,13 +54,19 @@ Dijalankan hanya bila putaran 01 tidak mengubah alur pesanan. Bila alur berubah,
 
 Timebox: 1–2 hari. Layar saja, dengan data contoh, di komputer / laptop.
 
-Yang diuji: A-07 sampai A-10 (R-015, R-016, R-017, R-048, R-049, R-076, R-079, R-039, R-050, R-021). Terbukti bila penonton menjalankan permintaan sampai surat jalan tanpa mengetik ulang barang, dan pemilik menyatakan isi serta urutan dokumen sesuai atau menyebut bedanya.
+| Asumsi | R | Q | Terbukti bila | Bila tidak terbukti |
+|---|---|---|---|---|
+| A-07 | R-015, R-016, R-017, R-048, R-049, R-076 | Q-08, Q-11 | Penonton menjalankan permintaan sampai surat jalan tanpa mengetik ulang barang | Revisi alur atau status di R-015, R-016, R-017, atau R-076 |
+| A-08 | R-039, R-079 | Q-05 | Pemilik menyatakan stok berkurang saat barang keluar dan pengiriman boleh bertahap, sesuai urutan layar | Revisi R-039 atau R-079; Q-05 dijawab dengan pilihan pemilik |
+| A-09 | R-048, R-049, R-050 | Q-08, Q-12 | Pemilik menyatakan isi, nomor, dan urutan dokumen sesuai | Revisi R-048, R-049, atau R-050 mengikuti contoh dari pemilik |
+| A-10 | R-020, R-021 | Q-07 | Pemilik menyatakan susunan total, pilihan PPN, dan bawaan 0% sesuai | Revisi R-021; status PKP tetap ditanyakan lewat Q-07 |
 
 ## Penonton, pencatatan, dan kondisi selesai
 
 Berlaku untuk kedua putaran.
 
 - **Penonton:** pemilik (lewat Nabila) dan minimal satu calon karyawan. Penonton memegang sendiri HP atau laptop; tim memberi tugas lalu diam.
+- **Lewat panggilan video:** bila penonton tidak memegang sendiri perangkatnya, hasilnya paling tinggi `partly`.
 - **Data saat uji:** nama dan telepon karangan, bukan data pelanggan asli.
 - **Pencatatan:** satu blok per pertanyaan di bagian Temuan, memakai templat PVSAD bagian 10:
 
@@ -75,7 +84,8 @@ Carry into architecture? (concept only, never code):
 ## Syarat masuk
 
 - [ ] `uv run --no-project python tools/check_trace.py docs` lolos.
-- [ ] `owner-questions.md` sudah dikirim ke pemilik. Jawaban tidak wajib sudah datang.
+- [ ] `owner-questions.md` sudah dikirim ke pemilik. Jawaban tidak wajib sudah datang, kecuali Q-01 untuk data asli.
+- [ ] Q-01 sudah dijawab "ya", atau data karangan yang dipakai.
 - [ ] Repo `dtk-sandbox` sudah diputuskan dan dibuat (Q-26).
 
 ## Brief putaran 01
@@ -94,18 +104,19 @@ THROWAWAY: kode di repo ini tidak boleh disalin ke kode produksi; fitur ditulis 
 ### Teknologi
 
 - HTML statis dan JavaScript, tanpa backend, tanpa framework.
-- Data dari satu berkas JSON hasil ekspor 30 SKU: SKU, merek, kategori, nama, ukuran, satuan. Pilih beberapa produk induk yang punya beberapa ukuran, sertakan satuan meter bila ada. Jangan sertakan harga beli, margin, stok, item jasa, harga Rp1, atau varian kembar.
+- Data dari satu berkas `public/data.json` hasil ekspor 30 SKU: SKU, merek, kategori, nama, ukuran, satuan. Pilih beberapa produk induk yang punya beberapa ukuran, sertakan satuan meter bila ada. Jangan sertakan harga beli, margin, stok, item jasa, harga Rp1, atau varian kembar. Barang yang dicari dalam uji pencarian harus termasuk.
+- `public/data.json` masuk `.gitignore` sebelum berkasnya dibuat, dan tidak pernah di-commit atau di-push sampai Q-01 dijawab "ya". Server LAN membacanya dari disk.
 - Harga di JSON adalah angka karangan berlabel "harga contoh", karena belum ada harga yang disahkan (Q-01). Separuh SKU berharga, separuh "Minta penawaran". Status "Tersedia" atau "Tanyakan stok" juga karangan.
 - Tanpa foto asli, pakai gambar bawaan buatan sendiri per kategori. Jangan mengambil gambar dari situs lain.
 - Tautan WhatsApp `https://wa.me/?text=<pesan ter-encode>` tanpa nomor, sehingga penguji memilih sendiri penerimanya (Q-10). Nomor referensi cukup dibuat di browser.
 - Tombol salin rincian: `navigator.clipboard` tidak tersedia di HTTP selain localhost, jadi tampilkan teksnya di kotak yang bisa diseleksi dan disalin manual.
-- Repo bersifat privat, karena JSON memuat nama barang asli. Bila pemilik menolak datanya dipakai (Q-01), ganti dengan data karangan.
+- Repo bersifat privat. Bila pemilik menolak datanya dipakai (Q-01), ganti dengan data karangan.
 
 ### Cara membuka
 
-1. Di folder repo: `uv run --no-project python -m http.server 8000`
+1. Di folder repo: `uv run --no-project python -m http.server 8000 --directory public`
 2. Laptop dan HP di Wi-Fi yang sama. Buka `http://<IP-laptop>:8000` di HP.
-3. Halaman tidak dipasang online. Bila pemilik tidak bisa bertemu langsung, Nabila menunjukkan lewat panggilan video.
+3. Halaman tidak dipasang online. Bila pemilik tidak bisa bertemu langsung, Nabila menunjukkan lewat panggilan video, dan hasilnya dicatat `partly`.
 
 ## Temuan
 
