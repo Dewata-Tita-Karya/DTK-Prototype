@@ -35,18 +35,18 @@ Batas yang sudah selaras antara formulir, BRD, dan PRD v0.9 dicatat di bagian No
 | R-001 | Website publik punya beranda, profil perusahaan, alamat, peta, dan kontak. (dulu W-01, W-12, BR-01) | E-029, E-051 | Langsung | Rilis 1 | Q-12, Q-14 |
 | R-002 | Halaman layanan, proyek / portofolio, artikel, dan FAQ diluncurkan bertahap sesuai kesiapan konten dan dikelola tanpa mengubah kode. (dulu BR-11; K-02) | E-029, E-119, E-502 | Langsung | Lanjutan | Q-17 |
 | R-003 | Katalog online mengelompokkan SKU per produk induk, bisa disaring menurut kategori, merek, dan ukuran, dan bernomor halaman. (dulu W-02, BR-02) | E-016, E-029, E-051 | Langsung | Rilis 1 | Q-01 |
-| R-004 | Pencarian katalog mencocokkan nama, ukuran, merek, dan SKU, termasuk gabungan kata kunci. (dulu W-03, BR-02) | E-510, E-518 | Usulan | Rilis 1 | Q-03 |
+| R-004 | Pencarian katalog mencocokkan nama, ukuran, merek, dan SKU, termasuk gabungan kata kunci. (dulu W-03, BR-02) | E-519 | Usulan | Rilis 1 | Q-03 |
 | R-005 | Halaman detail produk memuat nama, foto, merek, ukuran / spesifikasi, satuan, deskripsi, harga, dan tombol tanya harga lewat WhatsApp. Harga, satuan, dan ketersediaan mengikuti varian yang dipilih. Produk tanpa foto memakai gambar bawaan kategori. (dulu W-04, BR-02) | E-030, E-031, E-041, E-042, E-517 | Langsung | Rilis 1 | Q-02 |
 | R-006 | Harga katalog tampil di website untuk SKU aktif yang harganya sudah disahkan. SKU yang harganya belum disahkan, misalnya Rp1 atau margin 0, menampilkan "Minta penawaran" tanpa angka dan tetap bisa masuk keranjang. Harga beli dan margin tidak pernah tampil. (dulu AB-04, W-04; K-04) | E-011, E-117, E-504 | Langsung | Rilis 1 | Q-01, Q-07 |
 | R-007 | Ketersediaan tampil sebagai "Tersedia" atau "Tanyakan stok", tanpa angka stok. (dulu W-05) | E-117 | Sekunder | Rilis 1 | Q-04 |
 | R-008 | Keranjang tanpa akun: pelanggan menambah, mengubah jumlah, dan menghapus beberapa SKU, dengan estimasi subtotal dari harga katalog. Jumlah boleh desimal untuk satuan meter. (dulu W-06, BR-03) | E-104, E-111 | Sekunder | Rilis 1 | Q-33 |
 | R-009 | Tombol "Minta penawaran via WhatsApp" menyusun pesan ke nomor perusahaan yang bisa diatur. Pesan memuat nama pelanggan, nama perusahaan, telepon, daftar produk (SKU, nama, ukuran, satuan), jumlah tiap produk, lokasi pengiriman, estimasi total, dan nomor referensi. Pelanggan mengirim pesan itu sendiri; untuk keranjang panjang tersedia tombol salin rincian. (dulu W-10, BR-04; K-03) | E-014, E-015, E-042, E-111, E-503 | Langsung | Rilis 1 | Q-10, Q-11 |
 | R-010 | Sebelum WhatsApp dibuka, permintaan dan rinciannya disimpan dengan nomor referensi unik. Harga dihitung ulang di server dari katalog; harga kiriman browser diabaikan. Permintaan tidak mengurangi stok dan tidak berarti pesan terkirim. (dulu W-07, W-08, BR-05; K-03) | E-105, E-107, E-503 | Sekunder | Rilis 1 | Q-11 |
-| R-011 | SEO dasar: judul dan deskripsi per halaman, peta situs, URL rapi, dan data terstruktur produk. (dulu W-11) | E-510 | Usulan | Lanjutan |  |
+| R-011 | SEO dasar: judul dan deskripsi per halaman, peta situs, URL rapi, dan data terstruktur produk. (dulu W-11) | E-520 | Usulan | Lanjutan |  |
 | R-012 | Website publik tersedia dalam bahasa Indonesia dan Inggris; back office tetap bahasa Indonesia sampai dikonfirmasi. (dulu NF-08, QR-04; K-01) | E-039, E-119, E-501 | Langsung | Lanjutan | Q-17 |
 | R-013 | Akun atau login pelanggan. | E-104 | Sekunder | Di luar |  |
 | R-014 | Otomatisasi pengiriman pesan WhatsApp. | E-103, E-111 | Sekunder | Di luar |  |
-| R-075 | Teks, foto, alamat, kontak, dan jam buka diubah staf berwenang tanpa developer; halaman kontak punya tombol rute. (dulu W-01, W-12) | E-510 | Usulan | Rilis 1 | Q-35 |
+| R-075 | Teks, foto, alamat, kontak, dan jam buka diubah staf berwenang tanpa developer; halaman kontak punya tombol rute. (dulu W-01, W-12) | E-521 | Usulan | Rilis 1 | Q-35 |
 
 ## Penjualan
 
@@ -54,7 +54,7 @@ Batas yang sudah selaras antara formulir, BRD, dan PRD v0.9 dicatat di bagian No
 |---|---|---|---|---|---|
 | R-015 | Petugas membuat dan merevisi penawaran harga untuk pelanggan, berisi nama perusahaan, barang, ukuran, jumlah, dan lokasi pengiriman, lalu mencetak atau mengunduhnya. (dulu P-08, BR-06) | E-012, E-013, E-024, E-050 | Langsung | Rilis 1 | Q-08 |
 | R-016 | Penawaran yang disetujui dijadikan transaksi tanpa input ulang; barang dan harga final tersalin dari penawaran. (dulu P-08, P-10, BR-07) | E-106 | Sekunder | Rilis 1 |  |
-| R-017 | Petugas membuka daftar permintaan website, lalu menjadikannya penawaran, transaksi, atau menolaknya dengan alasan. Status tindak lanjut diubah manual. (dulu P-13, BR-05) | E-047, E-105 | Langsung | Rilis 1 | Q-11 |
+| R-017 | Petugas membuka daftar permintaan website, lalu menjadikannya penawaran atau transaksi dengan barang dan jumlah yang sama tanpa mengetik ulang, atau menolaknya dengan alasan. Status tindak lanjut diubah manual. (dulu P-13, BR-05) | E-047, E-105 | Langsung | Rilis 1 | Q-11 |
 | R-018 | Penjualan dari toko, telepon, sales, email, atau proyek dicatat sebagai transaksi tanpa melalui website, lengkap dengan pelanggan, barang, jumlah, dan harga final. (dulu BR-08) | E-008, E-023, E-051 | Langsung | Rilis 1 |  |
 | R-019 | Data pelanggan: nama, perusahaan, telepon, dan lokasi pengiriman, dipakai ulang di penawaran dan transaksi. (dulu P-07) | E-009, E-013, E-014 | Langsung | Rilis 1 | Q-11 |
 | R-020 | Barang, harga final, diskon, biaya tambahan, dan pajak disalin ke penawaran, transaksi, dan dokumen saat dibuat. Perubahan harga master tidak mengubah dokumen lama. (dulu AB-03) | E-109 | Sekunder | Rilis 1 | Q-07 |
@@ -104,7 +104,7 @@ Batas yang sudah selaras antara formulir, BRD, dan PRD v0.9 dicatat di bagian No
 | R-051 | Nota penjualan dan bukti pembayaran. (dulu BR-09; K-08) | E-024, E-508 | Langsung | Lanjutan | Q-08 |
 | R-052 | Banyak kop perusahaan untuk satu usaha. | E-319 | Usulan | Di luar |  |
 | R-053 | Hitung ongkir otomatis dan integrasi ekspedisi. | E-103 | Sekunder | Di luar |  |
-| R-079 | Satu transaksi boleh punya beberapa surat jalan untuk pengiriman bertahap, dan total jumlah semua surat jalan tidak melebihi jumlah transaksi dikurangi retur. Surat jalan memuat tanggal kirim, sopir, nomor kendaraan atau ekspedisi dan resi, serta kolom tanda tangan. (dulu AB-15, P-12) | E-320 | Usulan | Rilis 1 | Q-05, Q-08 |
+| R-079 | Satu transaksi boleh punya beberapa surat jalan untuk pengiriman bertahap, dan total jumlah semua surat jalan tidak melebihi jumlah transaksi dikurangi retur. Surat jalan memuat tanggal kirim, sopir, nomor kendaraan atau ekspedisi dan resi, serta kolom tanda tangan. (dulu AB-15, P-12) | E-522 | Usulan | Rilis 1 | Q-05, Q-08 |
 
 ## Akun dan akses
 
@@ -115,6 +115,7 @@ Batas yang sudah selaras antara formulir, BRD, dan PRD v0.9 dicatat di bagian No
 | R-056 | Hanya pemilik yang mengatur akses. Peran awal: pemilik, admin / sales, dan gudang; satu orang boleh memegang beberapa peran. (dulu P-17, BR-18; K-07) | E-045, E-049, E-118, E-507 | Langsung | Rilis 1 | Q-13 |
 | R-057 | Harga beli, margin, laba, data pelanggan, pembayaran, dan angka stok hanya terlihat oleh peran berwenang dan tidak pernah muncul di halaman publik atau di respons untuk peran lain. (dulu NF-02, QR-05) | E-117 | Sekunder | Rilis 1 | Q-13 |
 | R-058 | Riwayat aktivitas mencatat login serta perubahan harga, stok, transaksi, pembayaran, dan pengguna: siapa, kapan, apa yang berubah, dan alasannya. (dulu P-18, BR-19) | E-115 | Sekunder | Lanjutan |  |
+| R-081 | Setiap aksi internal (ubah harga, ubah stok, batal transaksi, catat pembayaran, atur pengguna) diperiksa terhadap peran pengguna di server, bukan hanya dengan menyembunyikan tombol. (dulu NF-01, P-17) | E-524 | Usulan | Rilis 1 | Q-13, Q-38 |
 
 ## Laporan
 
@@ -134,14 +135,14 @@ Batas yang sudah selaras antara formulir, BRD, dan PRD v0.9 dicatat di bagian No
 | R-065 | Tampilan modern dan profesional, tulisan cukup besar, kontras jelas, dan label sederhana; foto produk jelas dan tombol WhatsApp mudah ditemukan di setiap halaman produk. (dulu QR-01, QR-02) | E-034, E-036, E-041, E-042 | Langsung | Rilis 1 | Q-16 |
 | R-066 | Website nyaman dipakai di HP, tablet, dan komputer; back office desktop-first untuk laptop. (dulu NF-07, QR-02, QR-03) | E-033, E-040, E-046, E-120 | Langsung | Rilis 1 |  |
 | R-067 | Halaman katalog termuat kurang dari 2,5 detik pada jaringan 4G dengan katalog 3.535 SKU. (dulu NF-05) | E-202 | Usulan | Rilis 1 | Q-34 |
-| R-068 | Hak akses diperiksa di server untuk setiap halaman, aksi, dan respons internal, bukan hanya dengan menyembunyikan tombol. (dulu NF-01, QR-05) | E-117 | Sekunder | Rilis 1 |  |
+| R-068 | Pengunjung publik yang belum login tidak bisa membuka halaman, aksi, atau respons internal, dan data biaya, margin, pembayaran, pelanggan, serta stok internal tidak pernah dikirim ke halaman publik. (dulu NF-01, QR-05) | E-117 | Sekunder | Rilis 1 |  |
 | R-069 | Formulir permintaan publik dibatasi laju pengirimannya dan diberi honeypot untuk menahan pengiriman otomatis. (dulu W-13) | E-503 | Usulan | Rilis 1 | Q-11 |
 | R-070 | Cadangan basis data harian di luar server utama, disimpan 30 hari; pemulihan diuji sebelum rilis. (dulu NF-06, QR-06) | E-124 | Sekunder | Rilis 1 | Q-20 |
 | R-071 | Waktu bisnis memakai WITA (Asia/Makassar), dan uang dicatat dalam rupiah bulat tanpa desimal. (dulu AB-21) | E-313 | Usulan | Rilis 1 | Q-37 |
 | R-072 | Aturan stok dan uang punya uji otomatis; prosedur pemasangan dan pemulihan terdokumentasi. (dulu NF-09) | E-512 | Usulan | Rilis 1 | Q-20 |
 | R-073 | Dukungan barcode scanner. (dulu PRD v0.9 bagian 13) | E-103, E-511 | Sekunder | Lanjutan | Q-18 |
 | R-074 | Aplikasi mobile native. | E-103 | Sekunder | Di luar |  |
-| R-080 | HTTPS, penahanan login setelah beberapa kali gagal, dan validasi berkas unggahan untuk menjaga data internal. (dulu NF-01) | E-504 | Usulan | Rilis 1 | Q-36 |
+| R-080 | HTTPS, penahanan login setelah beberapa kali gagal, dan validasi berkas unggahan untuk menjaga data internal. (dulu NF-01) | E-523 | Usulan | Rilis 1 | Q-36 |
 
 ## Konflik yang diputuskan
 
@@ -179,7 +180,7 @@ Semua AB-01 sampai AB-21 masuk ke R; tidak ada aturan bisnis yang dibuang. Butir
 | Keterangan | 1 |
 | Sekunder | 11 |
 | Simpulan | 0 |
-| Usulan | 17 |
-| Total | 53 |
+| Usulan | 18 |
+| Total | 54 |
 
-Dihitung dari kolom `Dasar` dan `Rilis` di tabel di atas. Ketujuh belas R `Usulan` (R-004, R-021, R-023, R-024, R-027, R-040, R-041, R-050, R-067, R-069, R-071, R-072, R-075, R-076, R-078, R-079, R-080) bersandar pada PRD v0.9, demo POS, atau usulan tim, dan masing-masing menunggu pertanyaan terbuka.
+Dihitung dari kolom `Dasar` dan `Rilis` di tabel di atas. Kedelapan belas R `Usulan` (R-004, R-021, R-023, R-024, R-027, R-040, R-041, R-050, R-067, R-069, R-071, R-072, R-075, R-076, R-078, R-079, R-080, R-081) bersandar pada PRD v0.9, demo POS, atau usulan tim, dan masing-masing menunggu pertanyaan terbuka.

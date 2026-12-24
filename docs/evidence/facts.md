@@ -161,3 +161,9 @@ Fakta di sini adalah pernyataan netral tentang isi sumber, bukan kebutuhan. Blok
 | E-516 | Usulan: masukkan perkiraan biaya infrastruktur BRD 7.3 ke PRD; penanggungnya belum jelas. | S-11 Biaya infrastruktur | Usulan |
 | E-517 | Usulan: minta berkas foto produk ke pemilik, karena F31 menyebut sebagian besar tersedia tetapi products.xlsx tidak memuat foto. | S-11 Foto produk | Usulan |
 | E-518 | Usulan: pertahankan SKU dari products.xlsx sebagai kode barang, karena F17 menjawab "belum tahu". | S-11 Kode barang | Usulan |
+| E-519 | PRD v0.9 W-03 mengusulkan pencarian katalog berdasarkan nama, ukuran, merek, dan SKU, termasuk gabungan kata kunci. | S-03 W-03 | Usulan |
+| E-520 | PRD v0.9 W-11 mengusulkan SEO dasar: judul dan deskripsi per halaman, peta situs, URL rapi, dan data terstruktur produk. | S-03 W-11 | Usulan |
+| E-521 | PRD v0.9 W-01 dan W-12 mengusulkan isi halaman informasi, termasuk kontak dan jam buka, bisa diubah super admin tanpa bantuan pengembang, dan halaman kontak menampilkan peta serta tombol rute. | S-03 W-01 | Usulan |
+| E-522 | PRD v0.9 AB-15 dan bagian 7.5 mengusulkan beberapa surat jalan per faktur untuk pengiriman bertahap, total jumlahnya tidak melebihi jumlah faktur dikurangi retur, dan isian sopir, nomor kendaraan, ekspedisi, nomor resi, serta kolom tanda tangan. | S-03 AB-15 | Usulan |
+| E-523 | PRD v0.9 NF-01 dan bagian 12 mengusulkan koneksi terenkripsi (HTTPS), pembatasan percobaan login, dan validasi berkas unggahan. | S-03 NF-01 | Usulan |
+| E-524 | PRD v0.9 bagian 5 mengusulkan tabel kemampuan per peran (super admin, kasir / penjualan, gudang) yang diperiksa di server melalui policy. | S-03 bagian 5 | Usulan |

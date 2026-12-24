@@ -16,7 +16,7 @@ Kolom `Memblokir` diisi setelah kebutuhan di `prd.md` diberi ID.
 | Q-10 | Nomor WhatsApp mana yang menerima pesanan dari website (F15; D-06; E-015)? | Pemilik | Nabila | R-009 | Terbuka |
 | Q-11 | Data kontak pelanggan apa yang wajib diisi, apakah permintaannya boleh disimpan dengan persetujuan pelanggan, dan berapa lama disimpan (D-06; E-014, E-105)? | Pemilik | Nabila | R-009, R-010, R-017, R-019, R-069, R-077 | Terbuka |
 | Q-12 | Apa alamat usaha, data kontak, dan rekening pembayaran yang dicantumkan di website dan dokumen (E-029, E-024)? | Pemilik | Nabila | R-001, R-048 | Terbuka |
-| Q-13 | Siapa boleh mengubah harga, stok, transaksi, dan pembayaran, dan siapa boleh melihat biaya serta margin? Bagaimana peran admin, sales, dan keuangan dipetakan (D-07; E-045, E-049, E-507)? | Pemilik | Nabila | R-030, R-034, R-044, R-056, R-057 | Terbuka |
+| Q-13 | Siapa boleh mengubah harga, stok, transaksi, dan pembayaran, dan siapa boleh melihat biaya serta margin? Bagaimana peran admin, sales, dan keuangan dipetakan (D-07; E-045, E-049, E-507)? | Pemilik | Nabila | R-030, R-034, R-044, R-056, R-057, R-081 | Terbuka |
 | Q-14 | Informasi perusahaan apa yang wajib diketahui pelanggan sebelum menghubungi sales (F32; E-032)? | Pemilik | Nabila | R-001 | Terbuka |
 | Q-15 | Pelanggan seperti apa yang menjadi sasaran pengguna website, misalnya perorangan, kontraktor, atau instansi (E-009, E-416)? | Pemilik | Nabila |  | Terbuka |
 | Q-16 | Warna dan suasana tampilan apa yang dipilih setelah melihat contoh, dan website mana yang disukai atau tidak disukai (F35, F43, F44; E-035, E-043, E-044)? | Pemilik | Nabila | R-065 | Terbuka |
@@ -41,6 +41,7 @@ Kolom `Memblokir` diisi setelah kebutuhan di `prd.md` diberi ID.
 | Q-35 | Siapa yang mengubah isi halaman profil, kontak, dan jam buka setelah rilis, dan apakah harus bisa tanpa developer? | Pemilik | Nabila | R-075 | Terbuka |
 | Q-36 | Apakah HTTPS, penahanan login 1 menit setelah 5 kali gagal, dan unggahan yang dibatasi ke berkas gambar cukup sebagai pengaman awal? | Nabiel | Nabiel | R-080 | Terbuka |
 | Q-37 | Apakah waktu transaksi dicatat dalam WITA dan nilai uang dalam rupiah tanpa sen (E-313)? | Pemilik | Nabila | R-071 | Terbuka |
+| Q-38 | Apakah setiap aksi internal diperiksa per peran di server (policy per aksi), dan tabel kemampuan per peran dari PRD v0.9 bagian 5 dipakai sebagai titik awal? | Nabiel | Nabiel | R-081 | Terbuka |
 
 ## Non-tujuan
 
