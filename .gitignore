@@ -1,0 +1,6 @@
+*.xlsx
+starting-point.txt
+lampiran/
+.env
+__pycache__/
+.pytest_cache/
