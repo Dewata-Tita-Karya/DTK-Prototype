@@ -205,3 +205,14 @@ def test_guard_errors(docs_dir, name, old, new, error):
 def test_missing_file_fails(docs_dir):
     (docs_dir / "prd.md").unlink()
     assert "berkas tidak ada: prd.md" in check(docs_dir)
+
+
+def test_duplicate_ac_fails(docs_dir):
+    path = docs_dir / "acceptance-criteria.md"
+    block = FILES["acceptance-criteria.md"].split("\n", 2)[2]
+    path.write_text(FILES["acceptance-criteria.md"] + "\n" + block, encoding="utf-8")
+    assert "AC-001 ganda di acceptance-criteria.md" in check(docs_dir)
+
+
+def test_usage_exit_code():
+    assert main([]) == 2
