@@ -56,11 +56,15 @@ DTK.seed = function seed() {
   const transaksi = [
     { nomor: 'TRX-202612-0001', sumber: 'telepon', penawaran: null, pelangganId: 'PLG-1', lines: [line('TF-AW-100', 50, 20), line('TF-EL-100', 40, 40)], ...dokumen, biaya: 150000, dibuat: '2026-12-18T02:00:00.000Z', jatuhTempo: '2027-01-17T02:00:00.000Z', status: 'aktif', alasanBatal: null, batalStatus: null },
     { nomor: 'TRX-202612-0002', sumber: 'toko', penawaran: null, pelangganId: 'PLG-3', lines: [line('BP-HM-025', 12.5), line('RK-LEM-040', 2)], ...dokumen, dibuat: '2026-12-22T03:00:00.000Z', jatuhTempo: '2027-01-21T03:00:00.000Z', status: 'aktif', alasanBatal: null, batalStatus: null },
+    { nomor: 'TRX-202612-0003', sumber: 'toko', penawaran: null, pelangganId: 'PLG-2', lines: [line('RK-LEM-400', 2, 2)], ...dokumen, dibuat: '2026-12-22T05:00:00.000Z', jatuhTempo: '2027-01-21T05:00:00.000Z', status: 'aktif', alasanBatal: null, batalStatus: null },
   ];
 
   const keluar = transaksi[0].lines.map((l, i) => ({ id: `MT-${i + 1}`, jenis: 'jual', sku: l.sku, lokasi: 'Gudang', tujuan: null, qty: l.terkirim, alasan: 'SJ-202612-0001', oleh, waktu: '2026-12-19T01:00:00.000Z', status: 'berlaku' }));
   // Stok di atas adalah saldo awal; kurangi yang sudah keluar.
-  for (const m of keluar) stock[`${m.lokasi}|${m.sku}`] -= m.qty;
+  const serah = { id: 'MT-3', jenis: 'jual', sku: 'RK-LEM-400', lokasi: 'Toko', tujuan: null, qty: 2, alasan: 'Serah terima TRX-202612-0003', trx: 'TRX-202612-0003', oleh, waktu: '2026-12-22T05:05:00.000Z', status: 'berlaku' };
+  for (const m of [...keluar, serah]) stock[`${m.lokasi}|${m.sku}`] -= m.qty;
+  // Dua pengajuan menunggu supaya layar Persetujuan terisi saat demo.
+  const koreksi = { id: 'MT-4', jenis: 'koreksi', sku: 'TF-AW-050', lokasi: 'Gudang', tujuan: null, qty: -3, alasan: 'Selisih hitung fisik', oleh: 'gudang', waktu: '2026-12-23T08:00:00.000Z', status: 'menunggu' };
 
   return {
     ui: { modeTim: false, peran: 'pemilik' },
@@ -68,7 +72,7 @@ DTK.seed = function seed() {
     products,
     hargaLog: [{ sku: 'TF-AW-100', field: 'hargaJual', lama: 47000, baru: 49000, alasan: 'Harga pabrik naik', oleh, waktu: '2026-12-10T02:00:00.000Z' }],
     stock,
-    mutasi: keluar,
+    mutasi: [...keluar, serah, koreksi],
     pelanggan,
     akun: [
       { id: 'AKN-1', nama: 'Pemilik Contoh', peran: ['pemilik'] },
@@ -88,6 +92,6 @@ DTK.seed = function seed() {
     invoice: [{ nomor: 'INV-202612-0001', transaksi: 'TRX-202612-0001', dibuat: '2026-12-18T02:05:00.000Z' }],
     suratJalan: [{ nomor: 'SJ-202612-0001', transaksi: 'TRX-202612-0001', lokasi: 'Gudang', lines: keluar.map((m) => ({ sku: m.sku, qty: m.qty })), dibuat: '2026-12-19T01:00:00.000Z' }],
     pembayaran: [{ nomor: 'PMB-202612-0001', transaksi: 'TRX-202612-0001', metode: 'DP', jumlah: 1000000, catatan: 'DP contoh', dibuat: '2026-12-18T02:10:00.000Z' }],
-    retur: [],
+    retur: [{ id: 'RT-1', transaksi: 'TRX-202612-0003', baris: 0, sku: 'RK-LEM-400', nama: transaksi[2].lines[0].nama, qty: 1, kondisi: 'layak', lokasi: 'Toko', nilai: 52000, alasan: 'Pembeli kelebihan ambil', oleh: 'admin', waktu: '2026-12-23T09:00:00.000Z', status: 'menunggu' }],
   };
 };

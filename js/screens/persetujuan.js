@@ -13,8 +13,8 @@ DTK.screens.push({
     const rows = [
       ...state.transaksi.filter((t) => t.batalStatus === 'menunggu').map((t) => [
         'Batal transaksi', esc(t.nomor),
-        `${tanggal(t.dibuat)} · ${esc(pelanggan(state, t.pelangganId)?.nama)} · ${money(DTK.rules.docTotal(t).total)}`,
-        esc(t.alasanBatal), '-', aksi('batal', 'batal', t.nomor),
+        `Transaksi ${tanggal(t.dibuat)} · ${esc(pelanggan(state, t.pelangganId)?.nama)} · ${money(DTK.rules.docTotal(t).total)}`,
+        esc(t.alasanBatal), esc(t.batalOleh || '-'), aksi('batal', 'batal', t.nomor),
       ]),
       ...menunggu(state.retur).map((r) => [
         'Retur', `${esc(r.id)}<br>${esc(r.transaksi)}`,

@@ -43,7 +43,7 @@ DTK.screens.push({
     const tipis = berStok.flatMap((p) => state.lokasi.filter((lok) => jumlah(p, lok) <= BATAS)
       .map((lok) => [esc(DTK.namaProduk(p)), esc(lok), esc(`${jumlah(p, lok)} ${p.satuan}`)]));
 
-    return `<div class="grid stats">${stat('Penjualan hari ini', money(jual(['year', 'month', 'day'])))}${stat('Penjualan bulan ini', money(jual(['year', 'month'])))}${stat('Permintaan belum ditindaklanjuti', permintaan.length)}</div>
+    return `<div class="grid stats">${stat('Penjualan kotor hari ini', money(jual(['year', 'month', 'day'])))}${stat('Penjualan kotor bulan ini', money(jual(['year', 'month'])))}${stat('Permintaan belum ditindaklanjuti', permintaan.length)}</div>
       ${kartu('Transaksi terbaru', table(['Nomor', 'Tanggal', 'Pelanggan', 'Total'], terbaru))}
       ${kartu('Produk paling sering terjual', table(['Barang', 'Jumlah transaksi'], laris))}
       ${kartu('Permintaan belum ditindaklanjuti', table(['Referensi', 'Masuk', 'Nama'], permintaan))}

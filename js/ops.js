@@ -152,6 +152,7 @@ var DTK = window.DTK = window.DTK || {};
     if (!String(alasan || '').trim()) throw new Error('Alasan wajib diisi');
     cekBatal(state, t);
     t.alasanBatal = alasan.trim();
+    t.batalOleh = role;
     if (R.needsApproval(role, 'batal')) t.batalStatus = 'menunggu';
     else applyBatal(state, no, role, now);
   }

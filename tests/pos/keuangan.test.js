@@ -43,12 +43,12 @@ test('retur berlaku mengurangi sisa; setelah lunas jadi pengembalian', () => {
   const { total } = tagihan(s);
   s.retur.push({ transaksi: no, nilai: 1000, status: 'menunggu' });
   assert.equal(tagihan(s).sisa, total);
-  s.retur[0].status = 'berlaku';
+  s.retur.at(-1).status = 'berlaku';
   assert.equal(tagihan(s).sisa, total - 1000);
   assert.throws(() => bayar(s, total), /melebihi sisa/);
-  s.retur[0].status = 'menunggu';
+  s.retur.at(-1).status = 'menunggu';
   bayar(s, total);
-  s.retur[0].status = 'berlaku';
+  s.retur.at(-1).status = 'berlaku';
   assert.equal(tagihan(s).status, 'Lunas');
   assert.equal(tagihan(s).refund, 1000);
 });
