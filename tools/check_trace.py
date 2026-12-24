@@ -130,8 +130,8 @@ def check(docs: Path) -> list[str]:
             expected = LEVELS[min(levels)]
             if basis != expected:
                 errors.append(f"{key} Dasar seharusnya {expected}")
-            if expected == "Usulan" and release == "Rilis 1" and not open_questions:
-                errors.append(f"{key} berdasar Usulan tanpa pertanyaan terbuka")
+            if expected in ("Simpulan", "Usulan") and release == "Rilis 1" and not open_questions:
+                errors.append(f"{key} berdasar {expected} tanpa pertanyaan terbuka")
         if release != "Di luar" and key not in ac_covered:
             errors.append(f"{key} tidak punya kriteria penerimaan")
 

@@ -173,3 +173,35 @@ def test_main_exit_codes(docs_dir, capsys):
     edit(docs_dir, "prd.md", "| E-001 |", "| E-999 |")
     assert main([str(docs_dir)]) == 1
     assert "R-001 merujuk E-999 yang tidak ada" in capsys.readouterr().out
+
+
+def test_weak_simpulan_needs_open_question(docs_dir):
+    edit(docs_dir, "evidence/facts.md", "| Langsung |", "| Simpulan |")
+    edit(docs_dir, "prd.md", "| Langsung |", "| Simpulan |")
+    assert "R-001 berdasar Simpulan tanpa pertanyaan terbuka" in check(docs_dir)
+    edit(docs_dir, "prd.md", "| Rilis 1 |  |", "| Rilis 1 | Q-01 |")
+    assert check(docs_dir) == []
+
+
+@pytest.mark.parametrize("name, old, new, error", [
+    ("prd.md", "| R-001 |", "| r-001 |", "ID tidak sah di prd.md: r-001"),
+    ("acceptance-criteria.md", "AC-001 — R-001", "AC-001 - r-001",
+     "judul kriteria tidak sah: ### AC-001 - r-001: Pesan terkirim"),
+    ("evidence/facts.md", " Langsung |", "", "E-001 jumlah kolom 3, seharusnya 4"),
+    ("evidence/sources.md", "| DTK |", "| Vendor |", "S-01 jenis tidak sah: Vendor"),
+    ("prd.md", "Rilis 1", "Rilis 2", "R-001 rilis tidak sah: Rilis 2"),
+    ("open-questions.md", "| Terbuka |", "| Tunda |", "Q-01 status tidak sah: Tunda"),
+    ("open-questions.md", "| Pemilik |", "| Vendor |", "Q-01 pihak yang ditanya tidak dikenal: Vendor"),
+    ("evidence/facts.md", "S-01 F14", "F14", "E-001 sumber tidak diawali ID sumber: F14"),
+    ("acceptance-criteria.md", "Diketahui", "", "AC-001 tidak punya baris Diketahui"),
+    ("acceptance-criteria.md", "Ketika", "", "AC-001 tidak punya baris Ketika"),
+    ("acceptance-criteria.md", "Maka", "", "AC-001 tidak punya baris Maka"),
+])
+def test_guard_errors(docs_dir, name, old, new, error):
+    edit(docs_dir, name, old, new)
+    assert error in check(docs_dir)
+
+
+def test_missing_file_fails(docs_dir):
+    (docs_dir / "prd.md").unlink()
+    assert "berkas tidak ada: prd.md" in check(docs_dir)
