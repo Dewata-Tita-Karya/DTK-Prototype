@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Repo dokumen prototipe website dan POS DTK. Metodologi: `docs/metodologi.md` (PVSAD Ringkas, status Usulan). Belum ada kode aplikasi.
+Repo dokumen prototipe website dan POS DTK. Metodologi: `docs/metodologi.md` (PVSAD Ringkas, status Usulan). Belum ada kode aplikasi; `prototype/` berisi kode buangan (THROWAWAY).
 
 ## Tahap
 
@@ -27,13 +27,9 @@ Keduanya wajib lolos sebelum commit.
 
 ## Kepemilikan modul
 
-| Modul | Pemilik | Menulis tes penerimaan |
-|---|---|---|
-| Core: skema, auth, role, ledger stok; ADR | Nabiel | Aditya |
-| POS | Aditya | Nabila (disetujui Nabiel) |
-| Website, katalog | Nabila | Nabiel |
+Semua modul milik bersama Nabiel, Nabila, dan Aditya. Setiap PR di-review silang oleh minimal satu orang yang bukan penulisnya, termasuk desain (`docs/superpowers/specs/`) dan skema data. Tes penerimaan tidak ditulis oleh penulis kodenya.
 
-Jangan ubah modul orang lain tanpa diminta pemiliknya.
+Tanpa biaya tambahan: GitHub Free, tanpa layanan berbayar, tanpa reviewer AI di CI (Q-25, Q-31).
 
 ## Dilarang untuk agen
 

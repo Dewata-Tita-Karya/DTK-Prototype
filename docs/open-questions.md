@@ -28,13 +28,13 @@ Kolom `Memblokir` diisi setelah kebutuhan di `prd.md` diberi ID.
 | Q-22 | Apakah Pemilik menyetujui keterlibatan Nabiel dan Aditya, serta pencantuman proyek ini di portofolio mereka (E-417)? | Pemilik | Nabila |  | Terbuka |
 | Q-23 | Apa peran pasti Aditya dalam proyek ini (E-418, E-420)? | Aditya | Nabiel |  | Terbuka |
 | Q-24 | Apakah Nabila setuju tim memakai metodologi PVSAD (E-415)? | Nabila | Nabiel |  | Terbuka |
-| Q-25 | Apakah tim membayar GitHub Team untuk 3 kursi agar branch protection dan CODEOWNERS ditegakkan, atau cukup hook pre-push, deny rule, dan job CI? | Nabiel | Nabiel |  | Terbuka |
+| Q-25 | Apakah tim membayar GitHub Team untuk 3 kursi agar branch protection dan CODEOWNERS ditegakkan, atau cukup hook pre-push, deny rule, dan job CI? Jawaban Nabiel 24 Des 2026: tidak membayar; tetap GitHub Free, penjaganya hook, deny rule, job CI, dan review silang. | Nabiel | Nabiel |  | Terjawab |
 | Q-26 | Apakah repo DTK-Prototype diganti nama menjadi dtk-app dan dibuat repo dtk-sandbox? | Nabiel | Nabiel |  | Terbuka |
 | Q-27 | Berapa appetite (tanggal akhir), dan modul mana yang masuk betting table? | Nabiel | Nabiel |  | Terbuka |
 | Q-28 | Kapan dua jendela review tetap setiap hari? | Nabiel | Nabiel |  | Terbuka |
 | Q-29 | Apakah rilis memakai release-please atau tag manual? | Nabiel | Nabiel |  | Terbuka |
 | Q-30 | Siapa dari pihak DTK yang menandatangani gerbang G2? | Nabiel | Nabiel |  | Terbuka |
-| Q-31 | Apakah CI memakai reviewer AI (biaya token API dan menit Actions), atau cukup review lokal dengan /code-review? | Nabiel | Nabiel |  | Terbuka |
+| Q-31 | Apakah CI memakai reviewer AI (biaya token API dan menit Actions), atau cukup review lokal dengan /code-review? Jawaban Nabiel 24 Des 2026: tanpa biaya tambahan; reviewer AI hanya lokal, tidak di CI. | Nabiel | Nabiel |  | Terjawab |
 | Q-32 | Apakah sistem dibangun baru dengan Laravel atau melanjutkan demo yang ada? Diputuskan lewat ADR di tahap 03 (E-403, E-404). | Nabiel | Nabiel |  | Terbuka |
 | Q-33 | Apakah jumlah penjualan boleh berdesimal untuk satuan meter atau roll, dan sampai berapa angka di belakang koma (E-016)? | Pemilik | Nabila | R-008, R-041 | Terbuka |
 | Q-34 | Berapa target waktu muat halaman katalog, dan pada jaringan apa diukur (usulan: kurang dari 2,5 detik pada 4G)? | Nabiel | Nabiel | R-067 | Terbuka |
