@@ -26,9 +26,9 @@ PVSAD penuh tidak dipilih karena tiga gerbang LCO, LCA, dan IOC sebagai upacara 
 
 ### Consequences
 
-* Good, because hanya ada dua gerbang manusia (G1 "Scope terkunci", G2 "Go-live") dan satu sync mingguan.
-* Good, because kepemilikan modul dan kontrak skema mengurangi konflik antar-agen [Terukur untuk konfliknya; Opini/inferensi untuk obatnya].
+* Good, because hanya akan ada dua gerbang manusia (G1 "Scope terkunci", G2 "Go-live") dan satu sync mingguan.
+* Good, because kepemilikan modul dan kontrak skema akan mengurangi konflik antar-agen [Terukur untuk konfliknya; Opini/inferensi untuk obatnya].
 * Bad, because PVSAD Ringkas belum divalidasi sebagai metode utuh; hanya sebagian praktiknya yang punya bukti.
-* Bad, because tanpa GitHub Team (Q-25), branch protection, rulesets, CODEOWNERS, dan required reviewers tidak ditegakkan di repo privat [Dokumen resmi]; aturan bergantung pada hook lokal, deny rule, job CI, dan disiplin.
-* Bad, because register bukti dan berkas kriteria serta pertanyaan yang terpisah menambah pekerjaan dokumen dibanding laporan riset.
+* Bad, because tanpa GitHub Team (Q-25), branch protection, rulesets, CODEOWNERS, dan required reviewers tidak akan ditegakkan di repo privat [Dokumen resmi]; aturan akan bergantung pada hook lokal, deny rule, job CI, dan disiplin.
+* Bad, because register bukti dan berkas kriteria serta pertanyaan yang terpisah akan menambah pekerjaan dokumen dibanding laporan riset.
 * Neutral, because keputusan turunan masih terbuka: Q-25, Q-26, Q-27, Q-28, Q-29, Q-30, Q-31, Q-32.

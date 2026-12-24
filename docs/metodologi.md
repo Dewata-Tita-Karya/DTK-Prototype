@@ -1,15 +1,15 @@
 # Metodologi: PVSAD Ringkas
 
-**Usulan** (`decisions/0001-pvsad-ringkas.md`); persetujuan Nabila: Q-24. Sumber: riset 24 Des 2026. Label: [T] Terukur, [D] Dokumen resmi, [O] Opini/inferensi. Q-xx = keputusan terbuka (`open-questions.md`).
+**Usulan** (`decisions/0001-pvsad-ringkas.md`); persetujuan Nabila: Q-24. Sumber: riset 24 Des. Label: [T] Terukur, [D] Dokumen resmi, [O] Opini/inferensi. Q-xx = keputusan terbuka (`open-questions.md`).
 
-GitHub Free tidak menegakkan branch protection, rulesets, CODEOWNERS, atau required reviewers di repo privat [D]. Tanpa GitHub Team (Q-25; harga belum diverifikasi), penjaganya disiplin, serta hook `pre-push`, deny rule Claude Code (sintaks belum diverifikasi), dan job CI yang akan dipasang; job itu gagal bila `tests/acceptance/` diubah, tetapi tidak bisa mencegah merge [O].
+GitHub Free tidak menegakkan branch protection, rulesets, CODEOWNERS, atau required reviewers di repo privat [D]. Tanpa GitHub Team (Q-25; harga belum diverifikasi), penjaganya disiplin, hook `pre-push`, deny rule Claude Code (sintaks belum diverifikasi), dan job CI yang akan dipasang; job gagal bila `tests/acceptance/` diubah, tanpa bisa mencegah merge [O].
 
 ## Tahap dan gerbang
 
-1. **Shaping**, 1–2 hari: PRD bernomor, satu betting table untuk appetite (Q-27) [D], 1–2 putaran prototipe 1–2 hari untuk risiko terbesar (`prototype-plan.md`) [O].
-2. **G1 "Scope terkunci"**: tiap R punya kriteria penerimaan teruji; model data, batas modul, ADR sulit dibalik tertulis; kontrak skema di `main`. Tanda tangan Nabiel dan Aditya, bukan agen [O].
-3. **Build-test mengalir**: Kanban, per orang ≤1 kartu "in progress", tim ≤2 "in review" [D]. Kartu (irisan vertikal ≤1 hari) = branch = worktree = PR. Tes penerimaan ditulis dulu; fix loop agen ≤3–4 iterasi lalu ke manusia; sync mingguan 15 menit (retro 5 menit), catatan harian async, dua jendela review harian (Q-28) [O]. Scope dipotong, tenggat tidak diperpanjang [D].
-4. **G2 "Go-live"**: tes penerimaan hijau, nol bug critical/high, backup/restore diuji, rollback ke tag sebelumnya dicoba, pemilik atau staf toko walkthrough di kasir bersama Aditya, lalu `v1.0.0`; checklist `golive.md` [O].
+1. **Shaping**, 1–2 hari: PRD bernomor, satu betting table memilih modul sesuai appetite (Q-27) [D], 1–2 putaran prototipe 1–2 hari untuk risiko terbesar (`prototype-plan.md`) [O].
+2. **G1 "Scope terkunci"**: tiap R punya kriteria penerimaan teruji; model data, batas modul, ADR sulit dibalik tertulis; kontrak skema di `main`. Tanda tangan Nabiel, Aditya; bukan agen [O].
+3. **Build-test mengalir**: Kanban, per orang ≤1 kartu "in progress", tim ≤2 "in review" [D]. Kartu (irisan vertikal ≤1 hari) = branch = worktree = PR. Tes penerimaan ditulis dulu; fix loop agen ≤3–4 iterasi lalu manusia; sync mingguan 15 menit (retro 5 menit), catatan harian async, dua jendela review harian (Q-28) [O]. Scope dipotong, tenggat tidak diperpanjang [D].
+4. **G2 "Go-live"**: tes penerimaan hijau, nol bug critical/high terbuka, backup/restore diuji, rollback ke tag sebelumnya dicoba, pemilik atau staf toko walkthrough di kasir bersama Aditya, lalu `v1.0.0` (`golive.md`) [O].
 
 ## Peran
 
@@ -21,18 +21,18 @@ Satu topi per orang, tanpa memeriksa karya sendiri. **Tes penerimaan ditulis buk
 | Aditya (PM/dev) | Papan, scope, klien, koordinator G2; POS | Core | Website, Ask Nabiel |
 | Nabila (junior) | Website, katalog; QA POS di staging; domain | POS (disetujui Nabiel) | Copy/layout; tak pernah reviewer tunggal uang/stok |
 
-**G2 ditandatangani pihak DTK (pemilik atau staf kasir), bukan Nabila** (Q-30): kedekatannya dengan klien membuat persetujuannya tidak independen [O]. Nabiel dan Nabila berpasangan hanya untuk stok, uang, model data [T: meta-analisis, mayoritas mahasiswa; O: area].
+**G2 ditandatangani pihak DTK (pemilik atau staf kasir), bukan Nabila** (Q-30): dekat klien, tidak independen [O]. Nabiel dan Nabila berpasangan hanya untuk stok, uang, model data [T: meta-analisis, mayoritas mahasiswa; O: area].
 
 ## Artefak
 
 - `AGENTS.md`: tulisan tangan, ≤60 baris; `CLAUDE.md` = `@AGENTS.md`
 - `docs/prd.md` (registri R, append-only), `acceptance-criteria.md`, `open-questions.md`, `evidence/`
-- `docs/specs/<modul>.md`: input agen, patokan reviewer
-- `docs/decisions/`: ADR MADR minimal
+- `docs/specs/<modul>.md`: input agen, patokan reviewer; tugas hidup di papan
+- `docs/decisions/`: MADR minimal, hanya keputusan sulit dibalik
 - `tests/acceptance/`: milik manusia; deny rule, job CI, CODEOWNERS bila Team (Q-25)
 - `docs/golive.md`: G2, backup, rollback
 
-[D: MADR, `@AGENTS.md`; T: file konteks tulisan manusia; O: susunan] Ganti nama repo ke `dtk-app`: Q-26.
+[D: MADR, `@AGENTS.md`; T: file konteks tulisan manusia; O: susunan] Repo `dtk-app`: Q-26.
 
 ## Definition of Done per PR
 
@@ -58,11 +58,11 @@ Regex nama branch [D]:
 | Branch hidup lama | Hanya `main`, selalu deployable [T, korelasional] |
 | Nama branch | `<type>/r-NNN-<slug>` (`r-NNN` bila terkait kebutuhan); ≤2 hari, target <1 [O]; docs `chore/` |
 | Commit, judul PR | `type(scope): deskripsi huruf kecil`, ≤100 karakter, 11 tipe config-conventional [D]; scope: `core`, `pos`, `web`, `db`, `prd`, `adr`, `docs`, `tools`, `ci`; tipe, scope, trailer berbahasa Inggris, deskripsi boleh Indonesia [O] |
-| Trailer | Body PR: `Refs: R-012` (wajib `feat`/`fix`, dicek CI), opsional `Decision: ADR-0003` [O]; breaking (data, URL, alur kasir): `!` atau `BREAKING CHANGE:` [D] |
+| Trailer | Body PR: `Refs: R-012` (wajib `feat`/`fix`, akan dicek CI), opsional `Decision: ADR-0003` [O]; breaking (data, URL, alur kasir): `!` atau `BREAKING CHANGE:` [D] |
 | Merge | Squash saja, "default to PR title and description" (nama belum diverifikasi), auto-delete branch [D]; rebase harian [O] |
-| Versi | `v0.y.z`, `v1.0.0` saat G2 [D]; dokumen tanpa versi [O] |
+| Versi | SemVer `v0.y.z`, `v1.0.0` saat G2 [D]; dokumen tanpa versi [O] |
 | Rilis | release-please, `release-type: php` (Q-32; kecocokan non-paket belum diverifikasi), atau tag manual (Q-29) [D]; produksi dari tag, staging dari `main` [O] |
-| Hotfix | `fix/` dari `main`, PR Ask, tag patch; bila `main` rusak, `hotfix/vX.Y.Z` dari tag terakhir, cherry-pick hari itu [O] |
+| Hotfix | `fix/` dari `main`, PR Ask, tag patch; bila `main` rusak, `hotfix/vX.Y.Z` dari tag terakhir, cherry-pick ke `main` hari itu [O] |
 | Belum selesai | `config('features.x')` default `false`; Pennant bila >1 flag (Q-32; Laravel 13 belum diverifikasi); hapus ≤2 minggu setelah rilis penuh [O] |
 | Paralel | Pemilik per direktori [O]; minggu pertama merge migrasi, model Eloquent, factory, nama route; satu PR skema sekaligus; `routes/web.php` dan lockfile serial (Q-32) [T: konflik antar-agen; O: aturannya] |
 | Agen | 1 tugas = 1 worktree = 1 PR; ≤2 worktree per orang, satu agen per worktree [O, heuristik] |
