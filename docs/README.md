@@ -22,6 +22,8 @@ Angka di bawah dihitung dari berkas di folder ini. Perbarui bila berkas berubah.
 
 ### Daftar periksa LCO
 
+LCO adalah gerbang tahap 01 PVSAD penuh. Di PVSAD Ringkas ia bukan gerbang tersendiri (ADR-0001); daftar ini hanya cek kelengkapan dokumen menuju G1.
+
 `uv run --no-project python tools/check_trace.py docs` lolos: 81 kebutuhan, 75 kriteria, 156 bukti.
 
 | Butir | Status | Dasar |
