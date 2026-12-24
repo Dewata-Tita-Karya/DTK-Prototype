@@ -184,7 +184,38 @@ var DTK = window.DTK = window.DTK || {};
     return r;
   }
 
+  // Tagihan satu transaksi; yang batal tidak punya sisa maupun pengembalian.
+  function tagihan(state, t) {
+    const { total } = R.docTotal(t);
+    const b = R.balance({
+      total,
+      payments: state.pembayaran.filter((p) => p.transaksi === t.nomor),
+      returs: state.retur.filter((r) => r.transaksi === t.nomor && r.status === 'berlaku'),
+    });
+    return t.status === 'batal' ? { total, dibayar: b.dibayar, sisa: 0, refund: 0, status: 'Batal' } : { total, ...b };
+  }
+
+  function terbitkanInvoice(state, no, now) {
+    trxAktif(state, no);
+    if (state.invoice.some((i) => i.transaksi === no)) throw new Error('Invoice sudah diterbitkan');
+    const inv = { nomor: nomor('INV', state.invoice, now), transaksi: no, dibuat: now.toISOString() };
+    state.invoice.push(inv);
+    return inv;
+  }
+
+  function bayar(state, no, { metode, jumlah, catatan }, now) {
+    trxAktif(state, no);
+    if (!['Tunai', 'Transfer', 'DP', 'Termin', 'Tempo'].includes(metode)) throw new Error('Metode bayar tidak sah');
+    if (!Number.isSafeInteger(jumlah) || jumlah <= 0) throw new Error('Jumlah harus rupiah bulat lebih dari 0');
+    const p = { nomor: nomor('PMB', state.pembayaran, now), transaksi: no, metode, jumlah, catatan: String(catatan || '').trim(), dibuat: now.toISOString() };
+    state.pembayaran.push(p);
+    return p;
+  }
+
   DTK.ops = {
+    tagihan,
+    terbitkanInvoice: atomik((s, no, now = new Date()) => terbitkanInvoice(s, no, now)),
+    bayar: atomik((s, no, data, now = new Date()) => bayar(s, no, data, now)),
     baris,
     bisaRetur,
     buatPenawaran: atomik(buatPenawaran),
