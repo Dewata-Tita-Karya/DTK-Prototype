@@ -204,9 +204,10 @@ var DTK = window.DTK = window.DTK || {};
   }
 
   function bayar(state, no, { metode, jumlah, catatan }, now) {
-    trxAktif(state, no);
+    const t = trxAktif(state, no);
     if (!['Tunai', 'Transfer', 'DP', 'Termin', 'Tempo'].includes(metode)) throw new Error('Metode bayar tidak sah');
     if (!Number.isSafeInteger(jumlah) || jumlah <= 0) throw new Error('Jumlah harus rupiah bulat lebih dari 0');
+    if (jumlah > tagihan(state, t).sisa) throw new Error('Jumlah melebihi sisa tagihan');
     const p = { nomor: nomor('PMB', state.pembayaran, now), transaksi: no, metode, jumlah, catatan: String(catatan || '').trim(), dibuat: now.toISOString() };
     state.pembayaran.push(p);
     return p;

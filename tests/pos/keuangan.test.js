@@ -29,14 +29,26 @@ test('DP 40% lalu sisanya: Sebagian lalu Lunas, nomor PMB urut', () => {
   assert.deepEqual(tagihan(s), { total, dibayar: total, sisa: 0, refund: 0, status: 'Lunas' });
 });
 
-test('bayar lebih jadi pengembalian; retur berlaku mengurangi tagihan', () => {
+test('bayar melebihi sisa ditolak tanpa mengubah state', () => {
+  const s = DTK.seed();
+  const { total } = tagihan(s);
+  assert.throws(() => bayar(s, total + 1), /melebihi sisa/);
+  assert.deepEqual(s, DTK.seed());
+  bayar(s, total);
+  assert.throws(() => bayar(s, 1), /melebihi sisa/);
+});
+
+test('retur berlaku mengurangi sisa; setelah lunas jadi pengembalian', () => {
   const s = DTK.seed();
   const { total } = tagihan(s);
   s.retur.push({ transaksi: no, nilai: 1000, status: 'menunggu' });
   assert.equal(tagihan(s).sisa, total);
   s.retur[0].status = 'berlaku';
   assert.equal(tagihan(s).sisa, total - 1000);
+  assert.throws(() => bayar(s, total), /melebihi sisa/);
+  s.retur[0].status = 'menunggu';
   bayar(s, total);
+  s.retur[0].status = 'berlaku';
   assert.equal(tagihan(s).status, 'Lunas');
   assert.equal(tagihan(s).refund, 1000);
 });

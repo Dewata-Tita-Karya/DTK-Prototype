@@ -1,5 +1,7 @@
 (() => {
   let cetak = null; // { nomor transaksi, judul } yang sedang ditampilkan untuk cetak
+  // Pindah layar menutup pratinjau. ?. karena tes Node tidak punya addEventListener.
+  window.addEventListener?.('hashchange', () => { if (location.hash !== '#invoice') cetak = null; });
 
   function dokumen(state, t, inv, judul) {
     const { esc, money, table, tombol, tanggal, pelanggan, usulan } = DTK.ui;
