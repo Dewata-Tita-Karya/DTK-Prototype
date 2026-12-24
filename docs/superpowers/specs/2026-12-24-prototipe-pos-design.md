@@ -29,10 +29,10 @@ Prototipe ini menunjukkan alur back office DTK yang mengikuti catatan itu kepada
 
 ## Batasan
 
-- HTML, CSS, JavaScript biasa (ES modules), tanpa framework, tanpa build, tanpa CDN (keputusan Q5).
+- HTML, CSS, JavaScript biasa (script klasik, bukan ES modules), tanpa framework, tanpa build, tanpa CDN (keputusan Q5).
 - Data di LocalStorage browser; tombol reset mengembalikan data contoh.
-- Dibuka lewat server lokal karena ES modules tidak jalan di `file://`: `uv run --no-project python -m http.server 8000 --directory prototype/pos`.
-- Aturan hitungan diuji dengan `node --test prototype/pos/tests` (Node v26 terpasang).
+- Dibuka dengan klik dua kali `index.html` (`file://`) di Chrome/Edge, tanpa server. Karena itu tidak memakai ES modules: `index.html` memuat `<script src>` berurutan, dan setiap berkas menambah ke objek global `DTK`. Untuk HP lewat Wi-Fi: `uv run --no-project python -m http.server 8000`.
+- Aturan hitungan diuji dengan `node --test tests/pos` (Node v26 terpasang); `js/rules.js` diakhiri `if (typeof module !== 'undefined') module.exports = DTK.rules;`. Tanpa `package.json`.
 - Bahasa layar: Indonesia (R-012: back office tetap Indonesia).
 - Desktop-first untuk laptop (F46, R-066).
 - Uang rupiah bulat, waktu WITA (R-071).
@@ -52,7 +52,7 @@ Nabiel memilih 1 karena paling cepat.
 
 ### Letak dan berkas
 
-`prototype/pos/` di repo ini, dengan `README.md` berlabel THROWAWAY. Ini membalik aturan "kode hidup di `dtk-sandbox`" di `docs/prototype-plan.md`; dokumen itu diubah dalam pekerjaan yang sama.
+Root repo ini (keputusan Nabiel 24 Des: repo ini utamanya prototipe; dokumen, alat, dan tes di folder masing-masing). `README.md` root berlabel THROWAWAY dan menjelaskan cara buka. Ini membalik aturan "kode hidup di `dtk-sandbox`" di `docs/prototype-plan.md`; dokumen itu diubah dalam pekerjaan yang sama.
 
 Pembagian modul (usulan; builder boleh menggeser selama aturan hitungan tetap murni dan teruji):
 
@@ -124,8 +124,8 @@ Halaman Backlog menampilkan Q terbuka yang menyentuh prototipe, dikelompokkan: P
 
 ### Perubahan dokumen
 
-- `docs/prototype-plan.md`: kode prototipe hidup di `prototype/` di repo ini; putaran 02 diganti "putaran POS" sesuai desain ini; syarat `dtk-sandbox` dihapus dari syarat masuk putaran POS.
-- `README.md` repo: satu baris menunjuk `prototype/pos/README.md`.
+- `docs/prototype-plan.md`: kode prototipe hidup di root repo ini; putaran 02 diganti "putaran POS" sesuai desain ini; syarat `dtk-sandbox` dihapus dari syarat masuk putaran POS.
+- `README.md` root: cara buka (klik dua kali `index.html`), cara tes, label THROWAWAY, lalu tautan dokumen.
 
 ## Diserahkan ke builder
 

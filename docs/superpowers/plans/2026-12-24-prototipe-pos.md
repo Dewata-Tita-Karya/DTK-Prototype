@@ -2,18 +2,18 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Prototipe statis back office POS DTK di `prototype/pos/` yang menjalankan alur permintaan → penawaran → transaksi → invoice → surat jalan, pembayaran, stok per lokasi, persetujuan, dan backlog per bagian, dengan aturan hitungan teruji.
+**Goal:** Prototipe statis back office POS DTK di `` yang menjalankan alur permintaan → penawaran → transaksi → invoice → surat jalan, pembayaran, stok per lokasi, persetujuan, dan backlog per bagian, dengan aturan hitungan teruji.
 
 **Architecture:** Kerangka zip `dtk-pos-static` (shell, CSS, router hash) dipakai ulang. Aturan hitungan murni di `js/rules.js` (satu-satunya yang diuji), state di LocalStorage lewat `js/store.js`, satu modul layar per bagian di `js/screens/`, didaftarkan ke router di `js/app.js`.
 
-**Tech Stack:** HTML, CSS, JavaScript ES modules tanpa framework/build/CDN; `node --test` (Node v26); server lokal `python -m http.server`.
+**Tech Stack:** HTML, CSS, JavaScript script klasik (bukan ES modules) tanpa framework/build/CDN, dibuka klik dua kali `index.html`; `node --test` (Node v26).
 
 **Spec:** `docs/superpowers/specs/2026-12-24-prototipe-pos-design.md`
 
 ## Global Constraints
 
-- Semua kode di `prototype/pos/`; README berlabel THROWAWAY: kode tidak disalin ke produksi.
-- Tanpa framework, tanpa build, tanpa CDN, tanpa dependensi npm. `package.json` hanya `{"private": true, "type": "module"}`.
+- Kode prototipe di root repo: `index.html`, `css/`, `js/`; tes di `tests/pos/`. `README.md` root berlabel THROWAWAY: kode tidak disalin ke produksi.
+- Tanpa framework, tanpa build, tanpa CDN, tanpa npm, tanpa `package.json`. Harus jalan dari `file://` (klik dua kali): tanpa ES modules, tanpa `fetch` berkas lokal. Setiap berkas `js/` adalah script klasik yang menambah ke `window.DTK` (`var DTK = window.DTK = window.DTK || {};`); `index.html` memuat urutan `rules, ui, seed, store, backlog, screens/*, app`. `js/rules.js` diakhiri `if (typeof module !== 'undefined') module.exports = DTK.rules;` (di Node, `window` tidak ada: pakai `globalThis`). Tes memakai `require('../../js/rules.js')`.
 - Bahasa layar Indonesia. Desktop-first.
 - Uang rupiah bulat; waktu bisnis WITA (`Asia/Makassar`) (R-071).
 - PPN hanya 0, 11, atau 12 persen; bawaan 0 (R-021).
@@ -23,7 +23,7 @@
 - Data karangan saja: merek, nama, telepon karangan. Jangan baca `products.xlsx` atau `lampiran/`.
 - Setiap layar punya `refs` R/Q; bawaan usulan ditandai `Usulan — Q-xx` di mode tim.
 - Kunci LocalStorage `dtk_pos_v1` (tidak memakai kunci zip `dtk_products`/`dtk_transactions`).
-- Sebelum commit: `node --test prototype/pos/tests`, `uv run --no-project --with pytest --with openpyxl pytest tests -q`, `uv run --no-project python tools/check_trace.py docs` lolos.
+- Sebelum commit: `node --test tests/pos`, `uv run --no-project --with pytest --with openpyxl pytest tests -q`, `uv run --no-project python tools/check_trace.py docs` lolos.
 - Commit: `chore(pos): <deskripsi huruf kecil>` (kode buangan, bukan fitur produksi).
 
 ## Review Focus
@@ -39,7 +39,7 @@
 ### Task 1: Kerangka paket dan aturan uang
 
 **Files:**
-- Create: `prototype/pos/package.json`, `prototype/pos/js/rules.js`, `prototype/pos/tests/money.test.js`
+- Create: `js/rules.js`, `tests/pos/money.test.js`
 
 **Interfaces:**
 - Produces (semua di `js/rules.js`, diekspor bernama):
@@ -77,16 +77,16 @@ test('sisa tagihan, lunas, kelebihan jadi refund', () => {
 });
 ```
 
-- [ ] **Step 2:** `node --test prototype/pos/tests` → FAIL (modul belum ada).
-- [ ] **Step 3:** Buat `package.json` dan fungsi di atas.
-- [ ] **Step 4:** `node --test prototype/pos/tests` → semua PASS.
+- [ ] **Step 2:** `node --test tests/pos` → FAIL (modul belum ada).
+- [ ] **Step 3:** Buat fungsi di atas sebagai `DTK.rules`.
+- [ ] **Step 4:** `node --test tests/pos` → semua PASS.
 - [ ] **Step 5:** Commit `chore(pos): add money rules for pos prototype`.
 
 ### Task 2: Aturan stok, pengiriman, retur, nomor, peran
 
 **Files:**
-- Modify: `prototype/pos/js/rules.js`
-- Create: `prototype/pos/tests/stock.test.js`, `prototype/pos/tests/docs.test.js`
+- Modify: `js/rules.js`
+- Create: `tests/pos/stock.test.js`, `tests/pos/docs.test.js`
 
 **Interfaces:**
 - Produces (di `js/rules.js`):
@@ -161,15 +161,15 @@ test('persetujuan dan visibilitas peran', () => {
 });
 ```
 
-- [ ] **Step 2:** `node --test prototype/pos/tests` → FAIL pada tes baru.
+- [ ] **Step 2:** `node --test tests/pos` → FAIL pada tes baru.
 - [ ] **Step 3:** Tambahkan fungsi di atas ke `js/rules.js`.
-- [ ] **Step 4:** `node --test prototype/pos/tests` → semua PASS.
+- [ ] **Step 4:** `node --test tests/pos` → semua PASS.
 - [ ] **Step 5:** Commit `chore(pos): add stock, numbering, and role rules`.
 
 ### Task 3: Shell, data contoh, store, mode tim, Backlog
 
 **Files:**
-- Create: `prototype/pos/index.html`, `prototype/pos/css/style.css`, `prototype/pos/README.md`, `prototype/pos/js/{app,store,seed,ui,backlog}.js`, `prototype/pos/js/screens/backlog.js`
+- Create: `index.html`, `css/style.css`; Modify: `README.md`; Create: `js/{app,store,seed,ui,backlog}.js`, `js/screens/backlog.js`
 - Source kerangka: ekstrak `I:/job-works/dewata-tirta-indonesia/dtk-pos-static.zip` ke direktori scratch; salin `css/style.css` dan struktur `index.html` (sidebar, topbar, `#app-content`, toast). Ganti judul jadi "DTK POS — Prototipe", chip "PROTOTIPE".
 
 **Interfaces:**
@@ -197,20 +197,20 @@ test('persetujuan dan visibilitas peran', () => {
 ```
 
   Baris dokumen: `{sku, nama, satuan, qty, harga, diskonBaris, terkirim, diretur}`; `sku` boleh `null` untuk baris bebas (R-076).
-  - Modul layar: `export default {id, bagian, judul, refs: {R, Q}, hiddenFor: string[], render(state, ctx) -> string, bind(root, state, ctx)}`; `hiddenFor` = peran yang tidak melihat menu itu (bawaan `[]`); `bagian` ∈ `'Pemilik'|'Operasional'|'Keuangan'|'Gudang'|'Backlog'`; `ctx = {save(), go(hash), toast(msg), role}`.
+  - Modul layar: `DTK.screens.push({id, bagian, judul, refs: {R, Q}, hiddenFor: string[], render(state, ctx) -> string, bind(root, state, ctx)})`; `hiddenFor` = peran yang tidak melihat menu itu (bawaan `[]`); `bagian` ∈ `'Pemilik'|'Operasional'|'Keuangan'|'Gudang'|'Backlog'`; `ctx = {save(), go(hash), toast(msg), role}`.
   - `js/app.js`: impor daftar `screens` (array), sembunyikan layar yang `hiddenFor` memuat peran aktif (rute langsung ke layar itu jatuh ke layar pertama yang boleh), bangun menu dikelompokkan per `bagian` dengan urutan Pemilik, Operasional, Keuangan, Gudang, Backlog; router `#<id>`; sakelar mode tim dan pemilih peran di topbar; tombol reset di topbar dengan `confirm`.
   - `js/backlog.js`: `BACKLOG = [{q, bagian, ringkas, bawaan}]` minimal Q-05 Gudang, Q-33 Gudang, Q-07 Keuangan, Q-09 Keuangan, Q-08 Operasional, Q-13 Pemilik, Q-38 Pemilik, plus R-081 (pemeriksaan server) dan pemindahan dua langkah R-043 sebagai catatan Pemilik/Gudang. `ringkas` diringkas dari `docs/open-questions.md`; `bawaan` = aturan usulan yang dipakai prototipe.
 
 - [ ] **Step 1:** Data contoh di `seed.js`: ±30 SKU dalam ≥6 produk induk (pipa PVC beberapa diameter, fitting tee/elbow, pipa HDPE satuan meter dan roll, lem, satu item jasa `berStok: false`), merek karangan (mis. "Tirtaflow", "Baliplast"), stok di Toko dan Gudang, 3 pelanggan, 2 permintaan baru, 2 penawaran (Draf, Terkirim), 2 transaksi (satu sebagian terkirim dan sebagian dibayar). Nomor contoh mengikuti format R-050.
 - [ ] **Step 2:** Shell, store, ui, app, layar Backlog (tabel per bagian; mode tim menampilkan Q).
-- [ ] **Step 3:** README: label THROWAWAY, cara buka `uv run --no-project python -m http.server 8000 --directory prototype/pos`, cara tes `node --test prototype/pos/tests`, data karangan, peringatan jangan isi data asli.
-- [ ] **Step 4: Verifikasi browser:** buka `http://localhost:8000`; menu tampil 5 kelompok; Backlog berisi semua butir; mode tim menyalakan chip Q; set `localStorage.dtk_pos_v1 = '{rusak'` lalu muat ulang → data contoh tampil, konsol tanpa error.
-- [ ] **Step 5:** `node --test prototype/pos/tests` PASS; commit `chore(pos): add prototype shell, seed data, and backlog`.
+- [ ] **Step 3:** `README.md` root ditulis ulang: label THROWAWAY, cara buka (klik dua kali `index.html`; untuk HP `uv run --no-project python -m http.server 8000`), isi lama (dokumen, perintah, hook) dipertahankan di bawahnya, cara tes `node --test tests/pos`, data karangan, peringatan jangan isi data asli.
+- [ ] **Step 4: Verifikasi browser:** klik dua kali `index.html` (alamat `file://`); menu tampil 5 kelompok; Backlog berisi semua butir; mode tim menyalakan chip Q; set `localStorage.dtk_pos_v1 = '{rusak'` lalu muat ulang → data contoh tampil, konsol tanpa error.
+- [ ] **Step 5:** `node --test tests/pos` PASS; commit `chore(pos): add prototype shell, seed data, and backlog`.
 
 ### Task 4: Layar Operasional
 
 **Files:**
-- Create: `prototype/pos/js/screens/{permintaan,pelanggan,penawaran,transaksi,kasir}.js`; daftarkan di `app.js`.
+- Create: `js/screens/{permintaan,pelanggan,penawaran,transaksi,kasir}.js`; daftarkan di `app.js`.
 
 **Interfaces:**
 - Consumes: `State`, `ui.js`, `rules.js` (`docTotal`, `isValidQty`, `nextNumber`, `applyMutation`, `remainingToDeliver`, `maxRetur`, `returValue`, `canCancel`, `needsApproval`, `canSee`).
@@ -230,7 +230,7 @@ Isi (refs dari tabel menu di spec):
 ### Task 5: Layar Keuangan
 
 **Files:**
-- Create: `prototype/pos/js/screens/{invoice,pembayaran}.js`; daftarkan di `app.js`; `@media print` di `css/style.css` (sembunyikan sidebar/topbar).
+- Create: `js/screens/{invoice,pembayaran}.js`; daftarkan di `app.js`; `@media print` di `css/style.css` (sembunyikan sidebar/topbar).
 
 **Interfaces:**
 - Consumes: `docTotal`, `balance`, `nextNumber`, `State.invoice`, `State.pembayaran`, `State.retur` (yang `status: 'berlaku'`).
@@ -247,7 +247,7 @@ Kedua layar `hiddenFor: ['gudang']`.
 ### Task 6: Layar Gudang
 
 **Files:**
-- Create: `prototype/pos/js/screens/{produk,stok,mutasi,suratjalan}.js`; daftarkan di `app.js`.
+- Create: `js/screens/{produk,stok,mutasi,suratjalan}.js`; daftarkan di `app.js`.
 
 **Interfaces:**
 - Consumes: `applyMutation`, `MUTATION_TYPES`, `remainingToDeliver`, `nextNumber`, `needsApproval`, `canSee`, `isValidQty`.
@@ -264,7 +264,7 @@ Kedua layar `hiddenFor: ['gudang']`.
 ### Task 7: Layar Pemilik
 
 **Files:**
-- Create: `prototype/pos/js/screens/{ringkasan,akun,persetujuan}.js`; daftarkan di `app.js`.
+- Create: `js/screens/{ringkasan,akun,persetujuan}.js`; daftarkan di `app.js`.
 
 **Interfaces:**
 - Consumes: `docTotal`, `balance`, `applyMutation`, `canApprove`, `witaParts`.
@@ -282,7 +282,7 @@ Kedua layar `hiddenFor: ['gudang']`.
 **Files:**
 - Modify: `docs/prototype-plan.md`, `README.md`
 
-- [ ] **Step 1:** `docs/prototype-plan.md`: putaran 02 menjadi "Putaran POS" yang menunjuk spec dan `prototype/pos/`, dengan kode di repo ini; syarat `dtk-sandbox` hanya berlaku untuk putaran 01; Temuan putaran POS memakai templat yang sama. Putaran 01 tidak diubah.
-- [ ] **Step 2:** `README.md`: satu baris menunjuk `prototype/pos/README.md`.
+- [ ] **Step 1:** `docs/prototype-plan.md`: putaran 02 menjadi "Putaran POS" yang menunjuk spec dan `index.html` di root repo ini; syarat `dtk-sandbox` hanya berlaku untuk putaran 01; Temuan putaran POS memakai templat yang sama. Putaran 01 tidak diubah.
+- [ ] **Step 2:** `README.md` root: pastikan cara buka dan tes sesuai hasil akhir.
 - [ ] **Step 3: Uji jalan penuh di browser** dari reset: permintaan → penawaran → transaksi → invoice → DP → surat jalan bertahap → pelunasan → retur disetujui; mode tim nyala: setiap layar punya chip R; konsol tanpa error.
 - [ ] **Step 4:** Ketiga perintah Global Constraints lolos; commit `docs(prd): move pos prototype round into this repo`.
