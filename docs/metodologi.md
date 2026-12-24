@@ -32,7 +32,7 @@ Satu topi per orang, tanpa memeriksa karya sendiri. **Tes penerimaan ditulis buk
 - `tests/acceptance/`: milik manusia; deny rule, job CI, CODEOWNERS bila Team (Q-25)
 - `docs/golive.md`: G2, backup, rollback
 
-[D: MADR, `@AGENTS.md`; T: file konteks tulisan manusia; O: susunan] Repo `dtk-app`: Q-26.
+[D: MADR, `@AGENTS.md`; T: file konteks tulisan manusia; O: susunan] Ganti nama repo ke `dtk-app`: Q-26.
 
 ## Definition of Done per PR
 
@@ -47,7 +47,7 @@ Satu topi per orang, tanpa memeriksa karya sendiri. **Tes penerimaan ditulis buk
 
 ## Konvensi
 
-Regex nama branch [D]:
+Regex branch [D]:
 
 ```
 ^(feat|fix|hotfix|release|chore)/[a-z0-9]+([.-][a-z0-9]+)*$
