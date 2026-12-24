@@ -4,11 +4,15 @@ Satu kriteria atau lebih untuk setiap kebutuhan di `prd.md` yang bukan `Di luar`
 
 ## Website
 
-### AC-001 — R-001: Profil dan kontak bisa diubah tanpa developer
+### AC-001 — R-001: Halaman profil dan kontak tersedia
+- Diketahui alamat, nomor kontak, dan titik peta usaha sudah diisi.
+- Ketika pengunjung membuka beranda, profil perusahaan, dan kontak dari menu.
+- Maka ketiga halaman terbuka dari menu di setiap halaman, dan halaman kontak menampilkan alamat, nomor kontak, dan peta lokasi.
+
+### AC-069 — R-075: Profil dan kontak bisa diubah tanpa developer
 - Diketahui staf berwenang sudah login dan halaman kontak menampilkan jam buka 08.00–16.00.
 - Ketika staf mengubah jam buka menjadi 08.00–17.00 dan menyimpan.
 - Maka halaman kontak publik menampilkan 08.00–17.00 tanpa deploy ulang, dan peta beserta tombol rute tetap tampil.
-
 ### AC-002 — R-002: Halaman konten bertahap
 - Diketahui pemilik sudah menyetujui konten dua artikel dan tiga butir FAQ.
 - Ketika staf menerbitkan konten itu dari back office.
@@ -66,11 +70,15 @@ Satu kriteria atau lebih untuk setiap kebutuhan di `prd.md` yang bukan `Di luar`
 
 ## Penjualan
 
-### AC-013 — R-015: Penawaran dari permintaan tanpa mengetik ulang (dulu BRD bagian 4)
-- Diketahui permintaan website berisi tiga SKU.
-- Ketika petugas membuat penawaran dari permintaan itu, mengubah satu harga final, menambah satu baris bebas, lalu mengunduh PDF.
-- Maka penawaran berstatus Draf memuat empat baris tanpa barang diketik ulang, PDF memuat harga yang sudah diubah, dan penawaran bisa disalin menjadi Draf baru.
+### AC-013 — R-015: Penawaran untuk pelanggan offline
+- Diketahui pelanggan menelepon meminta harga dua SKU, 20 batang dan 5 batang, dikirim ke Denpasar.
+- Ketika petugas membuat penawaran, merevisi jumlah 5 menjadi 8, lalu mencetaknya.
+- Maka penawaran memuat nama perusahaan, kedua barang dengan ukurannya, jumlah 20 dan 8, dan lokasi pengiriman Denpasar, dan hasil cetaknya sama dengan layar.
 
+### AC-070 — R-076: Status dan isian penawaran
+- Diketahui penawaran berstatus Draf berisi dua barang, dibuat 1 Februari 2027.
+- Ketika petugas memberi diskon 5% pada baris pertama, menambah satu baris bebas, menandainya Terkirim lalu Disetujui, mengunduh PDF, dan menyalinnya.
+- Maka penawaran memuat tiga baris dengan diskon 5% di baris pertama, berlaku sampai 8 Februari 2027, berstatus Disetujui, PDF-nya memuat ketiga baris, dan salinannya berstatus Draf baru.
 ### AC-014 — R-016: Penawaran sampai lunas (dulu UAT-01)
 - Diketahui penawaran tiga barang berstatus Disetujui.
 - Ketika penawaran dijadikan transaksi, dibayar DP 50%, dikirim lewat dua surat jalan, lalu dilunasi.
@@ -86,11 +94,15 @@ Satu kriteria atau lebih untuk setiap kebutuhan di `prd.md` yang bukan `Di luar`
 - Ketika petugas mencatat transaksi dua SKU dengan harga final yang disepakati.
 - Maka transaksi tersimpan dengan pelanggan, dua barang, jumlah, harga final, dan kanal "toko".
 
-### AC-017 — R-019: Data pelanggan dan sisa tagihan
+### AC-017 — R-019: Data kontak pelanggan dipakai ulang
+- Diketahui pelanggan baru dari sebuah perusahaan kontraktor.
+- Ketika petugas menyimpan nama, perusahaan, telepon, dan lokasi pengiriman, lalu membuat penawaran dan transaksi untuknya.
+- Maka penawaran dan transaksi memakai data itu tanpa diketik ulang, dan pelanggan bisa dicari dari nama atau telepon.
+
+### AC-071 — R-077: Data pelanggan dan sisa tagihan
 - Diketahui pelanggan punya dua transaksi bertotal Rp10.000.000 dengan pembayaran Rp4.000.000.
 - Ketika petugas membuka data pelanggan itu.
 - Maka tampil nama, perusahaan, telepon, alamat, NPWP, kedua transaksi, dan sisa tagihan Rp6.000.000.
-
 ### AC-018 — R-020: Dokumen lama tidak ikut berubah (dulu BRD bagian 4)
 - Diketahui invoice diterbitkan dengan harga SKU A Rp25.000.
 - Ketika harga master SKU A diubah menjadi Rp27.500.
@@ -121,16 +133,20 @@ Satu kriteria atau lebih untuk setiap kebutuhan di `prd.md` yang bukan `Di luar`
 - Ketika admin berhak membatalkannya dengan alasan "salah pelanggan".
 - Maka transaksi berstatus batal dan tetap tersimpan, stok kembali 5 unit, dan pembayaran Rp1.000.000 dikoreksi dengan catatan pembalik tanpa menghapus catatan asal; pembatalan tanpa alasan ditolak.
 
-### AC-024 — R-026: Retur tidak melebihi jumlah terjual (dulu UAT-07)
-- Diketahui transaksi menjual 5 unit SKU A.
-- Ketika retur 2 unit layak disetujui, lalu diajukan retur 4 unit lagi.
-- Maka retur pertama menambah stok 2 unit dan retur kedua ditolak karena melebihi sisa 3 unit.
-
-### AC-025 — R-026: Barang retur rusak tidak menambah stok
+### AC-024 — R-026: Retur berlaku setelah disetujui
+- Diketahui transaksi menjual 5 unit SKU A dan stok gudang SKU A 20.
+- Ketika retur 2 unit diajukan, lalu disetujui admin yang berhak.
+- Maka stok tetap 20 sebelum disetujui, lalu menjadi 22 dengan satu mutasi berjenis retur pelanggan.
+### AC-025 — R-078: Barang retur rusak tidak menambah stok
 - Diketahui transaksi menjual 5 unit SKU A dan stok SKU A 20.
 - Ketika retur 1 unit berkondisi rusak disetujui.
 - Maka stok SKU A tetap 20 dan retur tercatat dengan kondisi rusak.
 
+
+### AC-072 — R-078: Retur tidak melebihi jumlah terjual (dulu UAT-07)
+- Diketahui transaksi menjual 5 unit SKU A.
+- Ketika retur 2 unit layak disetujui, lalu diajukan retur 4 unit lagi.
+- Maka retur pertama menambah stok 2 unit dan retur kedua ditolak karena melebihi sisa 3 unit.
 ### AC-026 — R-027: Transaksi ber-retur tidak bisa dibatalkan
 - Diketahui transaksi sudah punya satu retur yang disetujui.
 - Ketika admin mencoba membatalkan transaksi itu.
@@ -240,16 +256,20 @@ Satu kriteria atau lebih untuk setiap kebutuhan di `prd.md` yang bukan `Di luar`
 - Ketika petugas menerbitkan invoice dan mengunduh PDF.
 - Maka PDF memuat kop, identitas usaha, rekening, pelanggan, dua barang, harga final, PPN, total, dan jatuh tempo yang sama dengan transaksi.
 
-### AC-047 — R-049: Pengiriman bertahap (dulu BRD bagian 4)
-- Diketahui transaksi 10 unit SKU A tanpa retur.
-- Ketika dibuat surat jalan 6 unit, lalu 4 unit, lalu dicoba 1 unit lagi.
-- Maka dua surat jalan PDF memuat barang dan jumlah yang dikirim, penerima, alamat, sopir atau ekspedisi, dan kolom tanda tangan; surat jalan ketiga ditolak.
-
+### AC-047 — R-049: Surat jalan dari transaksi
+- Diketahui transaksi 10 unit SKU A untuk pelanggan dengan alamat kirim.
+- Ketika petugas membuat surat jalan 10 unit dan mengunduh PDF-nya.
+- Maka PDF memuat nomor transaksi, penerima, alamat, SKU A, dan jumlah 10.
 ### AC-048 — R-049: Surat jalan dari transaksi batal ditolak
 - Diketahui transaksi berstatus batal.
 - Ketika petugas membuat surat jalan untuk transaksi itu.
 - Maka sistem menolak pembuatan surat jalan.
 
+
+### AC-073 — R-079: Pengiriman bertahap (dulu BRD bagian 4)
+- Diketahui transaksi 10 unit SKU A tanpa retur.
+- Ketika dibuat surat jalan 6 unit, lalu 4 unit, lalu dicoba 1 unit lagi.
+- Maka dua surat jalan PDF memuat barang dan jumlah yang dikirim, penerima, alamat, sopir atau ekspedisi, dan kolom tanda tangan; surat jalan ketiga ditolak.
 ### AC-049 — R-050: Nomor dokumen tidak ganda
 - Diketahui invoice terakhir Januari 2027 bernomor INV-202701-0007.
 - Ketika dua invoice dibuat bersamaan pada Januari, lalu satu pada Februari 2027.
@@ -326,11 +346,10 @@ Satu kriteria atau lebih untuk setiap kebutuhan di `prd.md` yang bukan `Di luar`
 - Ketika halaman katalog dibuka dengan profil jaringan 4G pada alat ukur peramban.
 - Maka halaman termuat kurang dari 2,5 detik.
 
-### AC-063 — R-068: Keamanan akses
-- Diketahui satu akun internal.
-- Ketika login gagal 5 kali berturut-turut, situs dibuka lewat HTTP, dan berkas .php diunggah sebagai foto produk.
-- Maka percobaan login berikutnya ditahan minimal 1 menit, HTTP dialihkan ke HTTPS, dan unggahan .php ditolak.
-
+### AC-063 — R-068: Hak akses diperiksa di server
+- Diketahui pengguna berperan gudang sudah login, dan tombol ubah harga tidak tampil baginya.
+- Ketika ia mengirim permintaan ubah harga SKU A langsung ke server.
+- Maka server menolak dengan status 403 dan harga SKU A tidak berubah.
 ### AC-064 — R-069: Pengiriman otomatis ditahan
 - Diketahui formulir permintaan publik.
 - Ketika satu alamat IP mengirim 11 permintaan dalam 1 menit, dan satu kiriman mengisi kolom honeypot.
@@ -355,3 +374,9 @@ Satu kriteria atau lebih untuk setiap kebutuhan di `prd.md` yang bukan `Di luar`
 - Diketahui pemindai USB yang bekerja seperti keyboard.
 - Ketika kode SKU A dipindai di kolom pencarian transaksi.
 - Maka SKU A yang cocok persis langsung masuk ke daftar barang.
+
+
+### AC-074 — R-080: Keamanan akses
+- Diketahui satu akun internal.
+- Ketika login gagal 5 kali berturut-turut, situs dibuka lewat HTTP, dan berkas .php diunggah sebagai foto produk.
+- Maka percobaan login berikutnya ditahan minimal 1 menit, HTTP dialihkan ke HTTPS, dan unggahan .php ditolak.
