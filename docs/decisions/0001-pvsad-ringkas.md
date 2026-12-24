@@ -31,4 +31,4 @@ PVSAD penuh tidak dipilih karena tiga gerbang LCO, LCA, dan IOC sebagai upacara 
 * Bad, because PVSAD Ringkas belum divalidasi sebagai metode utuh; hanya sebagian praktiknya yang punya bukti.
 * Bad, because tanpa GitHub Team (Q-25), branch protection, rulesets, CODEOWNERS, dan required reviewers tidak ditegakkan di repo privat [Dokumen resmi]; aturan bergantung pada hook lokal, deny rule, job CI, dan disiplin.
 * Bad, because register bukti dan berkas kriteria serta pertanyaan yang terpisah menambah pekerjaan dokumen dibanding laporan riset.
-* Neutral, because keputusan turunan masih terbuka: Q-25, Q-26, Q-27, Q-28, Q-29, Q-30, Q-31.
+* Neutral, because keputusan turunan masih terbuka: Q-25, Q-26, Q-27, Q-28, Q-29, Q-30, Q-31, Q-32.
