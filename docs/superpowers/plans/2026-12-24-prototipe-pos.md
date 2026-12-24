@@ -23,7 +23,7 @@
 - Data karangan saja: merek, nama, telepon karangan. Jangan baca `products.xlsx` atau `lampiran/`.
 - Setiap layar punya `refs` R/Q; bawaan usulan ditandai `Usulan — Q-xx` di mode tim.
 - Kunci LocalStorage `dtk_pos_v1` (tidak memakai kunci zip `dtk_products`/`dtk_transactions`).
-- Sebelum commit: `node --test tests/pos`, `uv run --no-project --with pytest --with openpyxl pytest tests -q`, `uv run --no-project python tools/check_trace.py docs` lolos.
+- Sebelum commit: `node --test "tests/pos/*.test.js"`, `uv run --no-project --with pytest --with openpyxl pytest tests -q`, `uv run --no-project python tools/check_trace.py docs` lolos.
 - Commit: `chore(pos): <deskripsi huruf kecil>` (kode buangan, bukan fitur produksi).
 
 ## Review Focus
@@ -77,9 +77,9 @@ test('sisa tagihan, lunas, kelebihan jadi refund', () => {
 });
 ```
 
-- [ ] **Step 2:** `node --test tests/pos` → FAIL (modul belum ada).
+- [ ] **Step 2:** `node --test "tests/pos/*.test.js"` → FAIL (modul belum ada).
 - [ ] **Step 3:** Buat fungsi di atas sebagai `DTK.rules`.
-- [ ] **Step 4:** `node --test tests/pos` → semua PASS.
+- [ ] **Step 4:** `node --test "tests/pos/*.test.js"` → semua PASS.
 - [ ] **Step 5:** Commit `chore(pos): add money rules for pos prototype`.
 
 ### Task 2: Aturan stok, pengiriman, retur, nomor, peran
@@ -161,9 +161,9 @@ test('persetujuan dan visibilitas peran', () => {
 });
 ```
 
-- [ ] **Step 2:** `node --test tests/pos` → FAIL pada tes baru.
+- [ ] **Step 2:** `node --test "tests/pos/*.test.js"` → FAIL pada tes baru.
 - [ ] **Step 3:** Tambahkan fungsi di atas ke `js/rules.js`.
-- [ ] **Step 4:** `node --test tests/pos` → semua PASS.
+- [ ] **Step 4:** `node --test "tests/pos/*.test.js"` → semua PASS.
 - [ ] **Step 5:** Commit `chore(pos): add stock, numbering, and role rules`.
 
 ### Task 3: Shell, data contoh, store, mode tim, Backlog
@@ -203,9 +203,9 @@ test('persetujuan dan visibilitas peran', () => {
 
 - [ ] **Step 1:** Data contoh di `seed.js`: ±30 SKU dalam ≥6 produk induk (pipa PVC beberapa diameter, fitting tee/elbow, pipa HDPE satuan meter dan roll, lem, satu item jasa `berStok: false`), merek karangan (mis. "Tirtaflow", "Baliplast"), stok di Toko dan Gudang, 3 pelanggan, 2 permintaan baru, 2 penawaran (Draf, Terkirim), 2 transaksi (satu sebagian terkirim dan sebagian dibayar). Nomor contoh mengikuti format R-050.
 - [ ] **Step 2:** Shell, store, ui, app, layar Backlog (tabel per bagian; mode tim menampilkan Q).
-- [ ] **Step 3:** `README.md` root ditulis ulang: label THROWAWAY, cara buka (klik dua kali `index.html`; untuk HP `uv run --no-project python -m http.server 8000`), isi lama (dokumen, perintah, hook) dipertahankan di bawahnya, cara tes `node --test tests/pos`, data karangan, peringatan jangan isi data asli.
+- [ ] **Step 3:** `README.md` root ditulis ulang: label THROWAWAY, cara buka (klik dua kali `index.html`; untuk HP `uv run --no-project python -m http.server 8000`), isi lama (dokumen, perintah, hook) dipertahankan di bawahnya, cara tes `node --test "tests/pos/*.test.js"`, data karangan, peringatan jangan isi data asli.
 - [ ] **Step 4: Verifikasi browser:** klik dua kali `index.html` (alamat `file://`); menu tampil 5 kelompok; Backlog berisi semua butir; mode tim menyalakan chip Q; set `localStorage.dtk_pos_v1 = '{rusak'` lalu muat ulang → data contoh tampil, konsol tanpa error.
-- [ ] **Step 5:** `node --test tests/pos` PASS; commit `chore(pos): add prototype shell, seed data, and backlog`.
+- [ ] **Step 5:** `node --test "tests/pos/*.test.js"` PASS; commit `chore(pos): add prototype shell, seed data, and backlog`.
 
 ### Task 4: Layar Operasional
 

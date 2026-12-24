@@ -14,10 +14,10 @@ Dampak dinilai dari banyaknya pekerjaan yang harus diulang bila asumsi salah. Ko
 | A-04 | Halaman produk tetap berguna di HP dengan gambar bawaan kategori, karena belum ada baris data yang berfoto. | R-005, R-065, R-066 | Q-02, Q-16 | Sedang | Ya, putaran 01 |
 | A-05 | "Tersedia" atau "Tanyakan stok" tanpa angka sudah cukup bagi pelanggan. | R-007 | Q-04 | Rendah | Ya, putaran 01 |
 | A-06 | Jumlah desimal untuk satuan meter dipahami pelanggan. | R-008, R-041 | Q-33 | Sedang | Sebagian, putaran 01: hanya cara mengisinya |
-| A-07 | Permintaan, penawaran, invoice, dan surat jalan cukup sebagai satu alur tanpa mengetik ulang, dengan isian dan status yang sesuai kebiasaan DTK. | R-015, R-016, R-017, R-048, R-049, R-076 | Q-08, Q-11 | Tinggi | Ya, putaran 02 |
-| A-08 | Stok berkurang saat barang keluar, dan pengiriman boleh bertahap. | R-039, R-079 | Q-05 | Tinggi | Sebagian, putaran 02: urutan layar, bukan hitungan stok |
-| A-09 | Format nomor dan isi dokumen usulan sama dengan yang dipakai DTK. | R-048, R-049, R-050 | Q-08, Q-12 | Sedang | Ya, putaran 02 |
-| A-10 | PPN dipilih per dokumen dengan bawaan 0%, dan harga diisi langsung tanpa rumus. | R-020, R-021 | Q-07 | Tinggi | Sebagian, putaran 02: tampilan total; status PKP hanya dijawab pemilik |
+| A-07 | Permintaan, penawaran, invoice, dan surat jalan cukup sebagai satu alur tanpa mengetik ulang, dengan isian dan status yang sesuai kebiasaan DTK. | R-015, R-016, R-017, R-048, R-049, R-076 | Q-08, Q-11 | Tinggi | Ya, putaran POS |
+| A-08 | Stok berkurang saat barang keluar, dan pengiriman boleh bertahap. | R-039, R-079 | Q-05 | Tinggi | Sebagian, putaran POS: urutan layar, bukan hitungan stok |
+| A-09 | Format nomor dan isi dokumen usulan sama dengan yang dipakai DTK. | R-048, R-049, R-050 | Q-08, Q-12 | Sedang | Ya, putaran POS |
+| A-10 | PPN dipilih per dokumen dengan bawaan 0%, dan harga diisi langsung tanpa rumus. | R-020, R-021 | Q-07 | Tinggi | Sebagian, putaran POS: tampilan total; status PKP hanya dijawab pemilik |
 | A-11 | Aturan bayar, jatuh tempo, retur, dan pembatalan usulan sesuai praktik DTK. | R-022, R-023, R-024, R-025, R-026, R-027, R-078 | Q-09 | Tinggi | Tidak, tunggu jawaban pemilik |
 | A-12 | Tiga peran awal dan pemeriksaan hak di server cukup. | R-056, R-057, R-081 | Q-13, Q-38 | Sedang | Tidak |
 | A-13 | Stok tidak boleh negatif, juga saat dua petugas bersamaan. | R-040 | Q-05 | Tinggi | Tidak, dibuktikan dengan uji otomatis |
@@ -26,7 +26,7 @@ Dampak dinilai dari banyaknya pekerjaan yang harus diulang bila asumsi salah. Ko
 
 ## Putaran
 
-Paling banyak 2 putaran (PVSAD Ringkas), masing-masing 1–2 hari. Kode hidup di repo terpisah `dtk-sandbox`, tidak pernah di repo ini. Repo itu belum ada dan menunggu keputusan tim (Q-26).
+Paling banyak 2 putaran (PVSAD Ringkas), putaran 01 1–2 hari. Kode putaran 01 hidup di repo terpisah `dtk-sandbox`; repo itu belum ada dan menunggu keputusan tim (Q-26). Kode putaran POS hidup di root repo ini sebagai prototipe buangan (THROWAWAY).
 
 ### Putaran 01: katalog, keranjang, lalu pesan WhatsApp di HP
 
@@ -48,11 +48,11 @@ F55 (kebutuhan lain setelah melihat contoh) adalah masukan terbuka, bukan pertan
 
 R-007, R-008, dan R-041 ikut terlihat di layar yang sama (A-05, A-06).
 
-### Putaran 02: permintaan, penawaran, invoice, surat jalan (F50)
+### Putaran POS: permintaan, penawaran, invoice, surat jalan (F50)
 
-Dijalankan hanya bila putaran 01 tidak mengubah alur pesanan. Bila alur berubah, `prd.md` diperbaiki dulu dan tim memutuskan isi putaran kedua.
+Desain: [spec prototipe POS](superpowers/specs/2026-12-24-prototipe-pos-design.md). Buka [`index.html`](../index.html) di root repo ini. Tidak menunggu putaran 01; bila putaran 01 mengubah alur pesanan, temuan putaran POS ditinjau ulang.
 
-Timebox: 1–2 hari. Layar saja, dengan data contoh, di komputer / laptop.
+Tanpa timebox formal. Data contoh karangan, di komputer / laptop.
 
 | Asumsi | R | Q | Terbukti bila | Bila tidak terbukti |
 |---|---|---|---|---|
@@ -86,7 +86,7 @@ Carry into architecture? (concept only, never code):
 - [ ] `uv run --no-project python tools/check_trace.py docs` lolos.
 - [ ] `owner-questions.md` sudah dikirim ke pemilik. Jawaban tidak wajib sudah datang, kecuali Q-01 untuk data asli.
 - [ ] Q-01 sudah dijawab "ya", atau data karangan yang dipakai.
-- [ ] Repo `dtk-sandbox` sudah diputuskan dan dibuat (Q-26).
+- [ ] Khusus putaran 01: repo `dtk-sandbox` sudah diputuskan dan dibuat (Q-26).
 
 ## Brief putaran 01
 
@@ -120,4 +120,4 @@ THROWAWAY: kode di repo ini tidak boleh disalin ke kode produksi; fitur ditulis 
 
 ## Temuan
 
-Belum ada; putaran 01 belum dijalankan.
+Belum ada; putaran 01 dan putaran POS belum diuji penonton. Temuan putaran POS memakai templat di atas.

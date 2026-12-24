@@ -11,7 +11,7 @@ PVSAD `01 PRD` (Shaping), menuju gerbang G1 "Scope terkunci". G1 dan G2 ditandat
 ```bash
 uv run --no-project --with pytest --with openpyxl pytest tests -q
 uv run --no-project python tools/check_trace.py docs
-node --test tests/pos
+node --test "tests/pos/*.test.js"
 ```
 
 Ketiganya wajib lolos sebelum commit (`tests/pos` setelah ada).

@@ -20,6 +20,8 @@ node --test "tests/pos/*.test.js"
 
 Semua data contoh (merek, nama, telepon, harga) karangan. **Jangan isi data asli** pelanggan atau produk. Perubahan tersimpan di browser ini saja; tombol Reset mengembalikan data contoh.
 
+Data yang disimpan versi lama diganti data contoh hanya bila bentuk utamanya berubah; perubahan lain tidak terdeteksi. Bila ada yang terlihat salah atau data contoh baru tidak muncul, tekan Reset.
+
 ## Dokumen
 
 Repo tim untuk dokumen prototipe website dan POS DTK. Setiap kebutuhan harus terlacak ke bukti yang tingkatnya tertulis, punya kriteria penerimaan, dan menyebut pertanyaan terbukanya.

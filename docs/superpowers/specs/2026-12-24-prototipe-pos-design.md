@@ -32,7 +32,7 @@ Prototipe ini menunjukkan alur back office DTK yang mengikuti catatan itu kepada
 - HTML, CSS, JavaScript biasa (script klasik, bukan ES modules), tanpa framework, tanpa build, tanpa CDN (keputusan Q5).
 - Data di LocalStorage browser; tombol reset mengembalikan data contoh.
 - Dibuka dengan klik dua kali `index.html` (`file://`) di Chrome/Edge, tanpa server. Karena itu tidak memakai ES modules: `index.html` memuat `<script src>` berurutan, dan setiap berkas menambah ke objek global `DTK`. Untuk HP lewat Wi-Fi: `uv run --no-project python -m http.server 8000`.
-- Aturan hitungan diuji dengan `node --test tests/pos` (Node v26 terpasang); `js/rules.js` diakhiri `if (typeof module !== 'undefined') module.exports = DTK.rules;`. Tanpa `package.json`.
+- Aturan hitungan diuji dengan `node --test "tests/pos/*.test.js"` (Node v26 terpasang); `js/rules.js` diakhiri `if (typeof module !== 'undefined') module.exports = DTK.rules;`. Tanpa `package.json`.
 - Bahasa layar: Indonesia (R-012: back office tetap Indonesia).
 - Desktop-first untuk laptop (F46, R-066).
 - Uang rupiah bulat, waktu WITA (R-071).
