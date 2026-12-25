@@ -6,7 +6,7 @@ DTK.screens.push({
   render(state) {
     const { esc, table, tombol } = DTK.ui;
     const rows = state.pelanggan.map((p) => [p.nama, p.perusahaan, p.telepon, p.alamat].map(esc));
-    return `<div class="toolbar">${tombol('+ Pelanggan', 'tambah', '')}</div><div class="card">${table(['Nama', 'Perusahaan', 'Telepon', 'Alamat'], rows)}</div>`;
+    return `<div class="toolbar">${tombol('+ Pelanggan', 'tambah', '')}</div><div class="card">${table(['Nama', 'Perusahaan', 'Telepon', 'Alamat'], rows, { klik: state.pelanggan.map((p) => DTK.rute.tulis('pelanggan', p.id)) })}</div>`;
   },
   bind(root, state, ctx) {
     DTK.ui.onAksi(root, ctx, {

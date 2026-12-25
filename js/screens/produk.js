@@ -26,7 +26,7 @@ DTK.screens.push({
       });
       return `<div class="card"><h3 class="section-title">${esc(p.induk)} — ${esc(p.merek)}</h3>
         <p>Kategori ${esc(p.kategori)} · Jenis ${esc(p.jenis)} · Bahan ${esc(p.bahan)}${p.berStok ? '' : ' · Jasa, tanpa stok'}</p>
-        ${table(head, rows)}</div>`;
+        ${table(head, rows, { klik: skus.map((x) => DTK.rute.tulis('produk', x.sku)) })}</div>`;
     }).join('');
     if (!harga) return kartu;
     const riwayat = [...state.hargaLog].reverse().filter((h) => beli || h.field !== 'hargaBeli').map((h) => [

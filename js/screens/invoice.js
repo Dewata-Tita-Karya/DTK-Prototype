@@ -43,7 +43,7 @@
         ];
       });
       return `<div class="toolbar">${usulan('Q-08')}</div>
-        <div class="card">${table(['Transaksi', 'Pelanggan', 'Total', 'Jatuh tempo', 'Invoice', 'Aksi'], rows)}</div>`;
+        <div class="card">${table(['Transaksi', 'Pelanggan', 'Total', 'Jatuh tempo', 'Invoice', 'Aksi'], rows, { angka: [2], klik: [...state.transaksi].reverse().map((x) => DTK.rute.tulis('invoice', x.nomor)) })}</div>`;
     },
     bind(root, state, ctx) {
       const tampil = (nomor, judul) => { cetak = nomor && { nomor, judul }; ctx.go('invoice'); };

@@ -28,11 +28,11 @@ DTK.screens.push({
         `${money(total)}${bayar.refund && !batal ? `<br>Pengembalian ${money(bayar.refund)}` : ''}`,
         tanggal(t.jatuhTempo),
         `<span class="pill${menunggu || batal ? ' pending' : ''}">${status}</span>`,
-        aksi.join(' '),
+        aksi.slice(0, 2).join(' '),
       ];
     });
     return `<div class="toolbar">${tombol('+ Transaksi', 'baru', '')} ${usulan('Q-09')}</div>
-      <div class="card">${table(['Nomor', 'Pelanggan', 'Barang', 'Total', 'Jatuh tempo', 'Status', 'Aksi'], rows)}</div>`;
+      <div class="card">${table(['Nomor', 'Pelanggan', 'Barang', 'Total', 'Jatuh tempo', 'Status', 'Aksi'], rows, { angka: [3], klik: [...state.transaksi].reverse().map((t) => DTK.rute.tulis('transaksi', t.nomor)) })}</div>`;
   },
   bind(root, state, ctx) {
     const { onAksi, openForm, formDokumen, opsi, esc, usulan } = DTK.ui;

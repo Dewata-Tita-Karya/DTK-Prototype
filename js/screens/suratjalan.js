@@ -47,7 +47,7 @@
       });
       return `<div class="toolbar">${usulan('Q-05')}</div>
         <div class="card"><h3 class="section-title">Menunggu dikirim</h3>${table(['Transaksi', 'Penerima', 'Sisa kirim', 'Aksi'], antre)}</div>
-        <div class="card"><h3 class="section-title">Surat jalan</h3>${table(['Nomor', 'Transaksi', 'Penerima', 'Barang', 'Aksi'], daftar)}</div>`;
+        <div class="card"><h3 class="section-title">Surat jalan</h3>${table(['Nomor', 'Transaksi', 'Penerima', 'Barang', 'Aksi'], daftar, { klik: [...state.suratJalan].reverse().map((s) => DTK.rute.tulis('suratjalan', s.nomor)) })}</div>`;
     },
     bind(root, state, ctx) {
       const { onAksi, openForm, opsi, esc } = DTK.ui;
