@@ -28,14 +28,15 @@ Ketiganya wajib lolos sebelum commit (`tests/pos` setelah ada).
 
 ## Kepemilikan modul
 
-Semua modul milik bersama Nabiel, Nabila, dan Aditya. Setiap PR di-review silang oleh minimal satu orang yang bukan penulisnya, termasuk desain (`docs/superpowers/specs/`) dan skema data. Tes penerimaan tidak ditulis oleh penulis kodenya.
+Semua modul milik bersama Nabiel, Nabila, dan Aditya. Setiap PR di-review silang oleh minimal satu orang yang bukan penulisnya, termasuk desain (`docs/superpowers/specs/`) dan skema data.
 
 Tanpa biaya tambahan: GitHub Free, tanpa layanan berbayar, tanpa reviewer AI di CI (Q-25, Q-31).
 
 ## Dilarang untuk agen
 
-- Mengubah `tests/acceptance/**`, `docs/01-requirements/**`, `.github/workflows/**`.
-- Memasang label `acceptance`.
+Agen boleh mengubah `tests/acceptance/**` dan `.github/workflows/**` serta memasang label `acceptance` (keputusan Nabiel, 26 Des 2026). Perubahan itu tetap Ask dan di-review silang. Yang tetap dilarang:
+
+- Mengubah `docs/01-requirements/**`.
 - Push ke `main`. Jangan push sama sekali tanpa izin manusia.
 - Memasukkan `.xlsx`, `lampiran/`, isi chat, angka upah, nilai penawaran vendor, alamat demo POS, atau kredensial. Rujuk lewat ID sumber.
 
