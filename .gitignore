@@ -4,3 +4,6 @@ lampiran/
 .env
 __pycache__/
 .pytest_cache/
+
+# Akun dan sandi demo lokal (POS v2)
+js/config.local.js

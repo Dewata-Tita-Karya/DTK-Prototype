@@ -10,7 +10,7 @@ const root = path.join(__dirname, '..', '..');
 globalThis.window = globalThis;
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 for (const [, src] of html.matchAll(/<script src="\.\/(.+?)"/g)) {
-  if (src !== 'js/app.js') require(path.join(root, src));
+  if (src !== 'js/app.js') fs.existsSync(path.join(root, src)) && require(path.join(root, src));
 }
 
 const now = new Date('2026-12-24T04:00:00.000Z');

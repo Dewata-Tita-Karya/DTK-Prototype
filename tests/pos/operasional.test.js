@@ -11,7 +11,7 @@ globalThis.window = globalThis;
 // app.js tidak dimuat: hanya berkas data, operasi, dan layar.
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 for (const [, src] of html.matchAll(/<script src="\.\/(.+?)"/g)) {
-  if (src !== 'js/app.js') require(path.join(root, src));
+  if (src !== 'js/app.js') fs.existsSync(path.join(root, src)) && require(path.join(root, src));
 }
 
 const R = DTK.rules;

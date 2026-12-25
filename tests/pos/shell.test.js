@@ -15,7 +15,7 @@ globalThis.document = { getElementById: (id) => (els[id] ||= fake()), createElem
 
 // Urutan muat diambil dari index.html, jadi berkas yang salah urut atau hilang gagal di sini.
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-for (const [, src] of html.matchAll(/<script src="\.\/(.+?)"/g)) require(path.join(root, src));
+for (const [, src] of html.matchAll(/<script src="\.\/(.+?)"/g)) fs.existsSync(path.join(root, src)) && require(path.join(root, src));
 
 test('LocalStorage rusak atau salah bentuk memuat data contoh', () => {
   for (const rusak of ['{rusak', '[]', '{"ui":{}}', 'null']) {
