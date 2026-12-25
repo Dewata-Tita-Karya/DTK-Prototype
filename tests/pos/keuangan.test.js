@@ -1,5 +1,8 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const PEMILIK = { nama: 'Pemilik Contoh', peran: 'pemilik' };
+const ADMIN = { nama: 'Admin Contoh', peran: 'admin' };
+const GUDANG = { nama: 'Gudang Contoh', peran: 'gudang' };
 const fs = require('node:fs');
 const path = require('node:path');
 
@@ -71,7 +74,7 @@ test('transaksi batal: tampil Batal, tanpa tagihan, pengembalian, invoice, atau 
   const s = DTK.seed();
   bayar(s, 1000);
   s.transaksi = [trx(s)];
-  DTK.ops.applyBatal(s, no, 'pemilik', now);
+  DTK.ops.applyBatal(s, no, PEMILIK, now);
   const b = tagihan(s);
   assert.deepEqual([b.status, b.sisa, b.refund, b.dibayar], ['Batal', 0, 0, 0]);
   assert.throws(() => DTK.ops.terbitkanInvoice(s, no, now), /batal/);

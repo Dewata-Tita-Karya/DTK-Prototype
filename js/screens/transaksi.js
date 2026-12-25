@@ -59,7 +59,7 @@ DTK.screens.push({
           return sisa > 0 ? `<label>${esc(l.nama)} (sisa ${esc(sisa)} ${esc(l.satuan)})<input class="field" type="number" min="0" step="any" name="q${i}"></label>` : '';
         }).join('');
         openForm(`Serah terima ${no}`, lokasi() + isian, coba((fd) => {
-          DTK.ops.serahTerima(state, no, t.lines.map((l, i) => Number(fd.get(`q${i}`))), fd.get('lokasi'), ctx.role);
+          DTK.ops.serahTerima(state, no, t.lines.map((l, i) => Number(fd.get(`q${i}`))), fd.get('lokasi'), ctx.pelaku);
         }));
       },
       retur(no) {
@@ -69,12 +69,12 @@ DTK.screens.push({
           <label>Jumlah<input class="field" type="number" min="0" step="any" name="qty" required></label>
           <label>Kondisi<select class="field" name="kondisi">${opsi([['layak', 'Layak jual'], ['rusak', 'Rusak']])}</select></label>
           ${lokasi()}<label>Alasan<input class="field" name="alasan"></label>${usulan('Q-13')}`, coba((fd) => {
-          DTK.ops.ajukanRetur(state, no, { baris: Number(fd.get('baris')), qty: Number(fd.get('qty')), kondisi: fd.get('kondisi'), lokasi: fd.get('lokasi'), alasan: fd.get('alasan') }, ctx.role);
+          DTK.ops.ajukanRetur(state, no, { baris: Number(fd.get('baris')), qty: Number(fd.get('qty')), kondisi: fd.get('kondisi'), lokasi: fd.get('lokasi'), alasan: fd.get('alasan') }, ctx.pelaku);
         }));
       },
       batal(no) {
         openForm(`Batal ${no}`, `<label>Alasan<input class="field" name="alasan" required></label>${usulan('Q-13')}`, coba((fd) => {
-          DTK.ops.ajukanBatal(state, no, fd.get('alasan'), ctx.role);
+          DTK.ops.ajukanBatal(state, no, fd.get('alasan'), ctx.pelaku);
         }));
       },
     });

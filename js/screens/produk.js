@@ -43,7 +43,7 @@ DTK.screens.push({
           <label>Harga baru (Rp)<input class="field" type="number" min="0" step="1" name="baru" required></label>
           <label>Alasan<input class="field" name="alasan" required></label>`, (fd) => {
           try {
-            DTK.ops.ubahHarga(state, sku, fd.get('field'), Number(fd.get('baru')), fd.get('alasan'), ctx.role);
+            DTK.ops.ubahHarga(state, sku, fd.get('field'), Number(fd.get('baru')), fd.get('alasan'), ctx.pelaku);
           } catch (err) { ctx.toast(err.message); throw err; }
           ctx.save();
         });

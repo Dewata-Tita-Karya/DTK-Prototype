@@ -34,7 +34,7 @@
         ctx.go('kasir');
       });
       kirim('.bayar', (fd) => {
-        const no = DTK.ops.kasir(state, { pelangganId: fd.get('pelangganId'), lines: keranjang, metode: fd.get('metode') }, ctx.role);
+        const no = DTK.ops.kasir(state, { pelangganId: fd.get('pelangganId'), lines: keranjang, metode: fd.get('metode') }, ctx.pelaku);
         keranjang = [];
         ctx.save();
         ctx.toast(`${no} lunas`);

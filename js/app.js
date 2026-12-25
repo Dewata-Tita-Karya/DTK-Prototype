@@ -32,6 +32,7 @@ var DTK = window.DTK = window.DTK || {};
     // ctx.save() menyimpan lalu menggambar ulang.
     const ctx = {
       role,
+      pelaku: { nama: (state.akun.find((a) => a.peran.includes(role)) || {}).nama || role, peran: role }, // diganti sesi login di Task 4
       toast,
       save() {
         if (!DTK.store.save(state)) toast('Gagal menyimpan di browser ini');

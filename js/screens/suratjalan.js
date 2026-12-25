@@ -66,7 +66,7 @@
           openForm(`Surat jalan ${no}`, `<label>Lokasi asal<select class="field" name="lokasi">${opsi(state.lokasi.map((l) => [l, l]))}</select></label>${isian}
             <label>Sopir<input class="field" name="sopir"></label><label>Kendaraan / ekspedisi dan resi<input class="field" name="kendaraan"></label>`, (fd) => {
             try {
-              DTK.ops.buatSuratJalan(state, no, t.lines.map((l, i) => Number(fd.get(`q${i}`))), fd.get('lokasi'), Object.fromEntries(fd), ctx.role);
+              DTK.ops.buatSuratJalan(state, no, t.lines.map((l, i) => Number(fd.get(`q${i}`))), fd.get('lokasi'), Object.fromEntries(fd), ctx.pelaku);
             } catch (err) { ctx.toast(err.message); throw err; }
             ctx.save();
           });

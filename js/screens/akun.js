@@ -22,7 +22,7 @@ DTK.screens.push({
         const pilihan = [['pemilik', 'Pemilik'], ['admin', 'Admin/Sales'], ['gudang', 'Gudang']]
           .map(([v, l]) => `<label><input type="checkbox" name="peran" value="${v}"${a.peran.includes(v) ? ' checked' : ''}> ${l}</label>`).join('');
         openForm(`Peran ${a.nama}`, pilihan, (fd) => {
-          DTK.ops.ubahPeran(state, id, fd.getAll('peran'), ctx.role);
+          DTK.ops.ubahPeran(state, id, fd.getAll('peran'), ctx.pelaku);
           ctx.save();
         });
       },

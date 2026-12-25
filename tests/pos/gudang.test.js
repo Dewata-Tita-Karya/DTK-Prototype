@@ -1,5 +1,8 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const PEMILIK = { nama: 'Pemilik Contoh', peran: 'pemilik' };
+const ADMIN = { nama: 'Admin Contoh', peran: 'admin' };
+const GUDANG = { nama: 'Gudang Contoh', peran: 'gudang' };
 const fs = require('node:fs');
 const path = require('node:path');
 
@@ -16,17 +19,17 @@ const NO = 'TRX-202612-0001'; // sisa: baris 0 = 30, baris 1 = 0
 test('dua surat jalan bertahap menghabiskan sisa; ketiga ditolak', () => {
   const s = DTK.seed();
   const stok = s.stock['Gudang|TF-AW-100'];
-  const a = DTK.ops.buatSuratJalan(s, NO, [10, 0], 'Gudang', { sopir: 'Sopir Contoh' }, 'gudang', now);
-  const b = DTK.ops.buatSuratJalan(s, NO, [20, 0], 'Gudang', {}, 'gudang', now);
+  const a = DTK.ops.buatSuratJalan(s, NO, [10, 0], 'Gudang', { sopir: 'Sopir Contoh' }, GUDANG, now);
+  const b = DTK.ops.buatSuratJalan(s, NO, [20, 0], 'Gudang', {}, GUDANG, now);
   assert.deepEqual([a.nomor, b.nomor], ['SJ-202612-0002', 'SJ-202612-0003']);
   assert.equal(s.transaksi[0].lines[0].terkirim, 50);
   assert.equal(s.stock['Gudang|TF-AW-100'], stok - 30);
   assert.equal(s.mutasi.at(-1).alasan, b.nomor);
   const sebelum = structuredClone(s);
-  assert.throws(() => DTK.ops.buatSuratJalan(s, NO, [1, 0], 'Gudang', {}, 'gudang', now), /Melebihi sisa/);
+  assert.throws(() => DTK.ops.buatSuratJalan(s, NO, [1, 0], 'Gudang', {}, GUDANG, now), /Melebihi sisa/);
   assert.deepEqual(s, sebelum);
   // Batal mengembalikan juga barang yang keluar lewat surat jalan.
-  DTK.ops.applyBatal(s, NO, 'pemilik', now);
+  DTK.ops.applyBatal(s, NO, PEMILIK, now);
   assert.equal(s.stock['Gudang|TF-AW-100'], stok + 20);
 });
 
@@ -34,7 +37,7 @@ test('surat jalan melebihi stok tidak mengubah state', () => {
   const s = DTK.seed();
   s.stock['Gudang|TF-AW-100'] = 1;
   const sebelum = structuredClone(s);
-  assert.throws(() => DTK.ops.buatSuratJalan(s, NO, [2, 0], 'Gudang', {}, 'gudang', now), /Stok tidak cukup/);
+  assert.throws(() => DTK.ops.buatSuratJalan(s, NO, [2, 0], 'Gudang', {}, GUDANG, now), /Stok tidak cukup/);
   assert.deepEqual(s, sebelum);
 });
 
@@ -42,28 +45,28 @@ test('koreksi gudang menunggu; pemilik langsung berlaku', () => {
   const s = DTK.seed();
   const data = { jenis: 'koreksi', sku: 'TF-AW-100', lokasi: 'Gudang', qty: -2, alasan: 'hitung' };
   const stok = s.stock['Gudang|TF-AW-100'];
-  DTK.ops.catatMutasi(s, data, 'gudang', now);
+  DTK.ops.catatMutasi(s, data, GUDANG, now);
   assert.equal(s.mutasi.at(-1).status, 'menunggu');
   assert.equal(s.stock['Gudang|TF-AW-100'], stok);
-  DTK.ops.catatMutasi(s, data, 'pemilik', now);
+  DTK.ops.catatMutasi(s, data, PEMILIK, now);
   assert.equal(s.mutasi.at(-1).status, 'berlaku');
   assert.equal(s.stock['Gudang|TF-AW-100'], stok - 2);
   const sebelum = structuredClone(s);
-  assert.throws(() => DTK.ops.catatMutasi(s, { ...data, qty: -9999 }, 'gudang', now), /Stok tidak cukup/);
-  assert.throws(() => DTK.ops.catatMutasi(s, { ...data, jenis: 'jual', qty: 1 }, 'pemilik', now), /Jenis/);
-  assert.throws(() => DTK.ops.catatMutasi(s, { ...data, jenis: 'pindah', qty: 1, tujuan: 'Gudang' }, 'gudang', now), /sama/);
+  assert.throws(() => DTK.ops.catatMutasi(s, { ...data, qty: -9999 }, GUDANG, now), /Stok tidak cukup/);
+  assert.throws(() => DTK.ops.catatMutasi(s, { ...data, jenis: 'jual', qty: 1 }, PEMILIK, now), /Jenis/);
+  assert.throws(() => DTK.ops.catatMutasi(s, { ...data, jenis: 'pindah', qty: 1, tujuan: 'Gudang' }, GUDANG, now), /sama/);
   assert.deepEqual(s, sebelum);
 });
 
 test('ubah harga: wajib alasan dan berwenang; dokumen lama tetap', () => {
   const s = DTK.seed();
   const sebelum = structuredClone(s);
-  assert.throws(() => DTK.ops.ubahHarga(s, 'TF-AW-100', 'hargaJual', 50000, ' ', 'pemilik', now), /Alasan/);
-  assert.throws(() => DTK.ops.ubahHarga(s, 'TF-AW-100', 'hargaJual', 50000, 'x', 'gudang', now), /Peran/);
+  assert.throws(() => DTK.ops.ubahHarga(s, 'TF-AW-100', 'hargaJual', 50000, ' ', PEMILIK, now), /Alasan/);
+  assert.throws(() => DTK.ops.ubahHarga(s, 'TF-AW-100', 'hargaJual', 50000, 'x', GUDANG, now), /Peran/);
   assert.deepEqual(s, sebelum);
-  DTK.ops.ubahHarga(s, 'TF-AW-100', 'hargaJual', 50000, 'naik', 'admin', now);
+  DTK.ops.ubahHarga(s, 'TF-AW-100', 'hargaJual', 50000, 'naik', ADMIN, now);
   assert.equal(s.hargaLog.length, sebelum.hargaLog.length + 1);
-  assert.deepEqual(s.hargaLog.at(-1), { sku: 'TF-AW-100', field: 'hargaJual', lama: 49000, baru: 50000, alasan: 'naik', oleh: 'admin', waktu: now.toISOString() });
+  assert.deepEqual(s.hargaLog.at(-1), { sku: 'TF-AW-100', field: 'hargaJual', lama: 49000, baru: 50000, alasan: 'naik', oleh: 'Admin Contoh', olehPeran: 'admin', waktu: now.toISOString() });
   assert.equal(s.transaksi[0].lines[0].harga, 49000);
 });
 
@@ -82,4 +85,12 @@ test('layar gudang tanpa harga untuk peran gudang; cetak SJ memuat alamat', () =
   klik({ target: { closest: () => ({ dataset: { aksi: 'lihat', id: 'SJ-202612-0001' } }) } });
   const out = layar('suratjalan').render(s, ctx);
   assert.ok(out.includes('Jalan Karangan 1') && out.includes('Wayan Contoh') && !/Rp|Harga|undefined|0800-0000-0001/.test(out));
+});
+
+test('riwayat harga mencatat nama dan peran pelaku', () => {
+  const s = DTK.seed();
+  DTK.ops.ubahHarga(s, s.products[0].sku, 'hargaJual', 1000, 'Naik', ADMIN, new Date());
+  const log = s.hargaLog.at(-1);
+  assert.equal(log.oleh, 'Admin Contoh');
+  assert.equal(log.olehPeran, 'admin');
 });

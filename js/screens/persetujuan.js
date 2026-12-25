@@ -33,7 +33,7 @@ DTK.screens.push({
   bind(root, state, ctx) {
     const putus = (op, pesan) => (kunci) => {
       const [jenis, id] = kunci.split(':');
-      DTK.ops[op](state, jenis, id, ctx.role);
+      DTK.ops[op](state, jenis, id, ctx.pelaku);
       ctx.save();
       ctx.toast(pesan);
     };
