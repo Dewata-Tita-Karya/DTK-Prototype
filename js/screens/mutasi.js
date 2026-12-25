@@ -1,6 +1,5 @@
 DTK.screens.push({
   id: 'mutasi',
-  bagian: 'Gudang',
   judul: 'Mutasi stok',
   refs: { R: ['R-038', 'R-043', 'R-044'], Q: ['Q-13'] },
   render(state) {

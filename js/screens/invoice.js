@@ -22,7 +22,6 @@
 
   DTK.screens.push({
     id: 'invoice',
-    bagian: 'Keuangan',
     judul: 'Invoice / nota',
     refs: { R: ['R-021', 'R-048', 'R-051'], Q: ['Q-07', 'Q-08', 'Q-12'] },
     hiddenFor: ['gudang'],

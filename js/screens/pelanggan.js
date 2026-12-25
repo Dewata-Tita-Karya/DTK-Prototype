@@ -1,6 +1,5 @@
 DTK.screens.push({
   id: 'pelanggan',
-  bagian: 'Operasional',
   judul: 'Pelanggan',
   refs: { R: ['R-019'], Q: [] },
   hiddenFor: ['gudang'],

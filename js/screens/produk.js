@@ -1,6 +1,5 @@
 DTK.screens.push({
   id: 'produk',
-  bagian: 'Gudang',
   judul: 'Produk',
   refs: { R: ['R-020', 'R-033', 'R-034'], Q: ['Q-13'] },
   render(state, ctx) {

@@ -18,7 +18,6 @@
 
   DTK.screens.push({
     id: 'penawaran',
-    bagian: 'Operasional',
     judul: 'Penawaran',
     refs: { R: ['R-015', 'R-076', 'R-023', 'R-020'], Q: ['Q-07', 'Q-08'] },
     hiddenFor: ['gudang'],

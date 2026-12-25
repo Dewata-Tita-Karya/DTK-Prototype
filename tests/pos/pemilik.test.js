@@ -91,7 +91,8 @@ test('layar pemilik: tombol sesuai peran, teks di-escape, batal tidak dihitung',
   assert.ok(!admin.includes('<b>x</b>') && admin.includes(`batal:${NO}`) && !admin.includes('mutasi:MT-'));
   assert.ok(layar('persetujuan').render(s, { role: 'pemilik' }).includes('mutasi:MT-'));
   assert.ok(!layar('akun').render(s, { role: 'admin' }).includes('data-aksi'));
-  for (const id of ['ringkasan', 'akun', 'persetujuan']) assert.deepEqual(layar(id).hiddenFor, ['gudang']);
+  for (const id of ['ringkasan', 'persetujuan']) assert.deepEqual(layar(id).hiddenFor, ['gudang']);
+  assert.deepEqual(layar('akun').hiddenFor, ['gudang', 'admin']);
   assert.ok(layar('mutasi').render(s, { role: 'gudang' }).includes('Koreksi hitung fisik'));
   DTK.ops.applyBatal(s, NO, PEMILIK, now);
   assert.ok(!layar('ringkasan').render(s, { role: 'pemilik' }).includes(NO));

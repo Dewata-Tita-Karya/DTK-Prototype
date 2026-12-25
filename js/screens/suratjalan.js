@@ -24,7 +24,6 @@
 
   DTK.screens.push({
     id: 'suratjalan',
-    bagian: 'Gudang',
     judul: 'Surat jalan',
     refs: { R: ['R-039', 'R-049', 'R-079'], Q: ['Q-05', 'Q-08'] },
     render(state) {

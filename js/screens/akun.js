@@ -1,9 +1,8 @@
 DTK.screens.push({
   id: 'akun',
-  bagian: 'Pemilik',
   judul: 'Akun & peran',
   refs: { R: ['R-055', 'R-056', 'R-057', 'R-081'], Q: ['Q-13'] },
-  hiddenFor: ['gudang'],
+  hiddenFor: ['gudang', 'admin'],
   render(state, ctx) {
     const { esc, table, tombol, usulan } = DTK.ui;
     const nama = { pemilik: 'Pemilik', admin: 'Admin/Sales', gudang: 'Gudang' };

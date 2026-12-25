@@ -3,7 +3,6 @@
 
   DTK.screens.push({
     id: 'kasir',
-    bagian: 'Operasional',
     judul: 'Kasir toko (Usulan, Lanjutan)',
     refs: { R: ['R-029'], Q: ['Q-05'] },
     hiddenFor: ['gudang'],

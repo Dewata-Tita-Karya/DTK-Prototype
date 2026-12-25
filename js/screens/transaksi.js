@@ -1,6 +1,5 @@
 DTK.screens.push({
   id: 'transaksi',
-  bagian: 'Operasional',
   judul: 'Transaksi',
   refs: { R: ['R-016', 'R-018', 'R-020', 'R-024', 'R-025', 'R-027', 'R-078'], Q: ['Q-08', 'Q-09', 'Q-13'] },
   hiddenFor: ['gudang'],
