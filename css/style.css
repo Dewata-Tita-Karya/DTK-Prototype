@@ -200,7 +200,7 @@ dialog fieldset { border: 1px solid var(--line); border-radius: 6px; margin: 0 0
 }
 
 @media (max-width: 767px) {
-  .sb:not(.terbuka) { width: 0; }
+  .sb:not(.terbuka) { width: 0; overflow: hidden; }
   .kolom { margin-left: 0; }
   .panel { left: 0; }
   .nb-menu { display: grid; }

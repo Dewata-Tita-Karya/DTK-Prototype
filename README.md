@@ -18,9 +18,17 @@ Tes aturan hitungan dan shell:
 node --test "tests/pos/*.test.js"
 ```
 
-Semua data contoh (merek, nama, telepon, harga) karangan. **Jangan isi data asli** pelanggan atau produk. Perubahan tersimpan di browser ini saja; tombol Reset mengembalikan data contoh.
+### Login
 
-Data yang disimpan versi lama diganti data contoh hanya bila bentuk utamanya berubah; perubahan lain tidak terdeteksi. Bila ada yang terlihat salah atau data contoh baru tidak muncul, tekan Reset.
+Prototipe meminta login. Tanpa `js/config.local.js`, halaman login menampilkan akun contoh (AKN-1 Pemilik, AKN-2 Admin/Sales, AKN-3 Gudang, AKN-4 Admin dan Gudang). Sesi tersimpan di tab ini sampai Keluar atau tab ditutup.
+
+Akun lain dibuat dengan menyalin `js/config.example.js` ke `js/config.local.js` lalu mengubah isinya. `config.local.js` diabaikan git dan tidak boleh di-commit. `demoToolbar: false` menyembunyikan tombol Mode tim dan Reset data.
+
+**Peringatan.** Sandi di config ikut terkirim ke browser dan bisa dibaca siapa pun yang membuka prototipe. Bila prototipe dipublikasikan, pakai sandi khusus demo, bukan sandi asli.
+
+Semua data contoh (merek, nama, telepon, harga) karangan. **Jangan isi data asli** pelanggan atau produk. Perubahan tersimpan di browser ini saja; tombol Reset data mengembalikan data contoh.
+
+Data yang disimpan versi lama diganti data contoh hanya bila bentuk utamanya berubah; perubahan lain tidak terdeteksi. Bila ada yang terlihat salah atau data contoh baru tidak muncul, tekan Reset data.
 
 ## Dokumen
 
