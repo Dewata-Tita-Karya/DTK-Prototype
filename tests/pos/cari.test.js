@@ -44,3 +44,12 @@ test('kueri kosong menampilkan yang terakhir, maksimal 5 per grup', () => {
   assert.deepEqual(DTK.cari(DTK.seed(), '  ', 'pemilik', t), [{ grup: 'Terakhir', item: t }]);
   assert.ok(DTK.cari(DTK.seed(), 'pipa', 'pemilik').every((x) => x.item.length <= 5));
 });
+
+test('riwayat terakhir disaring peran: gudang tidak melihat dokumen uang atau pelanggan', () => {
+  const t = [
+    { label: 'TRX-202612-0003', sub: 'Made Misal', rute: '#transaksi/TRX-202612-0003' },
+    { label: 'Wayan Contoh', sub: '', rute: '#pelanggan/PLG-1' },
+    { label: 'SJ-202612-0001', sub: '', rute: '#suratjalan/SJ-202612-0001' },
+  ];
+  assert.deepEqual(DTK.cari(DTK.seed(), '', 'gudang', t), [{ grup: 'Terakhir', item: [t[2]] }]);
+});

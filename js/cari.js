@@ -3,8 +3,12 @@ var DTK = window.DTK = window.DTK || {};
 // Pencarian global: hasil disaring dengan menu peran yang sama; hanya teks yang tampil yang dicari.
 DTK.cari = (state, kueri, peran, terakhir = []) => {
   const kata = String(kueri || '').toLowerCase().split(/\s+/).filter(Boolean);
-  if (!kata.length) return terakhir.length ? [{ grup: 'Terakhir', item: terakhir }] : [];
   const boleh = new Set(DTK.menu.untuk(peran).flatMap((m) => m.tabs));
+  if (!kata.length) {
+    // Riwayat bisa berasal dari peran lain di tab yang sama.
+    const item = terakhir.filter((i) => boleh.has(DTK.rute.baca(i.rute).layar));
+    return item.length ? [{ grup: 'Terakhir', item }] : [];
+  }
   const lihatPelanggan = DTK.rules.canSee(peran, 'pelanggan');
   const namaPlg = (id) => (lihatPelanggan ? DTK.ui.pelanggan(state, id)?.nama || '' : '');
   const trx = (no) => state.transaksi.find((t) => t.nomor === no);

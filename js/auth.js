@@ -27,6 +27,6 @@ DTK.auth = (() => {
     pelaku,
     muat,
     simpan: (sesi) => simpanan()?.setItem(KUNCI, JSON.stringify(sesi)),
-    keluar: () => simpanan()?.removeItem(KUNCI),
+    keluar() { simpanan()?.removeItem(KUNCI); simpanan()?.removeItem('dtk_terakhir_v1'); },
   };
 })();
