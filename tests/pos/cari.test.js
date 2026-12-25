@@ -40,7 +40,7 @@ test('halaman ditemukan dan dibatasi peran', () => {
 });
 
 test('kueri kosong menampilkan yang terakhir, maksimal 5 per grup', () => {
-  const t = [{ label: 'A', sub: '', rute: '#a' }];
+  const t = [{ label: 'A', sub: '', rute: '#produk' }];
   assert.deepEqual(DTK.cari(DTK.seed(), '  ', 'pemilik', t), [{ grup: 'Terakhir', item: t }]);
   assert.ok(DTK.cari(DTK.seed(), 'pipa', 'pemilik').every((x) => x.item.length <= 5));
 });
