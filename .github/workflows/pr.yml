@@ -1,0 +1,68 @@
+# GitHub Free, repo privat: job ini melapor gagal, tetapi tidak bisa memblokir merge.
+name: PR
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened, labeled, unlabeled]
+
+concurrency:
+  group: pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  title:
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read
+    steps:
+      - uses: amannn/action-semantic-pull-request@v6
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          types: |
+            build
+            chore
+            ci
+            docs
+            feat
+            fix
+            perf
+            refactor
+            revert
+            style
+            test
+
+  trace:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python tools/check_trace.py docs
+      - run: python tools/check_trace.py --pr
+        env:
+          # lewat env, bukan ${{ }} di dalam skrip, agar judul/isi PR tidak dieksekusi
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          PR_BRANCH: ${{ github.event.pull_request.head.ref }}
+
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: tests/acceptance/ hanya lewat PR berlabel acceptance
+        env:
+          HAS_LABEL: ${{ contains(github.event.pull_request.labels.*.name, 'acceptance') }}
+        run: |
+          changed=$(git diff --name-only origin/main...HEAD -- tests/acceptance/)
+          if [ -n "$changed" ] && [ "$HAS_LABEL" != "true" ]; then
+            echo "PR mengubah tests/acceptance/ tanpa label acceptance:"
+            echo "$changed"
+            exit 1
+          fi
