@@ -3,7 +3,7 @@
 
   DTK.screens.push({
     id: 'kasir',
-    judul: 'Kasir toko (Usulan, Lanjutan)',
+    judul: 'Kasir',
     refs: { R: ['R-029'], Q: ['Q-05'] },
     hiddenFor: ['gudang'],
     render(state) {

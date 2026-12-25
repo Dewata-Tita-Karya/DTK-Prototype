@@ -1,6 +1,6 @@
 DTK.screens.push({
   id: 'stok',
-  judul: 'Stok per lokasi',
+  judul: 'Stok',
   refs: { R: ['R-037', 'R-041'], Q: ['Q-33'] },
   render(state) {
     const { esc, table } = DTK.ui;

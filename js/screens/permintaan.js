@@ -1,6 +1,6 @@
 DTK.screens.push({
   id: 'permintaan',
-  judul: 'Permintaan masuk',
+  judul: 'Permintaan',
   refs: { R: ['R-017'], Q: [] },
   hiddenFor: ['gudang'],
   render(state) {

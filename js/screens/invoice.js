@@ -22,7 +22,7 @@
 
   DTK.screens.push({
     id: 'invoice',
-    judul: 'Invoice / nota',
+    judul: 'Invoice',
     refs: { R: ['R-021', 'R-048', 'R-051'], Q: ['Q-07', 'Q-08', 'Q-12'] },
     hiddenFor: ['gudang'],
     render(state) {

@@ -10,7 +10,7 @@ DTK.screens.push({
       esc(a.nama), esc(a.peran.map((p) => nama[p]).join(', ')),
       ctx.role === 'pemilik' ? tombol('Ubah peran', 'ubah', a.id) : '',
     ]);
-    return `<div class="notice">Hanya pemilik yang mengubah peran. Pemeriksaan peran di server (R-081) tidak ada di prototipe ini. ${usulan('Q-13')}</div>
+    return `<div class="notice">Peran tidak diperiksa server di prototipe (R-081). ${usulan('Q-13')}</div>
       <div class="card">${table(['Akun', 'Peran', 'Aksi'], rows)}</div>`;
   },
   bind(root, state, ctx) {

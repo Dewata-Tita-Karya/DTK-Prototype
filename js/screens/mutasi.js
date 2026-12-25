@@ -1,6 +1,6 @@
 DTK.screens.push({
   id: 'mutasi',
-  judul: 'Mutasi stok',
+  judul: 'Mutasi',
   refs: { R: ['R-038', 'R-043', 'R-044'], Q: ['Q-13'] },
   render(state) {
     const { esc, table, tombol, tanggal, usulan } = DTK.ui;
