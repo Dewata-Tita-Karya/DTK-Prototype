@@ -24,7 +24,6 @@
 
   DTK.screens.push({
     id: 'suratjalan',
-    bagian: 'Gudang',
     judul: 'Surat jalan',
     refs: { R: ['R-039', 'R-049', 'R-079'], Q: ['Q-05', 'Q-08'] },
     render(state) {
@@ -48,7 +47,7 @@
       });
       return `<div class="toolbar">${usulan('Q-05')}</div>
         <div class="card"><h3 class="section-title">Menunggu dikirim</h3>${table(['Transaksi', 'Penerima', 'Sisa kirim', 'Aksi'], antre)}</div>
-        <div class="card"><h3 class="section-title">Surat jalan</h3>${table(['Nomor', 'Transaksi', 'Penerima', 'Barang', 'Aksi'], daftar)}</div>`;
+        <div class="card"><h3 class="section-title">Surat jalan</h3>${table(['Nomor', 'Transaksi', 'Penerima', 'Barang', 'Aksi'], daftar, { klik: [...state.suratJalan].reverse().map((s) => DTK.rute.tulis('suratjalan', s.nomor)) })}</div>`;
     },
     bind(root, state, ctx) {
       const { onAksi, openForm, opsi, esc } = DTK.ui;
@@ -66,7 +65,7 @@
           openForm(`Surat jalan ${no}`, `<label>Lokasi asal<select class="field" name="lokasi">${opsi(state.lokasi.map((l) => [l, l]))}</select></label>${isian}
             <label>Sopir<input class="field" name="sopir"></label><label>Kendaraan / ekspedisi dan resi<input class="field" name="kendaraan"></label>`, (fd) => {
             try {
-              DTK.ops.buatSuratJalan(state, no, t.lines.map((l, i) => Number(fd.get(`q${i}`))), fd.get('lokasi'), Object.fromEntries(fd), ctx.role);
+              DTK.ops.buatSuratJalan(state, no, t.lines.map((l, i) => Number(fd.get(`q${i}`))), fd.get('lokasi'), Object.fromEntries(fd), ctx.pelaku);
             } catch (err) { ctx.toast(err.message); throw err; }
             ctx.save();
           });

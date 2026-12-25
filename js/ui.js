@@ -23,17 +23,29 @@ DTK.ui = {
   },
 
   // headers di-escape; sel di rows adalah HTML, pemanggil wajib esc() data.
-  table(headers, rows) {
-    if (!rows.length) return '<div class="empty"><b>Belum ada data</b></div>';
-    const head = headers.map((h) => `<th>${DTK.ui.esc(h)}</th>`).join('');
-    const body = rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('');
+  // opsi.angka: indeks kolom rata kanan; opsi.klik[i]: rute baris i.
+  table(headers, rows, opsi = {}) {
+    if (!rows.length) return DTK.ui.kosong('Belum ada data');
+    const angka = new Set(opsi.angka || []);
+    const kelas = (i) => (angka.has(i) ? ' class="num"' : '');
+    const head = headers.map((h, i) => `<th${kelas(i)}>${DTK.ui.esc(h)}</th>`).join('');
+    const body = rows.map((r, n) => {
+      const rute = opsi.klik?.[n] ? ` class="klik" data-rute="${DTK.ui.esc(opsi.klik[n])}"` : '';
+      return `<tr${rute}>${r.map((c, i) => `<td${kelas(i)}>${c}</td>`).join('')}</tr>`;
+    }).join('');
     return `<div class="table-wrap"><table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
   },
 
+  pill: (label, nada = 'netral') => `<span class="pill ${nada}">${DTK.ui.esc(label)}</span>`,
+
+  kosong: (judul, aksiHtml = '') => `<div class="empty"><b>${DTK.ui.esc(judul)}</b>${aksiHtml}</div>`,
+
+  ikon: (nama) => `<svg class="ikon" aria-hidden="true"><use href="#i-${nama}"/></svg>`,
+
   // Bila onSubmit melempar Error, dialog tetap terbuka dan pesannya tampil.
-  openForm(title, fieldsHtml, onSubmit) {
+  openForm(title, fieldsHtml, onSubmit, labelKirim = 'Simpan') {
     const dialog = document.createElement('dialog');
-    dialog.innerHTML = `<form><h3 class="section-title">${DTK.ui.esc(title)}</h3>${fieldsHtml}<p class="form-error" role="alert"></p><div class="form-actions"><button type="button" class="btn secondary">Batal</button><button class="btn">Simpan</button></div></form>`;
+    dialog.innerHTML = `<form><h3 class="section-title">${DTK.ui.esc(title)}</h3>${fieldsHtml}<p class="form-error" role="alert"></p><div class="form-actions"><button type="button" class="btn secondary">Batal</button><button class="btn">${DTK.ui.esc(labelKirim)}</button></div></form>`;
     dialog.querySelector('.form-actions button[type=button]').addEventListener('click', () => dialog.close());
     dialog.querySelector('form').addEventListener('submit', (e) => {
       e.preventDefault();
@@ -94,3 +106,28 @@ DTK.ui = {
     dialog.querySelector('.tambah-baris').addEventListener('click', () => dialog.querySelector('.daftar-baris').insertAdjacentHTML('beforeend', baris));
   },
 };
+
+// Ikon garis 24×24 (stroke 2), disisipkan sekali oleh app.js.
+DTK.ui.SPRITE = (() => {
+  const p = {
+    ringkasan: '<path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/>',
+    jual: '<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l3 12h11l2-8H6"/>',
+    pelanggan: '<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6"/><path d="M16 4a4 4 0 0 1 0 8M22 21c0-3-2-5-4-5.5"/>',
+    kirim: '<path d="M1 6h13v10H1zM14 10h5l3 3v3h-8"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>',
+    tagih: '<path d="M5 2h14v20l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
+    stok: '<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>',
+    setuju: '<path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/>',
+    akun: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
+    cari: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/>',
+    tutup: '<path d="M6 6l12 12M18 6L6 18"/>',
+    perkecil: '<path d="M15 6l-6 6 6 6"/>',
+    menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+    keluar: '<path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/>',
+    tambah: '<path d="M12 5v14M5 12h14"/>',
+    cetak: '<path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8z"/>',
+    tim: '<path d="M4 7h16M4 12h10M4 17h6"/>',
+    ulang: '<path d="M4 4v6h6M20 20v-6h-6"/><path d="M20 10a8 8 0 0 0-14-4L4 10M4 14a8 8 0 0 0 14 4l2-4"/>',
+  };
+  const sym = Object.entries(p).map(([n, d]) => `<symbol id="i-${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</symbol>`).join('');
+  return `<svg xmlns="http://www.w3.org/2000/svg" style="display:none">${sym}</svg>`;
+})();

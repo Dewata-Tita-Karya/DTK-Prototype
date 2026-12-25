@@ -61,6 +61,10 @@ Tanpa timebox formal. Data contoh karangan, di komputer / laptop.
 | A-09 | R-048, R-049, R-050 | Q-08, Q-12 | Pemilik menyatakan isi, nomor, dan urutan dokumen sesuai | Revisi R-048, R-049, atau R-050 mengikuti contoh dari pemilik |
 | A-10 | R-020, R-021 | Q-07 | Pemilik menyatakan susunan total, pilihan PPN, dan bawaan 0% sesuai | Revisi R-021; status PKP tetap ditanyakan lewat Q-07 |
 
+### Putaran POS v2: login, menu alur kerja, pencarian, panel detail
+
+Desain: [spec POS v2](superpowers/specs/2026-12-26-pos-v2-design.md), rencana: [rencana POS v2](superpowers/plans/2026-12-26-pos-v2.md). Menanggapi komentar tim di PR #1. Menguji asumsi yang sama dengan putaran POS (A-07 sampai A-10) dengan tampilan baru: login contoh per peran, menu Jual/Kirim/Tagih/Stok, pencarian `Ctrl K`, dan panel detail per dokumen. Aturan yang masih terbuka pindah ke [dokumen stakeholder](stakeholder/aturan-terbuka.md).
+
 ## Penonton, pencatatan, dan kondisi selesai
 
 Berlaku untuk kedua putaran.

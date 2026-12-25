@@ -18,9 +18,31 @@ Tes aturan hitungan dan shell:
 node --test "tests/pos/*.test.js"
 ```
 
-Semua data contoh (merek, nama, telepon, harga) karangan. **Jangan isi data asli** pelanggan atau produk. Perubahan tersimpan di browser ini saja; tombol Reset mengembalikan data contoh.
+### Login
 
-Data yang disimpan versi lama diganti data contoh hanya bila bentuk utamanya berubah; perubahan lain tidak terdeteksi. Bila ada yang terlihat salah atau data contoh baru tidak muncul, tekan Reset.
+Prototipe meminta login. Tanpa `js/config.local.js`, halaman login menampilkan akun contoh (AKN-1 Pemilik, AKN-2 Admin/Sales, AKN-3 Gudang, AKN-4 Admin dan Gudang). Sesi tersimpan di tab ini sampai Keluar atau tab ditutup.
+
+Akun sendiri dibuat dari variabel lingkungan, lokal maupun CI:
+
+- **Lokal:** salin `.env.example` ke `.env`, isi `DTK_AKUN` (`ID:sandi` dipisah koma) dan `DTK_DEMO_TOOLBAR`, lalu jalankan `uv run --no-project python tools/buat_config.py`.
+- **CI / deploy:** isi variabel yang sama dari GitHub secrets, lalu jalankan skrip yang sama sebelum mengunggah situs. Variabel lingkungan menang atas `.env`.
+
+Skrip menulis `js/config.local.js`, yang menggantikan akun contoh. `.env` dan `config.local.js` diabaikan git dan tidak boleh di-commit. `DTK_DEMO_TOOLBAR=false` menyembunyikan tombol Mode tim dan Reset data. Workflow deploy belum ada; menambahkannya ke `.github/workflows/` adalah tugas manusia.
+
+Contoh langkah workflow:
+
+```yaml
+- run: python tools/buat_config.py
+  env:
+    DTK_AKUN: ${{ secrets.DTK_AKUN }}
+    DTK_DEMO_TOOLBAR: "false"
+```
+
+**Peringatan.** Sandi di config ikut terkirim ke browser dan bisa dibaca siapa pun yang membuka prototipe. Bila prototipe dipublikasikan, pakai sandi khusus demo, bukan sandi asli.
+
+Semua data contoh (merek, nama, telepon, harga) karangan. **Jangan isi data asli** pelanggan atau produk. Perubahan tersimpan di browser ini saja; tombol Reset data mengembalikan data contoh.
+
+Data yang disimpan versi lama diganti data contoh hanya bila bentuk utamanya berubah; perubahan lain tidak terdeteksi. Bila ada yang terlihat salah atau data contoh baru tidak muncul, tekan Reset data.
 
 ## Dokumen
 

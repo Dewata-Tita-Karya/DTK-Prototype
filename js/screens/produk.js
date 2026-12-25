@@ -1,6 +1,5 @@
 DTK.screens.push({
   id: 'produk',
-  bagian: 'Gudang',
   judul: 'Produk',
   refs: { R: ['R-020', 'R-033', 'R-034'], Q: ['Q-13'] },
   render(state, ctx) {
@@ -27,7 +26,7 @@ DTK.screens.push({
       });
       return `<div class="card"><h3 class="section-title">${esc(p.induk)} — ${esc(p.merek)}</h3>
         <p>Kategori ${esc(p.kategori)} · Jenis ${esc(p.jenis)} · Bahan ${esc(p.bahan)}${p.berStok ? '' : ' · Jasa, tanpa stok'}</p>
-        ${table(head, rows)}</div>`;
+        ${table(head, rows, { klik: skus.map((x) => DTK.rute.tulis('produk', x.sku)) })}</div>`;
     }).join('');
     if (!harga) return kartu;
     const riwayat = [...state.hargaLog].reverse().filter((h) => beli || h.field !== 'hargaBeli').map((h) => [
@@ -43,7 +42,7 @@ DTK.screens.push({
           <label>Harga baru (Rp)<input class="field" type="number" min="0" step="1" name="baru" required></label>
           <label>Alasan<input class="field" name="alasan" required></label>`, (fd) => {
           try {
-            DTK.ops.ubahHarga(state, sku, fd.get('field'), Number(fd.get('baru')), fd.get('alasan'), ctx.role);
+            DTK.ops.ubahHarga(state, sku, fd.get('field'), Number(fd.get('baru')), fd.get('alasan'), ctx.pelaku);
           } catch (err) { ctx.toast(err.message); throw err; }
           ctx.save();
         });

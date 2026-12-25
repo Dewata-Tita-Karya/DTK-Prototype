@@ -1,7 +1,6 @@
 DTK.screens.push({
   id: 'mutasi',
-  bagian: 'Gudang',
-  judul: 'Mutasi stok',
+  judul: 'Mutasi',
   refs: { R: ['R-038', 'R-043', 'R-044'], Q: ['Q-13'] },
   render(state) {
     const { esc, table, tombol, tanggal, usulan } = DTK.ui;
@@ -26,7 +25,7 @@ DTK.screens.push({
           <label>Jumlah (koreksi boleh negatif)<input class="field" type="number" step="any" name="qty" required></label>
           <label>Alasan (wajib untuk rusak/hilang dan koreksi)<input class="field" name="alasan"></label>`, (fd) => {
           try {
-            DTK.ops.catatMutasi(state, { ...Object.fromEntries(fd), qty: Number(fd.get('qty')) }, ctx.role);
+            DTK.ops.catatMutasi(state, { ...Object.fromEntries(fd), qty: Number(fd.get('qty')) }, ctx.pelaku);
           } catch (err) { ctx.toast(err.message); throw err; }
           ctx.save();
         });

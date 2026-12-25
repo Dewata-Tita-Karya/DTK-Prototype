@@ -1,6 +1,5 @@
 DTK.screens.push({
   id: 'persetujuan',
-  bagian: 'Pemilik',
   judul: 'Persetujuan',
   refs: { R: ['R-025', 'R-026', 'R-044'], Q: ['Q-13'] },
   hiddenFor: ['gudang'],
@@ -33,7 +32,7 @@ DTK.screens.push({
   bind(root, state, ctx) {
     const putus = (op, pesan) => (kunci) => {
       const [jenis, id] = kunci.split(':');
-      DTK.ops[op](state, jenis, id, ctx.role);
+      DTK.ops[op](state, jenis, id, ctx.pelaku);
       ctx.save();
       ctx.toast(pesan);
     };

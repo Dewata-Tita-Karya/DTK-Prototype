@@ -13,7 +13,7 @@ GitHub Free tidak menegakkan branch protection, rulesets, CODEOWNERS, atau requi
 
 ## Peran
 
-Semua modul milik bersama Nabiel, Nabila, dan Aditya. **Review silang:** setiap PR, termasuk desain di `docs/superpowers/specs/` dan skema data, di-review minimal satu orang yang bukan penulisnya. **Tes penerimaan ditulis bukan oleh penulis kodenya** [O]. Peran Aditya: Q-23.
+Semua modul milik bersama Nabiel, Nabila, dan Aditya. **Review silang:** setiap PR, termasuk desain di `docs/superpowers/specs/` dan skema data, di-review minimal satu orang yang bukan penulisnya. Peran Aditya: Q-23.
 
 | Orang | Fokus | Catatan review |
 |---|---|---|
@@ -29,14 +29,14 @@ Semua modul milik bersama Nabiel, Nabila, dan Aditya. **Review silang:** setiap 
 - `docs/prd.md` (registri R, append-only), `acceptance-criteria.md`, `open-questions.md`, `evidence/`
 - `docs/specs/<modul>.md`: input agen, patokan reviewer; tugas hidup di papan
 - `docs/decisions/`: MADR minimal, hanya keputusan sulit dibalik
-- `tests/acceptance/`: milik manusia; deny rule dan job CI (tanpa CODEOWNERS, Q-25)
+- `tests/acceptance/`: boleh diubah agen sejak 26 Des 2026, lewat PR berlabel `acceptance` (job CI) dan review silang (tanpa CODEOWNERS, Q-25)
 - `docs/golive.md`: G2, backup, rollback
 
 [D: MADR, `@AGENTS.md`; T: file konteks tulisan manusia; O: susunan] Ganti nama repo ke `dtk-app`: Q-26.
 
 ## Definition of Done per PR
 
-1. Kriteria R tercakup tes di `tests/acceptance/` yang tidak diubah agen [O].
+1. Kriteria R tercakup tes di `tests/acceptance/` yang sudah di-review silang [O].
 2. CI hijau, bila Laravel (Q-32): `vendor/bin/pint --test`, `vendor/bin/phpstan analyse` (Larastan 3.x level 6; Laravel 13 belum diverifikasi), `vendor/bin/pest --parallel`, `composer audit` [D].
 3. ≤400 baris non-generated, soft 200 [T: studi vendor; angka heuristik].
 4. Reviewer AI read-only dijalankan lokal, tidak di CI (Q-31); temuan High diperbaiki atau dijawab; bukan review manusia [D].

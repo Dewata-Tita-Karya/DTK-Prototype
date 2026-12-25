@@ -18,7 +18,6 @@
 
   DTK.screens.push({
     id: 'penawaran',
-    bagian: 'Operasional',
     judul: 'Penawaran',
     refs: { R: ['R-015', 'R-076', 'R-023', 'R-020'], Q: ['Q-07', 'Q-08'] },
     hiddenFor: ['gudang'],
@@ -39,11 +38,11 @@
           money(DTK.rules.docTotal(p).total),
           `${tanggal(p.berlakuSampai)}${lewat ? ' <span class="pill pending">Kedaluwarsa</span>' : ''}`,
           `<span class="pill">${esc(p.status)}</span>${trx ? `<br>${esc(trx.nomor)}` : ''}`,
-          aksi.join(' '),
+          aksi.slice(0, 2).join(' '),
         ];
       });
       return `<div class="toolbar">${tombol('+ Penawaran', 'baru', '')} ${usulan('Q-08')}</div>
-        <div class="card">${table(['Nomor', 'Pelanggan', 'Barang', 'Total', 'Berlaku sampai', 'Status', 'Aksi'], rows)}</div>`;
+        <div class="card">${table(['Nomor', 'Pelanggan', 'Barang', 'Total', 'Berlaku sampai', 'Status', 'Aksi'], rows, { angka: [3], klik: [...state.penawaran].reverse().map((p) => DTK.rute.tulis('penawaran', p.nomor)) })}</div>`;
     },
     bind(root, state, ctx) {
       const tampil = (no) => { cetak = no; ctx.go('penawaran'); };

@@ -22,8 +22,7 @@
 
   DTK.screens.push({
     id: 'invoice',
-    bagian: 'Keuangan',
-    judul: 'Invoice / nota',
+    judul: 'Invoice',
     refs: { R: ['R-021', 'R-048', 'R-051'], Q: ['Q-07', 'Q-08', 'Q-12'] },
     hiddenFor: ['gudang'],
     render(state) {
@@ -44,7 +43,7 @@
         ];
       });
       return `<div class="toolbar">${usulan('Q-08')}</div>
-        <div class="card">${table(['Transaksi', 'Pelanggan', 'Total', 'Jatuh tempo', 'Invoice', 'Aksi'], rows)}</div>`;
+        <div class="card">${table(['Transaksi', 'Pelanggan', 'Total', 'Jatuh tempo', 'Invoice', 'Aksi'], rows, { angka: [2], klik: [...state.transaksi].reverse().map((x) => DTK.rute.tulis('invoice', x.nomor)) })}</div>`;
     },
     bind(root, state, ctx) {
       const tampil = (nomor, judul) => { cetak = nomor && { nomor, judul }; ctx.go('invoice'); };
