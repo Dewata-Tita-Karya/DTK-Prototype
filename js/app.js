@@ -87,6 +87,7 @@ var DTK = window.DTK = window.DTK || {};
     const pelaku = DTK.auth.pelaku(sesi, state.akun);
     if (!pelaku) {
       el('app').innerHTML = DTK.login.render(DTK.config);
+      DTK.app.ctx = null;
       DTK.login.bind(el('app'), (id, sandi) => {
         sesi = DTK.auth.login(DTK.config, state.akun, id, sandi);
         DTK.auth.simpan(sesi);
@@ -115,6 +116,7 @@ var DTK = window.DTK = window.DTK || {};
       buka: (layarPanel, idPanel) => ctx.go(DTK.rute.tulis(layarPanel, idPanel)),
     };
 
+    DTK.app.ctx = ctx;
     const pita = DTK.config.contoh ? '<div class="pita">Akun contoh</div>' : '';
     el('app').innerHTML = `<div class="app">${sidebar(menu, item)}<div class="kolom">${pita}${navbar(item, screen, pelaku, akun)}<div class="isi"><section class="halaman" id="halaman" aria-live="polite"></section><div id="panel-slot"></div></div></div></div>${dock()}`;
     document.title = `${screen.judul} · DTK POS`;
@@ -145,7 +147,7 @@ var DTK = window.DTK = window.DTK || {};
       render();
       toast('Data contoh dipulihkan');
     },
-    cari() { DTK.app?.bukaCari?.(state); },
+    cari() { DTK.app.bukaCari?.(); },
   };
 
   el('app').addEventListener('click', (e) => {
