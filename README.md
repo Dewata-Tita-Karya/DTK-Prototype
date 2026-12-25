@@ -22,7 +22,21 @@ node --test "tests/pos/*.test.js"
 
 Prototipe meminta login. Tanpa `js/config.local.js`, halaman login menampilkan akun contoh (AKN-1 Pemilik, AKN-2 Admin/Sales, AKN-3 Gudang, AKN-4 Admin dan Gudang). Sesi tersimpan di tab ini sampai Keluar atau tab ditutup.
 
-Akun lain dibuat dengan menyalin `js/config.example.js` ke `js/config.local.js` lalu mengubah isinya. `config.local.js` diabaikan git dan tidak boleh di-commit. `demoToolbar: false` menyembunyikan tombol Mode tim dan Reset data.
+Akun sendiri dibuat dari variabel lingkungan, lokal maupun CI:
+
+- **Lokal:** salin `.env.example` ke `.env`, isi `DTK_AKUN` (`ID:sandi` dipisah koma) dan `DTK_DEMO_TOOLBAR`, lalu jalankan `uv run --no-project python tools/buat_config.py`.
+- **CI / deploy:** isi variabel yang sama dari GitHub secrets, lalu jalankan skrip yang sama sebelum mengunggah situs. Variabel lingkungan menang atas `.env`.
+
+Skrip menulis `js/config.local.js`, yang menggantikan akun contoh. `.env` dan `config.local.js` diabaikan git dan tidak boleh di-commit. `DTK_DEMO_TOOLBAR=false` menyembunyikan tombol Mode tim dan Reset data. Workflow deploy belum ada; menambahkannya ke `.github/workflows/` adalah tugas manusia.
+
+Contoh langkah workflow:
+
+```yaml
+- run: python tools/buat_config.py
+  env:
+    DTK_AKUN: ${{ secrets.DTK_AKUN }}
+    DTK_DEMO_TOOLBAR: "false"
+```
 
 **Peringatan.** Sandi di config ikut terkirim ke browser dan bisa dibaca siapa pun yang membuka prototipe. Bila prototipe dipublikasikan, pakai sandi khusus demo, bukan sandi asli.
 
